@@ -1666,7 +1666,7 @@ structure Layout where
   colLut : Nat
   height : Nat
 
-def atlas (m : Nat) : Layout := if m == 0x3fffffff then ⟨0x12,0x3ffff,0x800020000800020000800020000800020000800020000800020000,0x40001000040001000040001000040001000040001000040001,0x6d655038c2c92050c0,0x75c6996175134913cd287184081,0xc⟩ else if m == 8255455 then ⟨0xb,0x7ff,0x4008010020040080100200400,0x10020040080100200400801,0x1655038c2480c0,0x144d23cd287184081,0x9⟩ else if m == 0x3cf3cf3c then ⟨0xa,0x3ff,0x8020080200802008020080200,0x40100401004010040100401,0x6d655038b248143,0x75c6975113ca102,0xa⟩ else if m == 7722845 then ⟨0x7,0x7f,0x4081020408102040,0x102040810204081,0x1655038c2480c0,0x1448f286102,0x9⟩ else if m == 14114165 then ⟨0x8,0xff,0x8080808080808080,0x101010101010101,0x59038c2c8140,0x5d4491286102,0x8⟩ else if m == 0x7c07df7df then ⟨0xe,0x3fff,0x200080020008002000800200080020008002000,0x100040010004001000400100040010004001,0x2279655038c2480c0,0x8607d44d23cd287184081,0xb⟩ else if m == 0xd40d75d75 then ⟨0xa,0x3ff,0x8020080200802008020080200,0x40100401004010040100401,0x89e59038c2c8140,0x8e05d4491286102,0xa⟩ else if m == 0x7c07df01f then ⟨0xb,0x7ff,0x4008010020040080100200400,0x10020040080100200400801,0x2279655038c0c0,0x2181f51348f344081,0x9⟩ else if m == 12516335 then ⟨0xb,0x7ff,0x4008010020040080100200400,0x10020040080100200400801,0x1538c2c92050c0,0x175134913cd1c6081,0x9⟩ else ⟨0,0,0,0,0,0,0⟩
+def atlas (m : Nat) : Layout := if m == 68719472703 then ⟨0x13,0x7ffff,0x10000200004000080001000020000400008000100002000040000,0x400008000100002000040000800010000200004000080001,0x2279b59540e3050c0,0x238607dd71a6585d44d244f344081,0xb⟩ else if m == 64356089915 then ⟨0xc,0xfff,0x800800800800800800800800,0x1001001001001001001001,0x89e6d65450c0,0x8e17dd7196174d2101,0x8⟩ else if m == 66521915261 then ⟨0xd,0x1fff,0x800400200100080040020010008004002001000,0x800400200100080040020010008004002001,0x89e6d038c2c92050c0,0x2386075c69844f286102,0xc⟩ else if m == 528347167 then ⟨0xc,0xfff,0x800800800800800800800800,0x1001001001001001001001,0x6d655038c0c0,0x71a65851348f344081,0x8⟩ else if m == 31632775005 then ⟨0xc,0xfff,0x800800800800800800800800800800800800,0x1001001001001001001001001001001001,0x89e6d655038c2480c0,0x86071a61448f286102,0xc⟩ else if m == 0x3fffffff then ⟨0x12,0x3ffff,0x800020000800020000800020000800020000800020000800020000,0x40001000040001000040001000040001000040001000040001,0x6d655038c2c92050c0,0x75c6996175134913cd287184081,0xc⟩ else if m == 8255455 then ⟨0xb,0x7ff,0x4008010020040080100200400,0x10020040080100200400801,0x1655038c2480c0,0x144d23cd287184081,0x9⟩ else if m == 0x3cf3cf3c then ⟨0xa,0x3ff,0x8020080200802008020080200,0x40100401004010040100401,0x6d655038b248143,0x75c6975113ca102,0xa⟩ else if m == 7722845 then ⟨0x7,0x7f,0x4081020408102040,0x102040810204081,0x1655038c2480c0,0x1448f286102,0x9⟩ else if m == 14114165 then ⟨0x8,0xff,0x8080808080808080,0x101010101010101,0x59038c2c8140,0x5d4491286102,0x8⟩ else if m == 0x7c07df7df then ⟨0xe,0x3fff,0x200080020008002000800200080020008002000,0x100040010004001000400100040010004001,0x2279655038c2480c0,0x8607d44d23cd287184081,0xb⟩ else if m == 0xd40d75d75 then ⟨0xa,0x3ff,0x8020080200802008020080200,0x40100401004010040100401,0x89e59038c2c8140,0x8e05d4491286102,0xa⟩ else if m == 0x7c07df01f then ⟨0xb,0x7ff,0x4008010020040080100200400,0x10020040080100200400801,0x2279655038c0c0,0x2181f51348f344081,0x9⟩ else if m == 12516335 then ⟨0xb,0x7ff,0x4008010020040080100200400,0x10020040080100200400801,0x1538c2c92050c0,0x175134913cd1c6081,0x9⟩ else ⟨0,0,0,0,0,0,0⟩
 
 structure Mark where
   tt : Nat
@@ -1753,7 +1753,7 @@ def inspect (m t pairs : Nat) (ws : List W) : Bool :=
   falls m t ws ⟨cellAt c.rowLut ((f &&& (c.col <<< j)).log2 / c.width),
     cellAt c.colLut j,cellAt c.rowLut i,cellAt c.colLut (((f >>> (i*c.width)) &&& c.low).log2)⟩
 def boundary (m t nu k pairs : Nat) (ws : List W) : Bool :=
-  nu == 1 && 6 ≤ k && (m == 0x3cf3cf3c || m == 7722845 || m == 14114165) && inspect m t pairs ws
+  nu == 1 && 6 ≤ k && (m == 66521915261 || m == 68719472703 || m == 0x3cf3cf3c || m == 7722845 || m == 14114165) && inspect m t pairs ws
 end ReadOnce605
 def noptF (cell target ngoal m60 guard : ℕ) : ℕ → ℕ → ℕ → ℕ → List W → Bool :=
   Nat.rec (motive := fun _ => ℕ → ℕ → ℕ → List W → Bool)
@@ -4797,6 +4797,572 @@ lemma hINP_cov : (List.range 12).all (fun i =>
     Nat.beq x 0 || Nat.beq x CELL_FULL || (INP_ALL.map (fun u => Nat.land u CELL_FULL)).contains x) = true := by decide +kernel
 lemma hGOAL_eq : enc (allCells.map (fun p => (0x448615b29 : ℕ).testBit (6 * p.1.val + p.2.val))) = TARGET_FULL := by decide +kernel
 
+end CircP
+end PEqualNP.Outside.V_meta_124955__k14.Search
+
+namespace PEqualNP.Outside.V_meta_124955__k14.Search
+
+open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
+
+section OneRoot
+
+/-! ### Input pools -/
+
+def maskList1 : List ℕ → ℕ → List ℕ
+  | [], _ => []
+  | x :: xs, am => if am % 2 = 1 then x :: maskList1 xs (am / 2) else maskList1 xs (am / 2)
+
+/-- the input lines whose bit is set in `am` (bit i = INP_ALL[i]: rows 0..5 then columns 0..5). -/
+def inpA1 (am : ℕ) : List ℕ := maskList1 INP_ALL am
+
+def avMA1 (M : ℕ) (A : List ℕ) : Finset ℕ := (A.map (· &&& M)).toFinset.filter (fun w => w ≠ 0 ∧ w ≠ M)
+
+/-- one-NOT bound of sub-table `M` when only the lines `A` may be read (`nu` NOT gates allowed). -/
+def SubRefute1From (M : ℕ) (A : List ℕ) (k nu : ℕ) : Prop :=
+  ¬ build (bopM M) (uopM M) (TARGET_FULL &&& M) k nu (avMA1 M A)
+
+theorem subRefute_of_from_all {M k nu : ℕ} (h : SubRefute1From M INP_ALL k nu) : SubRefute M k nu := h
+
+theorem from_all_of_subRefute {M k nu : ℕ} (h : SubRefute M k nu) : SubRefute1From M INP_ALL k nu := h
+
+theorem avMA1_mono {M : ℕ} {A A' : List ℕ} (h : ∀ a ∈ A, a ∈ A') : avMA1 M A ⊆ avMA1 M A' := by
+  intro x hx
+  simp only [avMA1, Finset.mem_filter, List.mem_toFinset, List.mem_map] at hx ⊢
+  obtain ⟨⟨a, ha, rfl⟩, h0, h1⟩ := hx
+  exact ⟨⟨a, h a ha, rfl⟩, h0, h1⟩
+
+theorem subRefute1From_mono' {M k nu : ℕ} {A A' : List ℕ} (h : ∀ a ∈ A, a ∈ A')
+    (h' : SubRefute1From M A' k nu) : SubRefute1From M A k nu :=
+  fun hb => h' (build_subset hb (avMA1_mono h))
+
+theorem maskList1_sub (L : List ℕ) : ∀ (am a : ℕ), a ∈ maskList1 L am → a ∈ L := by
+  induction L with
+  | nil => intro am a ha; simp [maskList1] at ha
+  | cons x xs ih =>
+    intro am a ha
+    simp only [maskList1] at ha
+    split_ifs at ha
+    · rcases List.mem_cons.mp ha with rfl | h'
+      · exact List.mem_cons.mpr (Or.inl rfl)
+      · exact List.mem_cons.mpr (Or.inr (ih _ _ h'))
+    · exact List.mem_cons.mpr (Or.inr (ih _ _ ha))
+
+/-- every one-NOT sub-table bound already proved in finalchain (`SubRefute M k 1`, 173 of them) is a lane
+for any input pool. -/
+theorem subRefute1From_of_full (am : ℕ) {M k nu : ℕ} (h : SubRefute M k nu) :
+    SubRefute1From M (inpA1 am) k nu :=
+  subRefute1From_mono' (fun a ha => maskList1_sub INP_ALL am a ha) (from_all_of_subRefute h)
+
+theorem ball_full1 (am : ℕ) {nu : ℕ} {lanes : List (ℕ × ℕ)} (h : ∀ p ∈ lanes, SubRefute p.1 (p.2 - 1) nu) :
+    ∀ p ∈ lanes, SubRefute1From p.1 (inpA1 am) (p.2 - 1) nu :=
+  fun p hp => subRefute1From_of_full am (h p hp)
+
+theorem samePool1 {m k nu : ℕ} {a b : List ℕ} (h : avMA1 m a = avMA1 m b)
+    (v : SubRefute1From m b k nu) : SubRefute1From m a k nu := by
+  unfold SubRefute1From at *
+  rw [h]
+  exact v
+
+/-! ### RootFree1: no one-NOT live trace from an exact live set that holds every `req` line -/
+
+def RootFree1 (M : ℕ) (A : List ℕ) (K nu : ℕ) (req : List ℕ) : Prop :=
+  ∀ (zs : List ℕ) (S : Finset ℕ), zs.length ≤ K → S ⊆ avMA1 M A → (∀ r ∈ req, r &&& M ∈ S) →
+    ¬ livePor (bopM M) (uopM M) (TARGET_FULL &&& M) nu 0 zs S
+
+theorem subRefute1From_of_rootFree1 {M K nu : ℕ} {A : List ℕ} (h : RootFree1 M A K nu []) :
+    SubRefute1From M A K nu := by
+  intro hb
+  obtain ⟨zs, hle, S, hS, hpor⟩ := exists_min_por hb
+  exact h zs S hle hS (fun _ hr => nomatch hr) hpor
+
+theorem subRefute_of_rootFree1 {M K nu : ℕ} (h : RootFree1 M INP_ALL K nu []) : SubRefute M K nu :=
+  subRefute_of_from_all (subRefute1From_of_rootFree1 h)
+
+theorem rootFree1_of_subRefute1From {M K nu : ℕ} {A : List ℕ} (req : List ℕ) (h : SubRefute1From M A K nu) :
+    RootFree1 M A K nu req := by
+  intro zs S hle hS _ hpor
+  exact h (build_subset (build_mono (liveTrace_to_build (livePor_to_trace hpor)) hle) hS)
+
+/-- the same branch as FreeCore's `rootFree_split`: either line `w` is in the live set, or it is not
+and the pool shrinks to `A'`. -/
+theorem rootFree1_split (w : ℕ) {M K nu : ℕ} {A A' req : List ℕ}
+    (hA : A.all (fun a => a == w || A'.contains a) = true)
+    (h1 : RootFree1 M A' K nu req) (h2 : RootFree1 M A K nu (w :: req)) : RootFree1 M A K nu req := by
+  intro zs S hle hS hreq hpor
+  by_cases hw : w &&& M ∈ S
+  · refine h2 zs S hle hS ?_ hpor
+    intro r hr
+    rcases List.mem_cons.mp hr with rfl | hr'
+    · exact hw
+    · exact hreq r hr'
+  · refine h1 zs S hle ?_ hreq hpor
+    intro x hx
+    have hxA := hS hx
+    simp only [avMA1, Finset.mem_filter, List.mem_toFinset, List.mem_map] at hxA ⊢
+    obtain ⟨⟨a, ha, rfl⟩, h0, h1'⟩ := hxA
+    refine ⟨⟨a, ?_, rfl⟩, h0, h1'⟩
+    have hb := List.all_eq_true.mp hA a ha
+    simp only [Bool.or_eq_true, beq_iff_eq, List.contains_iff_mem] at hb
+    rcases hb with rfl | hmem
+    · exact absurd hx hw
+    · exact hmem
+
+theorem tooMany1 {m k nu : ℕ} {a req : List ℕ} (h : k + 1 < (req.map (· &&& m)).toFinset.card) :
+    RootFree1 m a k nu req := by
+  intro zs s len _ incl live
+  have sub : (req.map (· &&& m)).toFinset ⊆ s := by
+    intro x hx
+    obtain ⟨v, hv, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hx)
+    exact incl v hv
+  have hs := Finset.card_le_card sub
+  have bound := liveTrace_card (livePor_to_trace live)
+  omega
+
+theorem unavailable1 {m k nu i j : ℕ} {a req : List ℕ}
+    (pi : m.testBit i = true) (qj : m.testBit j = true)
+    (dist : (TARGET_FULL &&& m).testBit i ≠ (TARGET_FULL &&& m).testBit j)
+    (same : ∀ w ∈ avMA1 m a, w.testBit i = w.testBit j) : RootFree1 m a k nu req := by
+  intro zs s _ sub _ live
+  obtain ⟨w, hw, dif⟩ := liveTrace_separates (bop := bopM m) (uop := uopM m) (goal := TARGET_FULL &&& m)
+    (fun x => x.testBit i ≠ x.testBit j) dist (bopM_sep m i j) (uopM_sep m i j pi qj) (livePor_to_trace live)
+  exact dif (same w (sub hw))
+
+/-! ### The search certificate: finalchain's prove_submat, pool `A`, required lines `req` -/
+
+def reqIn1 (M : ℕ) (req : List ℕ) (l : List W) : Bool :=
+  req.all (fun r => (l.map W.tt).contains (Nat.land r M))
+
+def mkInpwA1 (M target : ℕ) (lanes : List (ℕ × ℕ)) (A : List ℕ) : List W :=
+  let pairs := mkPairs M target (List.range NM)
+  let raw := (A.map (fun x => Nat.land x M)).filter (fun y => !Nat.beq y 0 && !Nat.beq y M)
+  (dedupNat raw []).map (mkW pairs lanes)
+
+/-- finalchain's `checkNode` with the pool `A` in place of `INP_ALL` (same K ≤ 30 and lane bound ≤ 31). -/
+def checkNode1A (M target ngoal m60 guard binit K : ℕ) (lanes : List (ℕ × ℕ)) (inpw : List W)
+    (A : List ℕ) : Bool :=
+  let pairs := mkPairs M target (List.range NM)
+  Nat.beq (Nat.land M CELL_FULL) M &&
+  Nat.beq target (Nat.land TARGET_FULL M) && !Nat.beq target 0 && !Nat.beq target M &&
+  Nat.beq ngoal (Nat.xor M target) &&
+  Nat.beq m60 (2 ^ pairs.length - 1) &&
+  Nat.beq guard (packedGuard lanes.length) &&
+  Nat.beq binit (packedBInit K lanes) &&
+  Nat.ble K 30 &&
+  lanes.all (fun p => Nat.beq (Nat.land p.1 M) p.1 &&
+    !Nat.beq (Nat.land TARGET_FULL p.1) 0 && !Nat.beq (Nat.land TARGET_FULL p.1) p.1 &&
+    Nat.ble 1 p.2 && Nat.ble p.2 31) &&
+  decide (inpw.map W.tt).Nodup &&
+  inpw.all (checkW M pairs lanes) &&
+  A.all (fun x => let y := Nat.land x M; Nat.beq y 0 || Nat.beq y M || (inpw.map W.tt).contains y) &&
+  inpw.all (fun w => (A.map (fun x => Nat.land x M)).contains w.tt)
+
+theorem prove_rootFree1 {M target ngoal m60 guard binit K nu : ℕ} {lanes : List (ℕ × ℕ)} {inpw : List W}
+    {A req : List ℕ}
+    (hchk : checkNode1A M target ngoal m60 guard binit K lanes inpw A = true)
+    (hL : ∀ p ∈ lanes, SubRefute1From p.1 A (p.2 - 1) nu)
+    (hRoots : ((inpw.sublists.filter (fun l => reqIn1 M req l && okRoot m60 guard binit K l)).map
+      (fun l => (⟨0, Nat.sub binit (sumC l), l⟩ : St))).all
+      (fun s => !noptF M target ngoal m60 guard K nu s.ls s.pz s.ws) = true) :
+    RootFree1 M A K nu req := by
+  unfold checkNode1A at hchk
+  simp only [Bool.and_eq_true, Bool.not_eq_true', Nat.beq_eq, Nat.ble_eq, land_eq, xor_eq,
+    decide_eq_true_eq, List.all_eq_true, Bool.or_eq_true, List.contains_iff_mem] at hchk
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hM_sub, ht_eq⟩, ht0_b⟩, ht1_b⟩, hngoal⟩, hm60⟩, hguard⟩, hbinit⟩, hK30⟩, hL_chk⟩,
+    hnd_inpw⟩, hwf_inpw⟩, hcov_inpw⟩, hsub_inpw⟩ := hchk
+  have ht0 : target ≠ 0 := fun he => by simp [he] at ht0_b
+  have ht1 : target ≠ M := fun he => by simp [he] at ht1_b
+  let pairs := mkPairs M target (List.range NM)
+  have hpairs : ∀ pq ∈ pairs, M.testBit pq.1 = true ∧ target.testBit pq.1 = true ∧
+      M.testBit pq.2 = true ∧ target.testBit pq.2 = false := valid_mkPairs M target (List.range NM)
+  have hL_props : ∀ p ∈ lanes, p.1 &&& M = p.1 ∧ target &&& p.1 ≠ 0 ∧ target &&& p.1 ≠ p.1 ∧
+      1 ≤ p.2 ∧ ¬ build (bopM p.1) (uopM p.1) (target &&& p.1) (p.2 - 1) nu (avMA1 p.1 A) := by
+    intro p hp
+    obtain ⟨⟨⟨⟨hp_sub, htp0⟩, htp1⟩, hp1⟩, _⟩ := hL_chk p hp
+    have htp_eq : target &&& p.1 = TARGET_FULL &&& p.1 := by
+      rw [ht_eq, Nat.and_assoc, Nat.and_comm M p.1, hp_sub]
+    refine ⟨hp_sub, ?_, ?_, hp1, ?_⟩
+    · rw [htp_eq]; intro he; simp [he] at htp0
+    · rw [htp_eq]; intro he; simp [he] at htp1
+    · rw [htp_eq]; exact hL p hp
+  have hL_bnd : ∀ p ∈ lanes, 1 ≤ p.2 ∧ p.2 ≤ 31 := by
+    intro p hp
+    have hc := hL_chk p hp
+    exact ⟨hc.1.2, hc.2⟩
+  intro zs S hzs_le hS_sub hreq hpor
+  rw [← ht_eq] at hpor
+  let l := inpw.filter (fun w => decide (w.tt ∈ S))
+  have hl_sub : l ∈ inpw.sublists := List.mem_sublists.mpr List.filter_sublist
+  have hl_nd : (l.map W.tt).Nodup := by
+    have hsubl : (l.map W.tt).Sublist (inpw.map W.tt) := List.Sublist.map W.tt List.filter_sublist
+    exact hnd_inpw.sublist hsubl
+  have hwf_l : ∀ w ∈ l, WWF M pairs lanes w := fun w hw =>
+    checkW_WWF (hwf_inpw w (List.mem_filter.mp hw).1)
+  have hl_fs : (l.map W.tt).toFinset = S := by
+    ext x; simp only [l, List.mem_toFinset, List.mem_map, List.mem_filter, decide_eq_true_eq]
+    constructor
+    · rintro ⟨w, ⟨_, hwS⟩, rfl⟩; exact hwS
+    · intro hxS
+      have hx_av := hS_sub hxS
+      simp only [avMA1, Finset.mem_filter, List.mem_toFinset, List.mem_map] at hx_av
+      rcases hx_av with ⟨⟨u, hu_in, rfl⟩, hx0, hx1⟩
+      rcases hcov_inpw u hu_in with (h0 | h1) | hmem
+      · exact absurd h0 hx0
+      · exact absurd h1 hx1
+      · obtain ⟨w, hw_in, hw_tt⟩ := List.mem_map.mp hmem
+        exact ⟨w, ⟨hw_in, hw_tt.symm ▸ hxS⟩, hw_tt⟩
+  have hpor' : livePor (bopM M) (uopM M) target nu 0 zs (l.map W.tt).toFinset := hl_fs ▸ hpor
+  have htr' := livePor_to_trace hpor'
+  have hcard_l : l.length ≤ K + 1 := by
+    have := liveTrace_card htr'
+    rw [List.toFinset_card_of_nodup hl_nd, List.length_map] at this; omega
+  have hbi := packedBInit_props K lanes (by omega) hL_bnd
+  have hsc := sumC_props hwf_l (by omega)
+  have hsub_bi := laneVal_sub_packed lanes.length (packedBInit K lanes) (sumC l) hbi.1 hsc.1 (fun idx hidx => by
+    have hmem : lanes.getD idx (0, 0) ∈ lanes := by
+      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hidx]; exact List.getElem_mem hidx
+    have := hL_bnd _ hmem
+    rw [hbi.2 idx hidx, (hsc.2 idx hidx).1]; have := (hsc.2 idx hidx).2; omega)
+  have hinv_l : LaneInv (fun M' => avMA1 M' A) lanes nu nu K (binit - sumC l) l := by
+    rw [hbinit]
+    refine ⟨hsub_bi.1, fun idx hidx => ?_⟩
+    have hmem : lanes.getD idx (0, 0) ∈ lanes := by
+      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hidx]; exact List.getElem_mem hidx
+    have hlp := hL_props _ hmem
+    have hlb := hL_bnd _ hmem
+    rw [hsub_bi.2 idx hidx, hbi.2 idx hidx, (hsc.2 idx hidx).1]
+    have hsl := (hsc.2 idx hidx).2
+    refine ⟨by omega, 0, 0, avMA1 (lanes.getD idx (0, 0)).1 A, by omega, Finset.Subset.refl _, ?_, by omega⟩
+    intro w hw
+    have hw_inpw : w ∈ inpw := (List.mem_filter.mp hw).1
+    obtain ⟨u, hu_in, hu_eq⟩ := List.mem_map.mp (hsub_inpw w hw_inpw)
+    have hwm : w.tt &&& (lanes.getD idx (0, 0)).1 = u &&& (lanes.getD idx (0, 0)).1 := by
+      rw [← hu_eq, Nat.and_assoc, Nat.and_comm M _, hlp.1]
+    rw [hwm]
+    by_cases h0 : u &&& (lanes.getD idx (0, 0)).1 = 0
+    · exact Or.inl h0
+    · by_cases h1 : u &&& (lanes.getD idx (0, 0)).1 = (lanes.getD idx (0, 0)).1
+      · exact Or.inr (Or.inl h1)
+      · exact Or.inr (Or.inr (Finset.mem_filter.mpr ⟨List.mem_toFinset.mpr (List.mem_map.mpr ⟨u, hu_in, rfl⟩), h0, h1⟩))
+  have hgd_l : (binit - sumC l) &&& guard = guard := by
+    rw [hguard]
+    exact laneInv_guard (avM_fn := fun M' => avMA1 M' A) hL_props hl_nd hwf_l hinv_l htr' hzs_le
+  have hne : l.isEmpty = false := by
+    cases hl : l
+    · exfalso
+      have h1 := ncuts1_of_live hpairs hwf_l htr'
+      rw [hl, ncuts_nil] at h1
+      have hp_pos : 0 < pairs.length := by
+        have hpos : ∃ b < NM, M.testBit b = true ∧ target.testBit b = true := by
+          by_contra hall; push Not at hall
+          apply ht0; apply Nat.eq_of_testBit_eq; intro b
+          rw [Nat.zero_testBit]
+          by_cases hb' : b < NM
+          · by_cases hMb : M.testBit b = true
+            · exact Bool.eq_false_iff.mpr (hall b hb' hMb)
+            · have hm0 : M.testBit b = false := Bool.eq_false_iff.mpr hMb
+              rw [ht_eq, Nat.testBit_land, hm0, Bool.and_false]
+          · have hMb : M.testBit b = false := by
+              have := congrArg (fun n => n.testBit b) hM_sub
+              rw [Nat.testBit_land, testBit_CELL] at this; simp [hb'] at this; exact this
+            rw [ht_eq, Nat.testBit_land, hMb, Bool.and_false]
+        have hneg : ∃ b < NM, M.testBit b = true ∧ target.testBit b = false := by
+          by_contra hall; push Not at hall
+          apply ht1; apply Nat.eq_of_testBit_eq; intro b
+          by_cases hb' : b < NM
+          · by_cases hMb : M.testBit b = true
+            · have htb : target.testBit b = true := by
+                cases h : target.testBit b
+                · exact absurd h (hall b hb' hMb)
+                · rfl
+              rw [htb, hMb]
+            · have hm0 : M.testBit b = false := Bool.eq_false_iff.mpr hMb
+              rw [ht_eq, Nat.testBit_land, hm0, Bool.and_false]
+          · have hMb : M.testBit b = false := by
+              have := congrArg (fun n => n.testBit b) hM_sub
+              rw [Nat.testBit_land, testBit_CELL] at this; simp [hb'] at this; exact this
+            rw [ht_eq, Nat.testBit_land, hMb, Bool.and_false]
+        obtain ⟨p, hp1, hp2, hp3⟩ := hpos
+        obtain ⟨q, hq1, hq2, hq3⟩ := hneg
+        have hmem : (p, q) ∈ pairs := by
+          simp only [pairs, mkPairs, List.mem_flatMap, List.mem_map, List.mem_filter, List.mem_range,
+            Bool.and_eq_true, Bool.not_eq_true']
+          exact ⟨p, ⟨hp1, hp2, hp3⟩, q, ⟨hq1, hq2, hq3⟩, rfl⟩
+        exact List.length_pos_of_mem hmem
+      have hpow : 1 < 2 ^ pairs.length := Nat.one_lt_pow (Nat.ne_of_gt hp_pos) (by decide)
+      omega
+    · rfl
+  have hok : okRoot m60 guard binit K l = true := by
+    unfold okRoot
+    simp only [hne, Bool.not_false, Bool.true_and, Bool.and_eq_true, Nat.ble_eq, Nat.beq_eq, land_eq]
+    refine ⟨⟨⟨hcard_l, hgd_l⟩, ?_⟩, ?_⟩
+    · rw [hm60]
+      cases hlen : Nat.beq l.length (K + 1)
+      · simp only [Bool.not_false]; exact ncuts1_of_live hpairs hwf_l htr'
+      · simp only [Bool.not_true]; exact ncuts0_of_live hpairs hl_nd hwf_l htr' hzs_le (Nat.beq_eq.mp hlen)
+    · split_ifs with h
+      · rw [hm60]; exact disjPair_of_live hpairs hl_nd hwf_l htr' hzs_le h
+      · rfl
+  have hreq_l : reqIn1 M req l = true := by
+    simp only [reqIn1, List.all_eq_true, land_eq, List.contains_iff_mem]
+    intro r hr
+    have hrS := hreq r hr
+    rw [← hl_fs] at hrS
+    exact List.mem_toFinset.mp hrS
+  have hl_root : l ∈ inpw.sublists.filter (fun l => reqIn1 M req l && okRoot m60 guard binit K l) :=
+    List.mem_filter.mpr ⟨hl_sub, by simp [hreq_l, hok]⟩
+  have h1 := noptF_complete (avM_fn := fun M' => avMA1 M' A) ht0 ht1 hpairs hL_props K nu 0
+    (binit - sumC l) zs l hl_nd hwf_l hinv_l hpor' hzs_le
+  rw [← hngoal, ← hm60, ← hguard] at h1
+  have h2 := List.all_eq_true.mp hRoots ⟨0, Nat.sub binit (sumC l), l⟩ (List.mem_map.mpr ⟨l, hl_root, rfl⟩)
+  change !noptF M target ngoal m60 guard K nu 0 (binit - sumC l) l = true at h2
+  rw [h1] at h2; exact Bool.noConfusion h2
+
+/-! ### The same certificate shapes as repair-root's Glue.lean / Cut.lean, one NOT -/
+
+abbrev RF1 (m a k r : ℕ) := RootFree1 m (inpA1 a) k 1 (inpA1 r)
+abbrev BankLB1 (m a k : ℕ) := SubRefute1From m (inpA1 a) k 1
+
+def passed1 (m a k rq p g bi : ℕ) (L : List (ℕ × ℕ)) : Bool :=
+  let t := TARGET_FULL &&& m
+  let z := m ^^^ t
+  let wires := mkInpwA1 m t L (inpA1 a)
+  checkNode1A m t z p g bi k L wires (inpA1 a) &&
+    (((wires.sublists.filter (fun l => reqIn1 m (inpA1 rq) l && okRoot p g bi k l)).map
+      (fun l => (⟨0, Nat.sub bi (sumC l), l⟩ : St))).all
+      (fun s => !noptF m t z p g k 1 s.ls s.pz s.ws))
+
+theorem certify1 {m a k rq : ℕ} (p g bi : ℕ) (L : List (ℕ × ℕ))
+    (h : passed1 m a k rq p g bi L = true)
+    (hs : ∀ l ∈ L, BankLB1 l.1 a (l.2 - 1)) : RF1 m a k rq := by
+  unfold passed1 at h
+  simp only [Bool.and_eq_true] at h
+  exact prove_rootFree1 h.1 hs h.2
+
+/-- one-NOT `cutExact`: project the trace onto sub-table `n`; lines of `r` that are flat on `n` are gates the
+projection loses. finalchain's projection keeps the NOT count (`nu_m ≤ 1`). -/
+theorem cutExact1 {m n a b k q r : ℕ}
+    (sub : n &&& m = n)
+    (ne0 : TARGET_FULL &&& n ≠ 0) (ne1 : TARGET_FULL &&& n ≠ n)
+    (pool : avMA1 n (inpA1 a) = avMA1 n (inpA1 b))
+    (loss : k ≤ q + (((inpA1 r).map (· &&& m)).toFinset.filter (fun w => isFlatOn n w = true)).card)
+    (child : BankLB1 n b q) : RF1 m a k r := by
+  intro zs s len avail required live
+  have ht : (TARGET_FULL &&& m) &&& n = TARGET_FULL &&& n := by
+    rw [Nat.and_assoc, Nat.and_comm m n, sub]
+  have hproj (w) (hw : w ∈ s) : inAvailM n (avMA1 n (inpA1 a)) (w &&& n) := by
+    have hm := avail hw
+    simp only [avMA1, Finset.mem_filter, List.mem_toFinset, List.mem_map] at hm
+    obtain ⟨⟨v, hv, rfl⟩, _, _⟩ := hm
+    rw [Nat.and_assoc, Nat.and_comm m n, sub]
+    by_cases h0 : v &&& n = 0
+    · exact Or.inl h0
+    by_cases h1 : v &&& n = n
+    · exact Or.inr (Or.inl h1)
+    exact Or.inr (Or.inr (Finset.mem_filter.mpr ⟨List.mem_toFinset.mpr (List.mem_map.mpr ⟨v, hv, rfl⟩), h0, h1⟩))
+  have inc : (((inpA1 r).map (· &&& m)).toFinset.filter (fun w => isFlatOn n w = true)) ⊆
+      s.filter (fun w => isFlatOn n w = true) := by
+    intro x hx
+    obtain ⟨hr, flat⟩ := Finset.mem_filter.mp hx
+    obtain ⟨v, hv, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hr)
+    exact Finset.mem_filter.mpr ⟨required v hv, flat⟩
+  obtain ⟨k', nu', hgate, hnu, hbuild⟩ :=
+    liveTrace_proj_submat sub (ht ▸ ne0) (ht ▸ ne1) zs s _ (livePor_to_trace live) hproj
+  have hcard := Finset.card_le_card inc
+  rw [ht, pool] at hbuild
+  exact child (build_mono_u (build_mono hbuild (by omega)) hnu)
+
+/-- one-NOT `samePool` for banks. -/
+theorem samePoolBank1 {m k : ℕ} {a b : ℕ} (h : avMA1 m (inpA1 a) = avMA1 m (inpA1 b))
+    (v : BankLB1 m b k) : BankLB1 m a k := samePool1 h v
+
+end OneRoot
+
+end PEqualNP.Outside.V_meta_124955__k14.Search
+namespace PEqualNP.Outside.V_meta_124955__k14.Search
+
+deriving instance DecidableEq for W
+deriving instance DecidableEq for St
+
+def roots1C (m a k r p g bi : Nat) (L : List (Nat × Nat)) : List St :=
+  (((mkInpwA1 m (TARGET_FULL &&& m) L (inpA1 a)).sublists.filter
+    (fun l => reqIn1 m (inpA1 r) l && okRoot p g bi k l)).map
+    (fun l => ⟨0, bi-sumC l,l⟩))
+def reject1C (m p g k nu : Nat) (s : St) : Bool :=
+  !noptF m (TARGET_FULL &&& m) (m ^^^ (TARGET_FULL &&& m)) p g k nu s.ls s.pz s.ws
+def copiedW (tt lo hi a b : Nat) : W :=
+  let s1 := Nat.xor lo hi
+  ⟨tt,lo,hi,Nat.land lo s1,s1,a,b,Nat.lor a b⟩
+theorem oneTrue {α : Type} {f : α → Bool} {x : α} (h : f x = true) : [x].all f = true := by simp [h]
+theorem certifyRoots {m a k r : Nat} (p g bi : Nat) (L : List (Nat × Nat))
+    (vs : List St)
+    (valid : checkNode1A m (TARGET_FULL &&& m) (m ^^^ (TARGET_FULL &&& m)) p g bi k L
+      (mkInpwA1 m (TARGET_FULL &&& m) L (inpA1 a)) (inpA1 a) = true)
+    (listOK : roots1C m a k r p g bi L = vs)
+    (v : vs.all (reject1C m p g k 1) = true)
+    (subs : ∀ j ∈ L, BankLB1 j.1 a (j.2-1)) : RF1 m a k r := by
+  apply prove_rootFree1 valid subs
+  change (roots1C m a k r p g bi L).all (reject1C m p g k 1) = true
+  rwa [listOK]
+theorem rejectGroup {α : Type} {a b : List α} {p : α → Bool}
+    (h : a.all p = true) (t : b.all p = true) : (a++b).all p = true := by
+  simp [List.all_append,h,t]
+theorem splitGroup {α : Type} (l : List α) (n : Nat) {f : α → Bool}
+    (front : (l.take n).all f = true) (back : (l.drop n).all f = true) : l.all f = true := by
+  have v := rejectGroup front back
+  rwa [List.take_append_drop] at v
+theorem singletonGroup {α : Type} {l : List α} {x : α} {f : α → Bool}
+    (e : l = [x]) (val : f x = true) : l.all f = true := e ▸ oneTrue val
+
+theorem rejectCons {α : Type} {a : α} {b : List α} {p : α → Bool}
+    (h : p a = true) (t : b.all p = true) : (a::b).all p = true := by simp [h,t]
+theorem fromKids {m p g k nu : Nat} (s : St) (bs us : List St)
+    (ng : isGoalW (TARGET_FULL &&& m) s.ws = false)
+    (beq : (if Nat.beq nu 0 then kidsL0 m p g (k+2) s else kidsLB m p g (k+2) s) = bs)
+    (ueq : (if Nat.beq nu 0 then [] else kidsLU m p g (k+2) s) = us)
+    (vb : bs.all (reject1C m p g (k+2) nu) = true)
+    (vu : us.all (reject1C m p g (k+2) (nu-1)) = true) : reject1C m p g (k+3) nu s = true := by
+  subst bs
+  subst us
+  have v := expand_refute m (TARGET_FULL &&& m) (m ^^^ (TARGET_FULL &&& m)) p g k nu [s]
+    (by simp [ng]) (by
+      cases h : Nat.beq nu 0 <;> simpa [h,reject1C] using vb) (by
+      cases h : Nat.beq nu 0
+      · simpa [h,reject1C] using vu
+      · simp)
+  simpa [reject1C] using v
+end PEqualNP.Outside.V_meta_124955__k14.Search
+namespace PEqualNP.Outside.V_meta_124955__k14.Search
+def checkNodeS (M target ngoal m60 guard binit K : ℕ) (lanes : List (ℕ × ℕ)) : Bool :=
+  let pairs := mkPairs M target (List.range NM)
+  Nat.beq (Nat.land M CELL_FULL) M &&
+  Nat.beq target (Nat.land TARGET_FULL M) && !Nat.beq target 0 && !Nat.beq target M &&
+  Nat.beq ngoal (Nat.xor M target) &&
+  Nat.beq m60 (2 ^ pairs.length - 1) &&
+  Nat.beq guard (packedGuard lanes.length) &&
+  Nat.beq binit (packedBInit K lanes) &&
+  Nat.ble K 30 &&
+  lanes.all (fun p => Nat.beq (Nat.land p.1 M) p.1 &&
+    !Nat.beq (Nat.land TARGET_FULL p.1) 0 && !Nat.beq (Nat.land TARGET_FULL p.1) p.1 &&
+    Nat.ble 1 p.2 && Nat.ble p.2 31)
+
+theorem checkNodeA_eqS (M target ngoal m60 guard binit K : ℕ) (lanes : List (ℕ × ℕ)) (inpw : List W)
+    (A : List ℕ) :
+    checkNode1A M target ngoal m60 guard binit K lanes inpw A =
+      (checkNodeS M target ngoal m60 guard binit K lanes &&
+      decide (inpw.map W.tt).Nodup &&
+      inpw.all (checkW M (mkPairs M target (List.range NM)) lanes) &&
+      A.all (fun x => let y := Nat.land x M; Nat.beq y 0 || Nat.beq y M || (inpw.map W.tt).contains y) &&
+      inpw.all (fun w => (A.map (fun x => Nat.land x M)).contains w.tt)) := rfl
+
+theorem dedupNat_mem : ∀ (xs acc : List ℕ) (y : ℕ), y ∈ dedupNat xs acc ↔ y ∈ xs ∨ y ∈ acc := by
+  intro xs
+  induction xs with
+  | nil => intro acc y; simp [dedupNat]
+  | cons x xs ih =>
+    intro acc y
+    by_cases hc : acc.contains x = true
+    · have hx : x ∈ acc := List.contains_iff_mem.mp hc
+      rw [dedupNat, if_pos hc, ih, List.mem_cons]
+      constructor
+      · rintro (h | h)
+        · exact Or.inl (Or.inr h)
+        · exact Or.inr h
+      · rintro ((rfl | h) | h)
+        · exact Or.inr hx
+        · exact Or.inl h
+        · exact Or.inr h
+    · rw [dedupNat, if_neg hc, ih, List.mem_cons, List.mem_cons]
+      tauto
+
+theorem dedupNat_nodup : ∀ (xs acc : List ℕ), acc.Nodup → (dedupNat xs acc).Nodup := by
+  intro xs
+  induction xs with
+  | nil => intro acc h; rw [dedupNat]; exact List.nodup_reverse.mpr h
+  | cons x xs ih =>
+    intro acc h
+    by_cases hc : acc.contains x = true
+    · rw [dedupNat, if_pos hc]; exact ih acc h
+    · rw [dedupNat, if_neg hc]
+      exact ih _ (List.nodup_cons.mpr ⟨fun hx => hc (List.contains_iff_mem.mpr hx), h⟩)
+
+theorem mkW_tt (pairs lanes : List (ℕ × ℕ)) (w : ℕ) : (mkW pairs lanes w).tt = w := rfl
+
+theorem map_tt_mkW (pairs lanes : List (ℕ × ℕ)) :
+    ∀ L : List ℕ, (L.map (mkW pairs lanes)).map W.tt = L := by
+  intro L
+  induction L with
+  | nil => rfl
+  | cons x L ih => simp only [List.map_cons, ih, mkW_tt]
+
+theorem mkInpwA_tt (M target : ℕ) (lanes : List (ℕ × ℕ)) (A : List ℕ) :
+    (mkInpwA1 M target lanes A).map W.tt =
+      dedupNat ((A.map (fun x => Nat.land x M)).filter (fun y => !Nat.beq y 0 && !Nat.beq y M)) [] :=
+  map_tt_mkW _ _ _
+
+theorem checkW_mkW {M : ℕ} {pairs lanes : List (ℕ × ℕ)} {y : ℕ} (hy : Nat.land y M = y)
+    (h0 : Nat.beq y 0 = false) (h1 : Nat.beq y M = false) :
+    checkW M pairs lanes (mkW pairs lanes y) = true := by
+  have e : checkW M pairs lanes (mkW pairs lanes y) =
+      (Nat.beq (Nat.land y M) y && !Nat.beq y 0 && !Nat.beq y M &&
+      Nat.beq (loOf pairs y) (loOf pairs y) && Nat.beq (hiOf pairs y) (hiOf pairs y) &&
+      Nat.beq (Nat.xor (loOf pairs y) (hiOf pairs y)) (Nat.xor (loOf pairs y) (hiOf pairs y)) &&
+      Nat.beq (Nat.land (loOf pairs y) (Nat.xor (loOf pairs y) (hiOf pairs y)))
+        (Nat.land (loOf pairs y) (Nat.xor (loOf pairs y) (hiOf pairs y))) &&
+      Nat.beq (packFlatA y lanes) (packFlatA y lanes) && Nat.beq (packFlatB y lanes) (packFlatB y lanes) &&
+      Nat.beq (Nat.lor (packFlatA y lanes) (packFlatB y lanes))
+        (Nat.lor (packFlatA y lanes) (packFlatB y lanes))) := rfl
+  rw [e, hy, h0, h1]
+  simp [Nat.beq_refl]
+
+theorem mem_mkInpwA {M target : ℕ} {lanes : List (ℕ × ℕ)} {A : List ℕ} {w : W}
+    (hw : w ∈ mkInpwA1 M target lanes A) :
+    ∃ x ∈ A, w = mkW (mkPairs M target (List.range NM)) lanes (Nat.land x M) ∧
+      Nat.beq (Nat.land x M) 0 = false ∧ Nat.beq (Nat.land x M) M = false := by
+  simp only [mkInpwA1, List.mem_map] at hw
+  obtain ⟨y, hy, rfl⟩ := hw
+  have h := (dedupNat_mem _ [] y).mp hy
+  simp only [List.not_mem_nil, or_false, List.mem_filter, List.mem_map, Bool.and_eq_true,
+    Bool.not_eq_true'] at h
+  obtain ⟨⟨x, hx, rfl⟩, h0, h1⟩ := h
+  exact ⟨x, hx, rfl, h0, h1⟩
+
+theorem checkNodeA_mk {M target ngoal m60 guard binit K : ℕ} {lanes : List (ℕ × ℕ)} {A : List ℕ}
+    (h : checkNodeS M target ngoal m60 guard binit K lanes = true) :
+    checkNode1A M target ngoal m60 guard binit K lanes (mkInpwA1 M target lanes A) A = true := by
+  rw [checkNodeA_eqS, h, Bool.true_and]
+  simp only [Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true]
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
+  · rw [mkInpwA_tt]; exact dedupNat_nodup _ _ List.nodup_nil
+  · intro w hw
+    obtain ⟨x, _, rfl, h0, h1⟩ := mem_mkInpwA hw
+    exact checkW_mkW (by rw [land_eq, land_eq, Nat.and_assoc, Nat.and_self]) h0 h1
+  · intro x hx
+    show (Nat.beq (Nat.land x M) 0 || Nat.beq (Nat.land x M) M ||
+      ((mkInpwA1 M target lanes A).map W.tt).contains (Nat.land x M)) = true
+    rw [mkInpwA_tt]
+    cases h0 : Nat.beq (Nat.land x M) 0
+    · cases h1 : Nat.beq (Nat.land x M) M
+      · simp only [Bool.false_or]
+        apply List.contains_iff_mem.mpr
+        apply (dedupNat_mem _ _ _).mpr
+        left
+        simp only [List.mem_filter, List.mem_map, Bool.and_eq_true, Bool.not_eq_true']
+        exact ⟨⟨x, hx, rfl⟩, h0, h1⟩
+      · simp
+    · simp
+  · intro w hw
+    obtain ⟨x, hx, rfl, _, _⟩ := mem_mkInpwA hw
+    exact List.contains_iff_mem.mpr (List.mem_map.mpr ⟨x, hx, rfl⟩)
+
+
+theorem quickCert {m a k rq : Nat} (p g bi : Nat) (L : List (Nat × Nat))
+    (h : (checkNodeS m (TARGET_FULL &&& m) (m ^^^ (TARGET_FULL &&& m)) p g bi k L &&
+      (roots1C m a k rq p g bi L).all (reject1C m p g k 1)) = true)
+    (hs : ∀ j ∈ L, BankLB1 j.1 a (j.2-1)) : RF1 m a k rq := by
+  simp only [Bool.and_eq_true] at h
+  exact certifyRoots p g bi L _ (checkNodeA_mk h.1) rfl h.2 hs
+end PEqualNP.Outside.V_meta_124955__k14.Search
+namespace PEqualNP.Outside.V_meta_124955__k14.Search
 namespace Sym
 def idx (i j r : Nat) := if r = i then j else if r = j then i else r
 def sw (i j a : Nat) := if a.testBit i = a.testBit j then a else a ^^^ ((2^i) ||| (2^j))
@@ -4893,3536 +5459,4154 @@ theorem reuse (ps : List (Nat × Nat)) {A B k nu : Nat}
   simp only [Bool.and_eq_true, decide_eq_true_eq] at checks
   exact transfer ps checks.1.1 checks.1.2 checks.2 h
 end Sym
-end CircP
-structure Job where
-  cell : Nat
-  target : Nat
-  neg : Nat
-  pairs : Nat
-  guard : Nat
-  init : Nat
-  budget : Nat
-  lanes : List (Nat × Nat)
 
-def Job.inputs (p : Job) := mkInpw p.cell p.target p.lanes
-def Job.roots (p : Job) : List St :=
-  (p.inputs.sublists.filter (okRoot p.pairs p.guard p.init p.budget)).map
-    (fun l => ⟨0,p.init - sumC l,l⟩)
-def Job.valid (p : Job) := checkNode p.cell p.target p.neg p.pairs p.guard p.init p.budget p.lanes p.inputs
-def Job.reject (p : Job) (s : St) := !noptF p.cell p.target p.neg p.pairs p.guard p.budget 1 s.ls s.pz s.ws
-def Job.clear (p : Job) := p.roots.all p.reject
-
-theorem Job.cert (p : Job) (hv : p.valid = true)
-    (sub : ∀ a ∈ p.lanes, SubRefute a.1 (a.2 - 1) 1)
-    (hr : p.clear = true) : SubRefute p.cell p.budget 1 :=
-  prove_submat hv sub hr
-
+theorem moveBank {m n a b k : Nat} (sw : List (Nat × Nat))
+  (ok : (Sym.applySw sw m = n ∧ Sym.applySw sw (TARGET_FULL &&& m) = (TARGET_FULL &&& n)) ∧
+    (avMA1 m (inpA1 a)).image (Sym.applySw sw) ⊆ avMA1 n (inpA1 b))
+  (dst : BankLB1 n b k) : BankLB1 m a k := by
+  intro hb
+  have h := Sym.mapBuild sw hb
+  rw [ok.1.1,ok.1.2] at h
+  exact dst (build_subset h ok.2)
 end PEqualNP.Outside.V_meta_124955__k14.Search
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def wire0 : W := ⟨0x3f,0x3fffffffffffff,0x1c00070001c00070001c00070001c00070001c00070001c0007,0x3fff8fffe3fff8,0x1c00070001c00070001c00070001c00070001ffff8fffe3fff8,0x1000000000,0x0,0x1000000000⟩
-def wire1 : W := ⟨0xfc0,0xfffffffffffffc0000000000000,0xe00038000e00038000e00038000e00038000e00038000e00038,0xfff1fffc7fff1c0000000000000,0xe00038000e00038000e00038fff1fffc7fff1c0038000e00038,0x40000000,0x0,0x40000000⟩
-def wire2 : W := ⟨0x3f000,0x3fffffffffffff000000000000000000000000000,0x70001c00070001c00070001c00070001c00070001c00070001c0,0x3fe3fff8fffe3f000000000000000000000000000,0x70001c000703fe3fff8fffe3f0070001c00070001c00070001c0,0x0,0x0,0x0⟩
-def wire3 : W := ⟨0xfc0000,0x3ffffffffc0000000000000000000000000000000000000000,0x78001e00078001e00078001e00078001e00078001e00078001e00,0x3e1fff87fc0000000000000000000000000000000000000000,0x7803e1fff87fc1e00078001e00078001e00078001e00078001e00,0x1,0x0,0x1⟩
-def wire5 : W := ⟨0x1041041,0x3ffff00000000000000000000003ffff,0x88202208088202208088202208088202208088202208088202208,0x3ddf700000000000000000000003ddf7,0x8820220808820220808823ddf708820220808820220808823ddf7,0x40000,0x0,0x40000⟩
-def wire7 : W := ⟨0x4104104,0xffffc0000000000000ffffc0000000000000,0x220088802220088802220088802220088802220088802220088802,0xddff40000000000000ddff40000000000000,0x220088802220088802ddff48802220088802ddff48802220088802,0x1000,0x0,0x1000⟩
-def wire8 : W := ⟨0x8208208,0xffffc0000ffffc000000000000000003ffff000000000ffffc0000,0x2000080002000080002000080002000080002000080002000080,0xffdfc0000ffdfc000000000000000003ff7f000000000ffdfc0000,0xffdfc0080ffdfc008000200008000203ff7f002000080ffdfc0080,0x1000000,0x0,0x1000000⟩
-def wire9 : W := ⟨0x10410410,0x3ffff00003ffff000000000000000000000000000000000000,0x400910024400910024400910024400910024400910024400910024,0x2ffdb00002ffdb000000000000000000000000000000000000,0x40092ffdb40092ffdb400910024400910024400910024400910024,0x1,0x0,0x1⟩
-def wire10 : W := ⟨0x20820820,0xffffc000000003ffff000000000,0x844021100844021100844021100844021100844021100844021100,0x7bbfc000000001eeff000000000,0x8440211008440211008440211007bbfe110084401eeff844021100,0x40,0x0,0x40⟩
-def root : St := ⟨0,0x21861820820,[wire0,wire1,wire2,wire3,wire5,wire7,wire8,wire9,wire10]⟩
-def binary := kidsLB 0x3fffffff 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 11 root
-def unary := kidsLU 0x3fffffff 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 11 root
-theorem split
-    (hb : binary.all (fun s => !noptF 0x3fffffff 0x8615b29 0x379ea4d6 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 11 1 s.ls s.pz s.ws) = true)
-    (hu : unary.all (fun s => !noptF 0x3fffffff 0x8615b29 0x379ea4d6 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 11 0 s.ls s.pz s.ws) = true) :
-    !noptF 0x3fffffff 0x8615b29 0x379ea4d6 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 12 1 root.ls root.pz root.ws = true := by
-  have e := expand_refute 0x3fffffff 0x8615b29 0x379ea4d6 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 9 1 [root] (by decide +kernel) (by simpa [binary] using hb) (by simpa [unary] using hu)
-  simpa using e
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def v0 : W := ⟨0xfff,0xfffffffffffffffffffffffffff,0xfc003f000fc003f000fc003f000fc003f000fc003f000fc003f,0xfff03ffc0fff03ffc0fff03ffc0,0xfc003f000fc003f000fc003ffff03ffc0fff03ffc0fff03ffc0,0x0,0x0,0x0⟩
-def v1 : W := ⟨0x3f,0x3fffffffffffff,0x1c00070001c00070001c00070001c00070001c00070001c0007,0x3fff8fffe3fff8,0x1c00070001c00070001c00070001c00070001ffff8fffe3fff8,0x1000000000,0x0,0x1000000000⟩
-def v2 : W := ⟨0x3f000,0x3fffffffffffff000000000000000000000000000,0x70001c00070001c00070001c00070001c00070001c00070001c0,0x3fe3fff8fffe3f000000000000000000000000000,0x70001c000703fe3fff8fffe3f0070001c00070001c00070001c0,0x0,0x0,0x0⟩
-def v3 : W := ⟨0xfc0000,0x3ffffffffc0000000000000000000000000000000000000000,0x78001e00078001e00078001e00078001e00078001e00078001e00,0x3e1fff87fc0000000000000000000000000000000000000000,0x7803e1fff87fc1e00078001e00078001e00078001e00078001e00,0x1,0x0,0x1⟩
-def v4 : W := ⟨0x1041041,0x3ffff00000000000000000000003ffff,0x88202208088202208088202208088202208088202208088202208,0x3ddf700000000000000000000003ddf7,0x8820220808820220808823ddf708820220808820220808823ddf7,0x40000,0x0,0x40000⟩
-def v5 : W := ⟨0x4104104,0xffffc0000000000000ffffc0000000000000,0x220088802220088802220088802220088802220088802220088802,0xddff40000000000000ddff40000000000000,0x220088802220088802ddff48802220088802ddff48802220088802,0x1000,0x0,0x1000⟩
-def v6 : W := ⟨0x8208208,0xffffc0000ffffc000000000000000003ffff000000000ffffc0000,0x2000080002000080002000080002000080002000080002000080,0xffdfc0000ffdfc000000000000000003ff7f000000000ffdfc0000,0xffdfc0080ffdfc008000200008000203ff7f002000080ffdfc0080,0x1000000,0x0,0x1000000⟩
-def v7 : W := ⟨0x10410410,0x3ffff00003ffff000000000000000000000000000000000000,0x400910024400910024400910024400910024400910024400910024,0x2ffdb00002ffdb000000000000000000000000000000000000,0x40092ffdb40092ffdb400910024400910024400910024400910024,0x1,0x0,0x1⟩
-def v8 : W := ⟨0x20820820,0xffffc000000003ffff000000000,0x844021100844021100844021100844021100844021100844021100,0x7bbfc000000001eeff000000000,0x8440211008440211008440211007bbfe110084401eeff844021100,0x40,0x0,0x40⟩
-def v9 : W := ⟨0xfc0,0xfffffffffffffc0000000000000,0xe00038000e00038000e00038000e00038000e00038000e00038,0xfff1fffc7fff1c0000000000000,0xe00038000e00038000e00038fff1fffc7fff1c0038000e00038,0x40000000,0x0,0x40000000⟩
-def v10 : W := ⟨0x3f03f,0x3fffffffffffff00000000000003fffffffffffff,0x71c01c70071c01c70071c01c70071c01c70071c01c70071c01c7,0x3fe38ff8e3fe3800000000000003fe38ff8e3fe38,0x71c01c70071ffe38ff8e3fe380071c01c70071ffe38ff8e3fe38,0x0,0x0,0x0⟩
-def v11 : W := ⟨0xfc003f,0x3ffffffffc000000000000000000000000003fffffffffffff,0x781c1e070781c1e070781c1e070781c1e070781c1e070781c1e07,0x3e1f8f87e0000000000000000000000000003e1f8f87e3e1f8,0x781fe1f8f87e01e070781c1e070781c1e070781fe1f8f87e3e1f8,0x0,0x0,0x0⟩
-def v12 : W := ⟨0x410413f,0xffffc0000000000000ffffffffffffffffff,0x2201c88072201c88072201c88072201c88072201c88072201c8807,0xddfe00000000000000ddfe377f8ddfe377f8,0x2201c88072201c8807ddfe088072201c8807ddfe377f8ddfe377f8,0x0,0x0,0x0⟩
-def v13 : W := ⟨0x820823f,0xffffc0000ffffc000000000000000003ffff00003fffffffffffff,0x21c00870021c00870021c00870021c00870021c00870021c0087,0xffde00000ffde0000000000000000003ff7800003ff78ffde3ff78,0xffde00087ffde000870021c00870021fff780021fff78ffde3ff78,0x0,0x0,0x0⟩
-def v14 : W := ⟨0x1041043f,0x3ffff00003ffff00000000000000000000003fffffffffffff,0x4009d00274009d00274009d00274009d00274009d00274009d0027,0x2ffd800002ffd800000000000000000000002ffd8bff62ffd8,0x4009effd84009effd84009d00274009d00274009effd8bff62ffd8,0x0,0x0,0x0⟩
-def v15 : W := ⟨0x3ffc0,0x3ffffffffffffffffffffffffffc0000000000000,0x7e001f8007e001f8007e001f8007e001f8007e001f8007e001f8,0x3fe07ff81ffe07ff81ffe07ff81c0000000000000,0x7e001f8007e3fe07ff81ffe07ff81ffe07ff81c01f8007e001f8,0x0,0x0,0x0⟩
-def v16 : W := ⟨0xfc0fc0,0x3ffffffffc0000000000000fffffffffffffc0000000000000,0x78e01e38078e01e38078e01e38078e01e38078e01e38078e01e38,0x3e1c7f871c0000000000000f871fe1c7f871c0000000000000,0x78e3e1c7f871c1e38078e01e38f871fe1c7f871c1e38078e01e38,0x0,0x0,0x0⟩
-def v17 : W := ⟨0x1041fc1,0x3fffffffffffffffffc000000003ffff,0x88e02238088e02238088e02238088e02238088e02238088e02238,0x3ddc7f771fddc7f771c000000003ddc7,0x88e02238088e02238088e3ddc7f771fddc7f771c2238088e3ddc7,0x0,0x0,0x0⟩
-def v18 : W := ⟨0x8208fc8,0xffffc0000ffffc0000000000000fffffffffffffc0000ffffc0000,0x2e000b8002e000b8002e000b8002e000b8002e000b8002e000b8,0xffd1c0000ffd1c0000000000000ffd1fff47ffd1c0000ffd1c0000,0xffd1c00b8ffd1c00b8002e000b8ffd1fff47ffd1c00b8ffd1c00b8,0x0,0x0,0x0⟩
-def v19 : W := ⟨0x10410fd0,0x3ffff00003ffff000000000fffffffffffffc0000000000000,0x400f1003c400f1003c400f1003c400f1003c400f1003c400f1003c,0x2ffc300002ffc3000000000bff0effc3bff0c0000000000000,0x400f2ffc3400f2ffc3400f1003cbff0effc3bff0d003c400f1003c,0x0,0x0,0x0⟩
-def v20 : W := ⟨0xfff000,0x3ffffffffffffffffffffff000000000000000000000000000,0x7f001fc007f001fc007f001fc007f001fc007f001fc007f001fc0,0x3e03ff80ffe03ff80ffe03f000000000000000000000000000,0x7f03e03ff80ffe03ff80ffe03f07f001fc007f001fc007f001fc0,0x0,0x0,0x0⟩
-def v21 : W := ⟨0x823f208,0xffffc0000ffffffffffffffffff00003ffff000000000ffffc0000,0x70001c00070001c00070001c00070001c00070001c00070001c0,0xff8fc0000ff8fffe3fff8fffe3f00003fe3f000000000ff8fc0000,0xff8fc01c0ff8fffe3fff8fffe3f00703fe3f0070001c0ff8fc01c0,0x0,0x0,0x0⟩
-def v22 : W := ⟨0x2083f820,0x3fffffffffffffffffc000000003ffff000000000,0x8470211c08470211c08470211c08470211c08470211c08470211c0,0x1ee3f7b8fdee3f7b8fc000000001ee3f000000000,0x8470211c084701ee3f7b8fdee3f7b8fe11c084701ee3f8470211c0,0x0,0x0,0x0⟩
-def v23 : W := ⟨0x1fc1041,0x3ffffffffc000000003ffff00000000000000000000003ffff,0xf8203e080f8203e080f8203e080f8203e080f8203e080f8203e08,0x3c1f7f07dc000000003c1f700000000000000000000003c1f7,0xf823c1f7f07dc3e080f823c1f70f8203e080f8203e080f823c1f7,0x0,0x0,0x0⟩
-def v24 : W := ⟨0x4fc4104,0x3ffffffffc0000ffffc0000000000000ffffc0000000000000,0x278089e02278089e02278089e02278089e02278089e02278089e02,0x361fdd87f40000d87f40000000000000d87f40000000000000,0x2780b61fdd87f49e02d87f49e02278089e02d87f49e02278089e02,0x0,0x0,0x0⟩
-def v25 : W := ⟨0x8fc8208,0xfffffffffffffc000000000000000003ffff000000000ffffc0000,0x7a001e8007a001e8007a001e8007a001e8007a001e8007a001e80,0xf85ffe17ff85fc000000000000000003e17f000000000f85fc0000,0xf85ffe17ff85fc1e8007a001e8007a03e17f07a001e80f85fc1e80,0x0,0x0,0x0⟩
-def v26 : W := ⟨0x20fe0820,0x3ffffffffc0000000000000ffffc000000003ffff000000000,0x87c021f0087c021f0087c021f0087c021f0087c021f0087c021f00,0x1e0ff783fc0000000000000783fc000000001e0ff000000000,0x87c01e0ff783fe1f0087c021f00783fe1f0087c01e0ff87c021f00,0x0,0x0,0x0⟩
-def v27 : W := ⟨0x9249249,0xffffc0000ffffc000000003ffff00003ffff000000000fffffffff,0x8a20228808a20228808a20228808a20228808a20228808a202288,0xf75dc0000f75dc000000003dd7700003dd77000000000f75dfdd77,0xf75dc2288f75dc228808a23dd7708a23dd7708a202288f75dfdd77,0x0,0x0,0x0⟩
-def v28 : W := ⟨0xc30c30c,0xffffc0000ffffc0000ffffc000000003ffffffffc0000ffffc0000,0x222088882222088882222088882222088882222088882222088882,0xdddf40000dddf40000dddf4000000003777ddddf40000dddf40000,0xdddf48882dddf48882dddf488822220b777ddddf48882dddf48882,0x0,0x0,0x0⟩
-def v29 : W := ⟨0x18618618,0xffffffffffffffffff00000000000003ffff000000000ffffc0000,0x4029100a44029100a44029100a44029100a44029100a44029100a4,0xbfd6eff5bbfd6eff5b00000000000002ff5b000000000bfd6c0000,0xbfd6eff5bbfd6eff5b4029100a440292ff5b4029100a4bfd6d00a4,0x0,0x0,0x0⟩
-def v30 : W := ⟨0x28a28a28,0xffffc0000ffffc0000000000000fffffffff00003ffffffffc0000,0x846021180846021180846021180846021180846021180846021180,0x7b9fc00007b9fc00000000000007b9fdee7f00001ee7f7b9fc0000,0x7b9fe11807b9fe11808460211807b9fdee7f84601ee7f7b9fe1180,0x0,0x0,0x0⟩
-def v31 : W := ⟨0x3fffffc0,0xffffffffffffffffffffffffffffffffffffffffc0000000000000,0xfffe3fff8fffe3fff8fffe3fff8fffe3fff8fffe3fff8fffe3fff8,0x1c00070001c00070001c00070001c00070001c0000000000000,0x1c00070001c00070001c00070001c00070001ffff8fffe3fff8,0x0,0x1000000000,0x1000000000⟩
-def v32 : W := ⟨0x3ffff03f,0xfffffffffffffffffffffffffff00000000000003fffffffffffff,0xfff1fffc7fff1fffc7fff1fffc7fff1fffc7fff1fffc7fff1fffc7,0xe00038000e00038000e00038000000000000000038000e00038,0xe00038000e00038000e00038fff1fffc7fff1c0038000e00038,0x0,0x40000000,0x40000000⟩
-def v33 : W := ⟨0x3ffc0fff,0xfffffffffffffc0000000000000fffffffffffffffffffffffffff,0xff8fffe3fff8fffe3fff8fffe3fff8fffe3fff8fffe3fff8fffe3f,0x70001c00070000000000000000070001c00070001c00070001c0,0x70001c000703fe3fff8fffe3f0070001c00070001c00070001c0,0x0,0x0,0x0⟩
-def v34 : W := ⟨0x37df7df7,0x3ffff00003fffffffffffffffffc0000fffffffff00003ffff,0xffdffff7fffdffff7fffdffff7fffdffff7fffdffff7fffdffff7f,0x80000000080002000080002000000002000080000000080,0xffdfc0080ffdfc008000200008000203ff7f002000080ffdfc0080,0x0,0x1000000,0x1000000⟩
-def s0 : St := ⟨0xfff,0x20861820820,[v0,v1,v2,v3,v4,v5,v6,v7,v8]⟩
-def s1 : St := ⟨0xfff,0x21821820820,[v0,v9,v2,v3,v4,v5,v6,v7,v8]⟩
-def s2 : St := ⟨0xfff,0x20821820820,[v0,v1,v9,v2,v3,v4,v5,v6,v7,v8]⟩
-def s3 : St := ⟨0x3f03f,0x20861820820,[v10,v1,v9,v3,v4,v5,v6,v7,v8]⟩
-def s4 : St := ⟨0x3f03f,0x21861820820,[v10,v2,v9,v3,v4,v5,v6,v7,v8]⟩
-def s5 : St := ⟨0x3f03f,0x20861820820,[v10,v1,v2,v9,v3,v4,v5,v6,v7,v8]⟩
-def s6 : St := ⟨0xfc003f,0x20861820820,[v11,v1,v9,v2,v4,v5,v6,v7,v8]⟩
-def s7 : St := ⟨0x410413f,0x21861820820,[v12,v9,v2,v3,v4,v6,v7,v8]⟩
-def s8 : St := ⟨0x410413f,0x20861820820,[v12,v1,v9,v2,v3,v4,v6,v7,v8]⟩
-def s9 : St := ⟨0x820823f,0x21860820820,[v13,v6,v9,v2,v3,v4,v5,v7,v8]⟩
-def s10 : St := ⟨0x820823f,0x20860820820,[v13,v1,v6,v9,v2,v3,v4,v5,v7,v8]⟩
-def s11 : St := ⟨0x1041043f,0x21861820820,[v14,v9,v2,v3,v4,v5,v6,v8]⟩
-def s12 : St := ⟨0x1041043f,0x20861820820,[v14,v1,v9,v2,v3,v4,v5,v6,v8]⟩
-def s13 : St := ⟨0x3ffc0,0x21821820820,[v15,v9,v1,v3,v4,v5,v6,v7,v8]⟩
-def s14 : St := ⟨0x3ffc0,0x21861820820,[v15,v2,v1,v3,v4,v5,v6,v7,v8]⟩
-def s15 : St := ⟨0x3ffc0,0x21821820820,[v15,v9,v2,v1,v3,v4,v5,v6,v7,v8]⟩
-def s16 : St := ⟨0xfc0fc0,0x21821820820,[v16,v9,v1,v2,v4,v5,v6,v7,v8]⟩
-def s17 : St := ⟨0x1041fc1,0x21861820820,[v17,v1,v2,v3,v5,v6,v7,v8]⟩
-def s18 : St := ⟨0x1041fc1,0x21821820820,[v17,v9,v1,v2,v3,v5,v6,v7,v8]⟩
-def s19 : St := ⟨0x8208fc8,0x21860820820,[v18,v6,v1,v2,v3,v4,v5,v7,v8]⟩
-def s20 : St := ⟨0x8208fc8,0x21820820820,[v18,v9,v6,v1,v2,v3,v4,v5,v7,v8]⟩
-def s21 : St := ⟨0x10410fd0,0x21861820820,[v19,v1,v2,v3,v4,v5,v6,v8]⟩
-def s22 : St := ⟨0x10410fd0,0x21821820820,[v19,v9,v1,v2,v3,v4,v5,v6,v8]⟩
-def s23 : St := ⟨0xfff000,0x21861820820,[v20,v2,v1,v9,v4,v5,v6,v7,v8]⟩
-def s24 : St := ⟨0x823f208,0x21861820820,[v21,v2,v1,v9,v3,v4,v5,v7,v8]⟩
-def s25 : St := ⟨0x823f208,0x21860820820,[v21,v2,v6,v1,v9,v3,v4,v5,v7,v8]⟩
-def s26 : St := ⟨0x2083f820,0x21861820820,[v22,v1,v9,v3,v4,v5,v6,v7]⟩
-def s27 : St := ⟨0x2083f820,0x21861820820,[v22,v2,v1,v9,v3,v4,v5,v6,v7]⟩
-def s28 : St := ⟨0x1fc1041,0x21861820820,[v23,v1,v9,v2,v5,v6,v7,v8]⟩
-def s29 : St := ⟨0x4fc4104,0x21861820820,[v24,v1,v9,v2,v4,v6,v7,v8]⟩
-def s30 : St := ⟨0x8fc8208,0x21860820820,[v25,v6,v1,v9,v2,v4,v5,v7,v8]⟩
-def s31 : St := ⟨0x20fe0820,0x21861820820,[v26,v1,v9,v2,v4,v5,v6,v7]⟩
-def s32 : St := ⟨0x9249249,0x21860820820,[v27,v6,v1,v9,v2,v3,v5,v7,v8]⟩
-def s33 : St := ⟨0xc30c30c,0x21860820820,[v28,v6,v1,v9,v2,v3,v4,v7,v8]⟩
-def s34 : St := ⟨0x18618618,0x21860820820,[v29,v6,v1,v9,v2,v3,v4,v5,v8]⟩
-def s35 : St := ⟨0x28a28a28,0x21860820820,[v30,v6,v1,v9,v2,v3,v4,v5,v7]⟩
-def s36 : St := ⟨0x3fffffc0,0x20861820820,[v31,v9,v2,v3,v4,v5,v6,v7,v8]⟩
-def s37 : St := ⟨0x3ffff03f,0x21821820820,[v32,v1,v2,v3,v4,v5,v6,v7,v8]⟩
-def s38 : St := ⟨0x3ffc0fff,0x21861820820,[v33,v1,v9,v3,v4,v5,v6,v7,v8]⟩
-def s39 : St := ⟨0x3ffc0fff,0x21861820820,[v33,v2,v1,v9,v3,v4,v5,v6,v7,v8]⟩
-def s40 : St := ⟨0x37df7df7,0x21860820820,[v34,v1,v9,v2,v3,v4,v5,v7,v8]⟩
-theorem recoverbinary : binary = [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23,s24,s25,s26,s27,s28,s29,s30,s31,s32,s33,s34,s35] := by rfl
-theorem recoverunary : unary = [s36,s37,s38,s39,s40] := by rfl
-def okChild (nu : Nat) (s : St) := !noptF 0x3fffffff 0x8615b29 0x379ea4d6 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 11 nu s.ls s.pz s.ws
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def go (nu : Nat) (x : St) := !noptF 0x3fffffff 0x8615b29 0x379ea4d6 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 10 nu x.ls x.pz x.ws
-def bKids (x : St) := kidsLB 0x3fffffff 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 10 x
-def uKids (x : St) := kidsLU 0x3fffffff 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 10 x
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem nextSplit (x : St) (ng : !isGoalW 0x8615b29 x.ws = true)
-    (hb : (bKids x).all (go 1) = true) (hu : (uKids x).all (go 0) = true) : okChild 1 x = true := by
-  have e := expand_refute 0x3fffffff 0x8615b29 0x379ea4d6 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 8 1 [x] (by simpa using ng) (by simpa [bKids,go] using hb) (by simpa [uKids,go] using hu)
-  simpa [okChild] using e
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem exhaustiveStart :
-    (((mkInpw 0x3fffffff 0x8615b29 [(0x2f02fbef,10),(8255455,11),(0x39e79e79,11),(0x3cf3cf3c,11),(14114165,10),(0x3ffff03f,10),(0x3fffffc0,10)]).sublists.filter (okRoot 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 0x228a2861862 12)).map
-      (fun l => (⟨0,0x228a2861862 - sumC l,l⟩ : St))) = [root] := by rfl
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass0 : okChild 1 s0 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass1 : okChild 1 s1 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass2 : okChild 1 s2 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass3 : okChild 1 s3 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline4 := bKids s4
-theorem hb4_0 : sliceOK bline4 (go 1) 0 3 := by decide +kernel
-theorem hb4_3 : sliceOK bline4 (go 1) 3 3 := by decide +kernel
-theorem hb4_6 : sliceOK bline4 (go 1) 6 3 := by decide +kernel
-theorem hb4_9 : sliceOK bline4 (go 1) 9 3 := by decide +kernel
-theorem hb4_12 : sliceOK bline4 (go 1) 12 3 := by decide +kernel
-theorem hb4_15 : sliceOK bline4 (go 1) 15 3 := by decide +kernel
-theorem hb4_18 : sliceOK bline4 (go 1) 18 3 := by decide +kernel
-theorem hb4_21 : sliceOK bline4 (go 1) 21 3 := by decide +kernel
-theorem hb4_24 : sliceOK bline4 (go 1) 24 3 := by decide +kernel
-theorem bAll4 : bline4.all (go 1) = true := by
-  change (bline4.drop 0).all (go 1) = true
-  apply joinSlice hb4_0
-  apply joinSlice hb4_3
-  apply joinSlice hb4_6
-  apply joinSlice hb4_9
-  apply joinSlice hb4_12
-  apply joinSlice hb4_15
-  apply joinSlice hb4_18
-  apply joinSlice hb4_21
-  apply joinSlice hb4_24
-  exact endSlices (by decide +kernel)
-def uline4 := uKids s4
-theorem hu4_0 : sliceOK uline4 (go 0) 0 3 := by decide +kernel
-theorem hu4_3 : sliceOK uline4 (go 0) 3 3 := by decide +kernel
-theorem uAll4 : uline4.all (go 0) = true := by
-  change (uline4.drop 0).all (go 0) = true
-  apply joinSlice hu4_0
-  apply joinSlice hu4_3
-  exact endSlices (by decide +kernel)
-theorem pass4 : okChild 1 s4 = true := nextSplit _ (by decide +kernel) bAll4 uAll4
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline5 := bKids s5
-theorem hb5_0 : sliceOK bline5 (go 1) 0 3 := by decide +kernel
-theorem hb5_3 : sliceOK bline5 (go 1) 3 3 := by decide +kernel
-theorem hb5_6 : sliceOK bline5 (go 1) 6 3 := by decide +kernel
-theorem hb5_9 : sliceOK bline5 (go 1) 9 3 := by decide +kernel
-theorem hb5_12 : sliceOK bline5 (go 1) 12 3 := by decide +kernel
-theorem hb5_15 : sliceOK bline5 (go 1) 15 3 := by decide +kernel
-theorem hb5_18 : sliceOK bline5 (go 1) 18 3 := by decide +kernel
-theorem hb5_21 : sliceOK bline5 (go 1) 21 3 := by decide +kernel
-theorem hb5_24 : sliceOK bline5 (go 1) 24 3 := by decide +kernel
-theorem hb5_27 : sliceOK bline5 (go 1) 27 3 := by decide +kernel
-theorem bAll5 : bline5.all (go 1) = true := by
-  change (bline5.drop 0).all (go 1) = true
-  apply joinSlice hb5_0
-  apply joinSlice hb5_3
-  apply joinSlice hb5_6
-  apply joinSlice hb5_9
-  apply joinSlice hb5_12
-  apply joinSlice hb5_15
-  apply joinSlice hb5_18
-  apply joinSlice hb5_21
-  apply joinSlice hb5_24
-  apply joinSlice hb5_27
-  exact endSlices (by decide +kernel)
-def uline5 := uKids s5
-theorem hu5_0 : sliceOK uline5 (go 0) 0 3 := by decide +kernel
-theorem hu5_3 : sliceOK uline5 (go 0) 3 3 := by decide +kernel
-theorem uAll5 : uline5.all (go 0) = true := by
-  change (uline5.drop 0).all (go 0) = true
-  apply joinSlice hu5_0
-  apply joinSlice hu5_3
-  exact endSlices (by decide +kernel)
-theorem pass5 : okChild 1 s5 = true := nextSplit _ (by decide +kernel) bAll5 uAll5
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass6 : okChild 1 s6 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline7 := bKids s7
-theorem hb7_0 : sliceOK bline7 (go 1) 0 3 := by decide +kernel
-theorem hb7_3 : sliceOK bline7 (go 1) 3 3 := by decide +kernel
-theorem hb7_6 : sliceOK bline7 (go 1) 6 3 := by decide +kernel
-theorem hb7_9 : sliceOK bline7 (go 1) 9 3 := by decide +kernel
-theorem hb7_12 : sliceOK bline7 (go 1) 12 3 := by decide +kernel
-theorem hb7_15 : sliceOK bline7 (go 1) 15 3 := by decide +kernel
-theorem bAll7 : bline7.all (go 1) = true := by
-  change (bline7.drop 0).all (go 1) = true
-  apply joinSlice hb7_0
-  apply joinSlice hb7_3
-  apply joinSlice hb7_6
-  apply joinSlice hb7_9
-  apply joinSlice hb7_12
-  apply joinSlice hb7_15
-  exact endSlices (by decide +kernel)
-def uline7 := uKids s7
-theorem hu7_0 : sliceOK uline7 (go 0) 0 3 := by decide +kernel
-theorem hu7_3 : sliceOK uline7 (go 0) 3 3 := by decide +kernel
-theorem uAll7 : uline7.all (go 0) = true := by
-  change (uline7.drop 0).all (go 0) = true
-  apply joinSlice hu7_0
-  apply joinSlice hu7_3
-  exact endSlices (by decide +kernel)
-theorem pass7 : okChild 1 s7 = true := nextSplit _ (by decide +kernel) bAll7 uAll7
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline8 := bKids s8
-theorem hb8_0 : sliceOK bline8 (go 1) 0 3 := by decide +kernel
-theorem hb8_3 : sliceOK bline8 (go 1) 3 3 := by decide +kernel
-theorem hb8_6 : sliceOK bline8 (go 1) 6 3 := by decide +kernel
-theorem hb8_9 : sliceOK bline8 (go 1) 9 3 := by decide +kernel
-theorem hb8_12 : sliceOK bline8 (go 1) 12 3 := by decide +kernel
-theorem hb8_15 : sliceOK bline8 (go 1) 15 3 := by decide +kernel
-theorem hb8_18 : sliceOK bline8 (go 1) 18 3 := by decide +kernel
-theorem bAll8 : bline8.all (go 1) = true := by
-  change (bline8.drop 0).all (go 1) = true
-  apply joinSlice hb8_0
-  apply joinSlice hb8_3
-  apply joinSlice hb8_6
-  apply joinSlice hb8_9
-  apply joinSlice hb8_12
-  apply joinSlice hb8_15
-  apply joinSlice hb8_18
-  exact endSlices (by decide +kernel)
-def uline8 := uKids s8
-theorem hu8_0 : sliceOK uline8 (go 0) 0 3 := by decide +kernel
-theorem hu8_3 : sliceOK uline8 (go 0) 3 3 := by decide +kernel
-theorem uAll8 : uline8.all (go 0) = true := by
-  change (uline8.drop 0).all (go 0) = true
-  apply joinSlice hu8_0
-  apply joinSlice hu8_3
-  exact endSlices (by decide +kernel)
-theorem pass8 : okChild 1 s8 = true := nextSplit _ (by decide +kernel) bAll8 uAll8
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline9 := bKids s9
-theorem hb9_0 : sliceOK bline9 (go 1) 0 3 := by decide +kernel
-theorem hb9_3 : sliceOK bline9 (go 1) 3 3 := by decide +kernel
-theorem hb9_6 : sliceOK bline9 (go 1) 6 3 := by decide +kernel
-theorem hb9_9 : sliceOK bline9 (go 1) 9 3 := by decide +kernel
-theorem hb9_12 : sliceOK bline9 (go 1) 12 3 := by decide +kernel
-theorem hb9_15 : sliceOK bline9 (go 1) 15 3 := by decide +kernel
-theorem hb9_18 : sliceOK bline9 (go 1) 18 3 := by decide +kernel
-theorem bAll9 : bline9.all (go 1) = true := by
-  change (bline9.drop 0).all (go 1) = true
-  apply joinSlice hb9_0
-  apply joinSlice hb9_3
-  apply joinSlice hb9_6
-  apply joinSlice hb9_9
-  apply joinSlice hb9_12
-  apply joinSlice hb9_15
-  apply joinSlice hb9_18
-  exact endSlices (by decide +kernel)
-def uline9 := uKids s9
-theorem hu9_0 : sliceOK uline9 (go 0) 0 3 := by decide +kernel
-theorem hu9_3 : sliceOK uline9 (go 0) 3 3 := by decide +kernel
-theorem uAll9 : uline9.all (go 0) = true := by
-  change (uline9.drop 0).all (go 0) = true
-  apply joinSlice hu9_0
-  apply joinSlice hu9_3
-  exact endSlices (by decide +kernel)
-theorem pass9 : okChild 1 s9 = true := nextSplit _ (by decide +kernel) bAll9 uAll9
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass10 : okChild 1 s10 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline11 := bKids s11
-theorem hb11_0 : sliceOK bline11 (go 1) 0 3 := by decide +kernel
-theorem hb11_3 : sliceOK bline11 (go 1) 3 3 := by decide +kernel
-theorem hb11_6 : sliceOK bline11 (go 1) 6 3 := by decide +kernel
-theorem hb11_9 : sliceOK bline11 (go 1) 9 3 := by decide +kernel
-theorem bAll11 : bline11.all (go 1) = true := by
-  change (bline11.drop 0).all (go 1) = true
-  apply joinSlice hb11_0
-  apply joinSlice hb11_3
-  apply joinSlice hb11_6
-  apply joinSlice hb11_9
-  exact endSlices (by decide +kernel)
-def uline11 := uKids s11
-theorem hu11_0 : sliceOK uline11 (go 0) 0 3 := by decide +kernel
-theorem hu11_3 : sliceOK uline11 (go 0) 3 3 := by decide +kernel
-theorem uAll11 : uline11.all (go 0) = true := by
-  change (uline11.drop 0).all (go 0) = true
-  apply joinSlice hu11_0
-  apply joinSlice hu11_3
-  exact endSlices (by decide +kernel)
-theorem pass11 : okChild 1 s11 = true := nextSplit _ (by decide +kernel) bAll11 uAll11
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass12 : okChild 1 s12 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass13 : okChild 1 s13 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline14 := bKids s14
-theorem hb14_0 : sliceOK bline14 (go 1) 0 3 := by decide +kernel
-theorem hb14_3 : sliceOK bline14 (go 1) 3 3 := by decide +kernel
-theorem hb14_6 : sliceOK bline14 (go 1) 6 3 := by decide +kernel
-theorem hb14_9 : sliceOK bline14 (go 1) 9 3 := by decide +kernel
-theorem hb14_12 : sliceOK bline14 (go 1) 12 3 := by decide +kernel
-theorem hb14_15 : sliceOK bline14 (go 1) 15 3 := by decide +kernel
-theorem hb14_18 : sliceOK bline14 (go 1) 18 3 := by decide +kernel
-theorem hb14_21 : sliceOK bline14 (go 1) 21 3 := by decide +kernel
-theorem bAll14 : bline14.all (go 1) = true := by
-  change (bline14.drop 0).all (go 1) = true
-  apply joinSlice hb14_0
-  apply joinSlice hb14_3
-  apply joinSlice hb14_6
-  apply joinSlice hb14_9
-  apply joinSlice hb14_12
-  apply joinSlice hb14_15
-  apply joinSlice hb14_18
-  apply joinSlice hb14_21
-  exact endSlices (by decide +kernel)
-def uline14 := uKids s14
-theorem hu14_0 : sliceOK uline14 (go 0) 0 3 := by decide +kernel
-theorem hu14_3 : sliceOK uline14 (go 0) 3 3 := by decide +kernel
-theorem uAll14 : uline14.all (go 0) = true := by
-  change (uline14.drop 0).all (go 0) = true
-  apply joinSlice hu14_0
-  apply joinSlice hu14_3
-  exact endSlices (by decide +kernel)
-theorem pass14 : okChild 1 s14 = true := nextSplit _ (by decide +kernel) bAll14 uAll14
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline15 := bKids s15
-theorem hb15_0 : sliceOK bline15 (go 1) 0 3 := by decide +kernel
-theorem hb15_3 : sliceOK bline15 (go 1) 3 3 := by decide +kernel
-theorem hb15_6 : sliceOK bline15 (go 1) 6 3 := by decide +kernel
-theorem hb15_9 : sliceOK bline15 (go 1) 9 3 := by decide +kernel
-theorem hb15_12 : sliceOK bline15 (go 1) 12 3 := by decide +kernel
-theorem hb15_15 : sliceOK bline15 (go 1) 15 3 := by decide +kernel
-theorem hb15_18 : sliceOK bline15 (go 1) 18 3 := by decide +kernel
-theorem hb15_21 : sliceOK bline15 (go 1) 21 3 := by decide +kernel
-theorem hb15_24 : sliceOK bline15 (go 1) 24 3 := by decide +kernel
-theorem bAll15 : bline15.all (go 1) = true := by
-  change (bline15.drop 0).all (go 1) = true
-  apply joinSlice hb15_0
-  apply joinSlice hb15_3
-  apply joinSlice hb15_6
-  apply joinSlice hb15_9
-  apply joinSlice hb15_12
-  apply joinSlice hb15_15
-  apply joinSlice hb15_18
-  apply joinSlice hb15_21
-  apply joinSlice hb15_24
-  exact endSlices (by decide +kernel)
-def uline15 := uKids s15
-theorem hu15_0 : sliceOK uline15 (go 0) 0 3 := by decide +kernel
-theorem hu15_3 : sliceOK uline15 (go 0) 3 3 := by decide +kernel
-theorem uAll15 : uline15.all (go 0) = true := by
-  change (uline15.drop 0).all (go 0) = true
-  apply joinSlice hu15_0
-  apply joinSlice hu15_3
-  exact endSlices (by decide +kernel)
-theorem pass15 : okChild 1 s15 = true := nextSplit _ (by decide +kernel) bAll15 uAll15
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass16 : okChild 1 s16 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline17 := bKids s17
-theorem hb17_0 : sliceOK bline17 (go 1) 0 3 := by decide +kernel
-theorem hb17_3 : sliceOK bline17 (go 1) 3 3 := by decide +kernel
-theorem hb17_6 : sliceOK bline17 (go 1) 6 3 := by decide +kernel
-theorem hb17_9 : sliceOK bline17 (go 1) 9 3 := by decide +kernel
-theorem hb17_12 : sliceOK bline17 (go 1) 12 3 := by decide +kernel
-theorem hb17_15 : sliceOK bline17 (go 1) 15 3 := by decide +kernel
-theorem hb17_18 : sliceOK bline17 (go 1) 18 3 := by decide +kernel
-theorem bAll17 : bline17.all (go 1) = true := by
-  change (bline17.drop 0).all (go 1) = true
-  apply joinSlice hb17_0
-  apply joinSlice hb17_3
-  apply joinSlice hb17_6
-  apply joinSlice hb17_9
-  apply joinSlice hb17_12
-  apply joinSlice hb17_15
-  apply joinSlice hb17_18
-  exact endSlices (by decide +kernel)
-def uline17 := uKids s17
-theorem hu17_0 : sliceOK uline17 (go 0) 0 3 := by decide +kernel
-theorem hu17_3 : sliceOK uline17 (go 0) 3 3 := by decide +kernel
-theorem uAll17 : uline17.all (go 0) = true := by
-  change (uline17.drop 0).all (go 0) = true
-  apply joinSlice hu17_0
-  apply joinSlice hu17_3
-  exact endSlices (by decide +kernel)
-theorem pass17 : okChild 1 s17 = true := nextSplit _ (by decide +kernel) bAll17 uAll17
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline18 := bKids s18
-theorem hb18_0 : sliceOK bline18 (go 1) 0 3 := by decide +kernel
-theorem hb18_3 : sliceOK bline18 (go 1) 3 3 := by decide +kernel
-theorem hb18_6 : sliceOK bline18 (go 1) 6 3 := by decide +kernel
-theorem hb18_9 : sliceOK bline18 (go 1) 9 3 := by decide +kernel
-theorem hb18_12 : sliceOK bline18 (go 1) 12 3 := by decide +kernel
-theorem hb18_15 : sliceOK bline18 (go 1) 15 3 := by decide +kernel
-theorem hb18_18 : sliceOK bline18 (go 1) 18 3 := by decide +kernel
-theorem hb18_21 : sliceOK bline18 (go 1) 21 3 := by decide +kernel
-theorem bAll18 : bline18.all (go 1) = true := by
-  change (bline18.drop 0).all (go 1) = true
-  apply joinSlice hb18_0
-  apply joinSlice hb18_3
-  apply joinSlice hb18_6
-  apply joinSlice hb18_9
-  apply joinSlice hb18_12
-  apply joinSlice hb18_15
-  apply joinSlice hb18_18
-  apply joinSlice hb18_21
-  exact endSlices (by decide +kernel)
-def uline18 := uKids s18
-theorem hu18_0 : sliceOK uline18 (go 0) 0 3 := by decide +kernel
-theorem hu18_3 : sliceOK uline18 (go 0) 3 3 := by decide +kernel
-theorem uAll18 : uline18.all (go 0) = true := by
-  change (uline18.drop 0).all (go 0) = true
-  apply joinSlice hu18_0
-  apply joinSlice hu18_3
-  exact endSlices (by decide +kernel)
-theorem pass18 : okChild 1 s18 = true := nextSplit _ (by decide +kernel) bAll18 uAll18
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline19 := bKids s19
-theorem hb19_0 : sliceOK bline19 (go 1) 0 3 := by decide +kernel
-theorem hb19_3 : sliceOK bline19 (go 1) 3 3 := by decide +kernel
-theorem hb19_6 : sliceOK bline19 (go 1) 6 3 := by decide +kernel
-theorem hb19_9 : sliceOK bline19 (go 1) 9 3 := by decide +kernel
-theorem hb19_12 : sliceOK bline19 (go 1) 12 3 := by decide +kernel
-theorem hb19_15 : sliceOK bline19 (go 1) 15 3 := by decide +kernel
-theorem hb19_18 : sliceOK bline19 (go 1) 18 3 := by decide +kernel
-theorem bAll19 : bline19.all (go 1) = true := by
-  change (bline19.drop 0).all (go 1) = true
-  apply joinSlice hb19_0
-  apply joinSlice hb19_3
-  apply joinSlice hb19_6
-  apply joinSlice hb19_9
-  apply joinSlice hb19_12
-  apply joinSlice hb19_15
-  apply joinSlice hb19_18
-  exact endSlices (by decide +kernel)
-def uline19 := uKids s19
-theorem hu19_0 : sliceOK uline19 (go 0) 0 3 := by decide +kernel
-theorem hu19_3 : sliceOK uline19 (go 0) 3 3 := by decide +kernel
-theorem uAll19 : uline19.all (go 0) = true := by
-  change (uline19.drop 0).all (go 0) = true
-  apply joinSlice hu19_0
-  apply joinSlice hu19_3
-  exact endSlices (by decide +kernel)
-theorem pass19 : okChild 1 s19 = true := nextSplit _ (by decide +kernel) bAll19 uAll19
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass20 : okChild 1 s20 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline21 := bKids s21
-theorem hb21_0 : sliceOK bline21 (go 1) 0 3 := by decide +kernel
-theorem hb21_3 : sliceOK bline21 (go 1) 3 3 := by decide +kernel
-theorem hb21_6 : sliceOK bline21 (go 1) 6 3 := by decide +kernel
-theorem hb21_9 : sliceOK bline21 (go 1) 9 3 := by decide +kernel
-theorem bAll21 : bline21.all (go 1) = true := by
-  change (bline21.drop 0).all (go 1) = true
-  apply joinSlice hb21_0
-  apply joinSlice hb21_3
-  apply joinSlice hb21_6
-  apply joinSlice hb21_9
-  exact endSlices (by decide +kernel)
-def uline21 := uKids s21
-theorem hu21_0 : sliceOK uline21 (go 0) 0 3 := by decide +kernel
-theorem hu21_3 : sliceOK uline21 (go 0) 3 3 := by decide +kernel
-theorem uAll21 : uline21.all (go 0) = true := by
-  change (uline21.drop 0).all (go 0) = true
-  apply joinSlice hu21_0
-  apply joinSlice hu21_3
-  exact endSlices (by decide +kernel)
-theorem pass21 : okChild 1 s21 = true := nextSplit _ (by decide +kernel) bAll21 uAll21
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass22 : okChild 1 s22 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline23 := bKids s23
-theorem hb23_0 : sliceOK bline23 (go 1) 0 3 := by decide +kernel
-theorem hb23_3 : sliceOK bline23 (go 1) 3 3 := by decide +kernel
-theorem hb23_6 : sliceOK bline23 (go 1) 6 3 := by decide +kernel
-theorem hb23_9 : sliceOK bline23 (go 1) 9 3 := by decide +kernel
-theorem hb23_12 : sliceOK bline23 (go 1) 12 3 := by decide +kernel
-theorem hb23_15 : sliceOK bline23 (go 1) 15 3 := by decide +kernel
-theorem hb23_18 : sliceOK bline23 (go 1) 18 3 := by decide +kernel
-theorem hb23_21 : sliceOK bline23 (go 1) 21 3 := by decide +kernel
-theorem hb23_24 : sliceOK bline23 (go 1) 24 3 := by decide +kernel
-theorem bAll23 : bline23.all (go 1) = true := by
-  change (bline23.drop 0).all (go 1) = true
-  apply joinSlice hb23_0
-  apply joinSlice hb23_3
-  apply joinSlice hb23_6
-  apply joinSlice hb23_9
-  apply joinSlice hb23_12
-  apply joinSlice hb23_15
-  apply joinSlice hb23_18
-  apply joinSlice hb23_21
-  apply joinSlice hb23_24
-  exact endSlices (by decide +kernel)
-def uline23 := uKids s23
-theorem hu23_0 : sliceOK uline23 (go 0) 0 3 := by decide +kernel
-theorem hu23_3 : sliceOK uline23 (go 0) 3 3 := by decide +kernel
-theorem uAll23 : uline23.all (go 0) = true := by
-  change (uline23.drop 0).all (go 0) = true
-  apply joinSlice hu23_0
-  apply joinSlice hu23_3
-  exact endSlices (by decide +kernel)
-theorem pass23 : okChild 1 s23 = true := nextSplit _ (by decide +kernel) bAll23 uAll23
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline24 := bKids s24
-theorem hb24_0 : sliceOK bline24 (go 1) 0 3 := by decide +kernel
-theorem hb24_3 : sliceOK bline24 (go 1) 3 3 := by decide +kernel
-theorem hb24_6 : sliceOK bline24 (go 1) 6 3 := by decide +kernel
-theorem hb24_9 : sliceOK bline24 (go 1) 9 3 := by decide +kernel
-theorem hb24_12 : sliceOK bline24 (go 1) 12 3 := by decide +kernel
-theorem bAll24 : bline24.all (go 1) = true := by
-  change (bline24.drop 0).all (go 1) = true
-  apply joinSlice hb24_0
-  apply joinSlice hb24_3
-  apply joinSlice hb24_6
-  apply joinSlice hb24_9
-  apply joinSlice hb24_12
-  exact endSlices (by decide +kernel)
-def uline24 := uKids s24
-theorem hu24_0 : sliceOK uline24 (go 0) 0 3 := by decide +kernel
-theorem hu24_3 : sliceOK uline24 (go 0) 3 3 := by decide +kernel
-theorem uAll24 : uline24.all (go 0) = true := by
-  change (uline24.drop 0).all (go 0) = true
-  apply joinSlice hu24_0
-  apply joinSlice hu24_3
-  exact endSlices (by decide +kernel)
-theorem pass24 : okChild 1 s24 = true := nextSplit _ (by decide +kernel) bAll24 uAll24
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline25 := bKids s25
-theorem hb25_0 : sliceOK bline25 (go 1) 0 3 := by decide +kernel
-theorem hb25_3 : sliceOK bline25 (go 1) 3 3 := by decide +kernel
-theorem hb25_6 : sliceOK bline25 (go 1) 6 3 := by decide +kernel
-theorem hb25_9 : sliceOK bline25 (go 1) 9 3 := by decide +kernel
-theorem hb25_12 : sliceOK bline25 (go 1) 12 3 := by decide +kernel
-theorem hb25_15 : sliceOK bline25 (go 1) 15 3 := by decide +kernel
-theorem hb25_18 : sliceOK bline25 (go 1) 18 3 := by decide +kernel
-theorem bAll25 : bline25.all (go 1) = true := by
-  change (bline25.drop 0).all (go 1) = true
-  apply joinSlice hb25_0
-  apply joinSlice hb25_3
-  apply joinSlice hb25_6
-  apply joinSlice hb25_9
-  apply joinSlice hb25_12
-  apply joinSlice hb25_15
-  apply joinSlice hb25_18
-  exact endSlices (by decide +kernel)
-def uline25 := uKids s25
-theorem hu25_0 : sliceOK uline25 (go 0) 0 3 := by decide +kernel
-theorem hu25_3 : sliceOK uline25 (go 0) 3 3 := by decide +kernel
-theorem uAll25 : uline25.all (go 0) = true := by
-  change (uline25.drop 0).all (go 0) = true
-  apply joinSlice hu25_0
-  apply joinSlice hu25_3
-  exact endSlices (by decide +kernel)
-theorem pass25 : okChild 1 s25 = true := nextSplit _ (by decide +kernel) bAll25 uAll25
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline26 := bKids s26
-theorem hb26_0 : sliceOK bline26 (go 1) 0 3 := by decide +kernel
-theorem hb26_3 : sliceOK bline26 (go 1) 3 3 := by decide +kernel
-theorem bAll26 : bline26.all (go 1) = true := by
-  change (bline26.drop 0).all (go 1) = true
-  apply joinSlice hb26_0
-  apply joinSlice hb26_3
-  exact endSlices (by decide +kernel)
-def uline26 := uKids s26
-theorem hu26_0 : sliceOK uline26 (go 0) 0 3 := by decide +kernel
-theorem hu26_3 : sliceOK uline26 (go 0) 3 3 := by decide +kernel
-theorem uAll26 : uline26.all (go 0) = true := by
-  change (uline26.drop 0).all (go 0) = true
-  apply joinSlice hu26_0
-  apply joinSlice hu26_3
-  exact endSlices (by decide +kernel)
-theorem pass26 : okChild 1 s26 = true := nextSplit _ (by decide +kernel) bAll26 uAll26
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass27 : okChild 1 s27 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline28 := bKids s28
-theorem hb28_0 : sliceOK bline28 (go 1) 0 3 := by decide +kernel
-theorem hb28_3 : sliceOK bline28 (go 1) 3 3 := by decide +kernel
-theorem hb28_6 : sliceOK bline28 (go 1) 6 3 := by decide +kernel
-theorem hb28_9 : sliceOK bline28 (go 1) 9 3 := by decide +kernel
-theorem hb28_12 : sliceOK bline28 (go 1) 12 3 := by decide +kernel
-theorem hb28_15 : sliceOK bline28 (go 1) 15 3 := by decide +kernel
-theorem hb28_18 : sliceOK bline28 (go 1) 18 3 := by decide +kernel
-theorem hb28_21 : sliceOK bline28 (go 1) 21 3 := by decide +kernel
-theorem bAll28 : bline28.all (go 1) = true := by
-  change (bline28.drop 0).all (go 1) = true
-  apply joinSlice hb28_0
-  apply joinSlice hb28_3
-  apply joinSlice hb28_6
-  apply joinSlice hb28_9
-  apply joinSlice hb28_12
-  apply joinSlice hb28_15
-  apply joinSlice hb28_18
-  apply joinSlice hb28_21
-  exact endSlices (by decide +kernel)
-def uline28 := uKids s28
-theorem hu28_0 : sliceOK uline28 (go 0) 0 3 := by decide +kernel
-theorem hu28_3 : sliceOK uline28 (go 0) 3 3 := by decide +kernel
-theorem hu28_6 : sliceOK uline28 (go 0) 6 3 := by decide +kernel
-theorem uAll28 : uline28.all (go 0) = true := by
-  change (uline28.drop 0).all (go 0) = true
-  apply joinSlice hu28_0
-  apply joinSlice hu28_3
-  apply joinSlice hu28_6
-  exact endSlices (by decide +kernel)
-theorem pass28 : okChild 1 s28 = true := nextSplit _ (by decide +kernel) bAll28 uAll28
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline29 := bKids s29
-theorem hb29_0 : sliceOK bline29 (go 1) 0 3 := by decide +kernel
-theorem hb29_3 : sliceOK bline29 (go 1) 3 3 := by decide +kernel
-theorem hb29_6 : sliceOK bline29 (go 1) 6 3 := by decide +kernel
-theorem hb29_9 : sliceOK bline29 (go 1) 9 3 := by decide +kernel
-theorem hb29_12 : sliceOK bline29 (go 1) 12 3 := by decide +kernel
-theorem hb29_15 : sliceOK bline29 (go 1) 15 3 := by decide +kernel
-theorem hb29_18 : sliceOK bline29 (go 1) 18 3 := by decide +kernel
-theorem hb29_21 : sliceOK bline29 (go 1) 21 3 := by decide +kernel
-theorem bAll29 : bline29.all (go 1) = true := by
-  change (bline29.drop 0).all (go 1) = true
-  apply joinSlice hb29_0
-  apply joinSlice hb29_3
-  apply joinSlice hb29_6
-  apply joinSlice hb29_9
-  apply joinSlice hb29_12
-  apply joinSlice hb29_15
-  apply joinSlice hb29_18
-  apply joinSlice hb29_21
-  exact endSlices (by decide +kernel)
-def uline29 := uKids s29
-theorem hu29_0 : sliceOK uline29 (go 0) 0 3 := by decide +kernel
-theorem hu29_3 : sliceOK uline29 (go 0) 3 3 := by decide +kernel
-theorem hu29_6 : sliceOK uline29 (go 0) 6 3 := by decide +kernel
-theorem uAll29 : uline29.all (go 0) = true := by
-  change (uline29.drop 0).all (go 0) = true
-  apply joinSlice hu29_0
-  apply joinSlice hu29_3
-  apply joinSlice hu29_6
-  exact endSlices (by decide +kernel)
-theorem pass29 : okChild 1 s29 = true := nextSplit _ (by decide +kernel) bAll29 uAll29
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-def bline30 := bKids s30
-theorem hb30_0 : sliceOK bline30 (go 1) 0 3 := by decide +kernel
-theorem hb30_3 : sliceOK bline30 (go 1) 3 3 := by decide +kernel
-theorem hb30_6 : sliceOK bline30 (go 1) 6 3 := by decide +kernel
-theorem hb30_9 : sliceOK bline30 (go 1) 9 3 := by decide +kernel
-theorem hb30_12 : sliceOK bline30 (go 1) 12 3 := by decide +kernel
-theorem hb30_15 : sliceOK bline30 (go 1) 15 3 := by decide +kernel
-theorem hb30_18 : sliceOK bline30 (go 1) 18 3 := by decide +kernel
-theorem bAll30 : bline30.all (go 1) = true := by
-  change (bline30.drop 0).all (go 1) = true
-  apply joinSlice hb30_0
-  apply joinSlice hb30_3
-  apply joinSlice hb30_6
-  apply joinSlice hb30_9
-  apply joinSlice hb30_12
-  apply joinSlice hb30_15
-  apply joinSlice hb30_18
-  exact endSlices (by decide +kernel)
-def uline30 := uKids s30
-theorem hu30_0 : sliceOK uline30 (go 0) 0 3 := by decide +kernel
-theorem hu30_3 : sliceOK uline30 (go 0) 3 3 := by decide +kernel
-theorem uAll30 : uline30.all (go 0) = true := by
-  change (uline30.drop 0).all (go 0) = true
-  apply joinSlice hu30_0
-  apply joinSlice hu30_3
-  exact endSlices (by decide +kernel)
-theorem pass30 : okChild 1 s30 = true := nextSplit _ (by decide +kernel) bAll30 uAll30
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass31 : okChild 1 s31 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass32 : okChild 1 s32 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass33 : okChild 1 s33 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass34 : okChild 1 s34 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass35 : okChild 1 s35 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass36 : okChild 0 s36 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass37 : okChild 0 s37 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass38 : okChild 0 s38 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass39 : okChild 0 s39 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-namespace PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
-theorem pass40 : okChild 0 s40 = true := by decide +kernel
-end PEqualNP.Outside.V_meta_124955__k14.Search.Hotspot
 namespace PEqualNP.Outside.V_meta_124955__k14.Search
-namespace Hotspot
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem hotspotDone : !noptF 0x3fffffff 0x8615b29 0x379ea4d6 0xffffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820820 12 1 root.ls root.pz root.ws = true := by
-  apply split
-  · rw [recoverbinary]
-    change List.all _ (okChild 1) = true
-    simp only [List.all_cons, List.all_nil, Bool.true_and, pass0,pass1,pass2,pass3,pass4,pass5,pass6,pass7,pass8,pass9,pass10,pass11,pass12,pass13,pass14,pass15,pass16,pass17,pass18,pass19,pass20,pass21,pass22,pass23,pass24,pass25,pass26,pass27,pass28,pass29,pass30,pass31,pass32,pass33,pass34,pass35]
-  · rw [recoverunary]
-    change List.all _ (okChild 0) = true
-    simp only [List.all_cons, List.all_nil, Bool.true_and, pass36,pass37,pass38,pass39,pass40]
-end Hotspot
-namespace K29127x4
-def job : Job := ⟨0x71c7,0x5101,0x20c6,0xfffff,0x0,0x0,0x4,[]⟩
-theorem clear : job.clear = true := by decide +kernel
+private theorem n0 : BankLB1 26850100800 1098 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=26850100800) (a:=1098) (k:=7) (rq:=0) 0xfffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
 set_option maxRecDepth 100000 in
-theorem done : SubRefute 29127 4 1 := job.cert (by decide +kernel) ball_nil clear
-end K29127x4
-theorem subG29127k4 : SubRefute 29127 4 1 := K29127x4.done
-namespace K10918464x5
-def job : Job := ⟨0xa69a40,0x201a00,0x868040,0xfffff,0x0,0x0,0x5,[]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 10918464 5 1 := job.cert (by decide +kernel) ball_nil clear
-end K10918464x5
-theorem subG10918464k5 : SubRefute 10918464 5 1 := K10918464x5.done
-namespace K104025x5
-def job : Job := ⟨0x19659,0x11209,0x8450,0xfffff,0x0,0x0,0x5,[]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 104025 5 1 := job.cert (by decide +kernel) ball_nil clear
-end K104025x5
-theorem subG104025k5 : SubRefute 104025 5 1 := K104025x5.done
-namespace K54093x5
-def job : Job := ⟨0xd34d,0x5309,0x8044,0x3ffff,0x0,0x0,0x5,[]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 54093 5 1 := job.cert (by decide +kernel) ball_nil clear
-end K54093x5
-theorem subG54093k5 : SubRefute 54093 5 1 := K54093x5.done
-namespace K14110773x6
-theorem via13045809 : SubRefute 13045809 5 1 := Sym.reuse [(22,9),(18,6),(23,10),(16,3),(12,0),(17,4),(17,15),(5,16)] (by decide +kernel) subG104025k5
-def job : Job := ⟨0xd75035,0x415021,0x960014,0xfffffffff,0x20,0x20,0x6,[(13045809,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 14110773 6 1 := job.cert (by decide +kernel) (ball_cons via13045809 ball_nil) clear
-end K14110773x6
-theorem subG14110773k6 : SubRefute 14110773 6 1 := K14110773x6.done
-namespace K62415x6
-def job : Job := ⟨0xf3cf,0x5309,0xa0c6,0xfffffffff,0x20,0x20,0x6,[(54093,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 62415 6 1 := job.cert (by decide +kernel) (ball_cons subG54093k5 ball_nil) clear
-end K62415x6
-theorem subG62415k6 : SubRefute 62415 6 1 := K62415x6.done
-namespace K1006878780x6
-theorem via939753528 : SubRefute 0x38038038 5 1 := Sym.reuse [(27,21),(28,18),(29,23),(16,12),(3,9),(4,6),(5,11)] (by decide +kernel) subG10918464k5
-theorem via738377772 : SubRefute 0x2c02c02c 5 1 := Sym.reuse [(27,21),(26,18),(29,23),(14,12),(3,9),(2,6),(5,11)] (by decide +kernel) subG10918464k5
-def job : Job := ⟨0x3c03c03c,0x8014028,0x34028014,0x7ffffffff,0x820,0x820,0x6,[(0x2c02c02c,6),(0x38038038,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x3c03c03c 6 1 := job.cert (by decide +kernel) (ball_cons via738377772 (ball_cons via939753528 ball_nil)) clear
-end K1006878780x6
-theorem subG1006878780k6 : SubRefute 0x3c03c03c 6 1 := K1006878780x6.done
-namespace K3993615x6
-theorem via2928651 : SubRefute 2928651 4 1 := Sym.reuse [(1,13),(19,7),(0,12),(18,6),(3,14),(15,2),(21,8)] (by decide +kernel) subG29127k4
-theorem via3461133 : SubRefute 3461133 5 1 := Sym.reuse [(21,9),(18,6),(20,10),(2,4),(14,16)] (by decide +kernel) subG104025k5
-def job : Job := ⟨0x3cf00f,0x205009,0x1ca006,0x7ffffffff,0x820,0x860,0x6,[(3461133,6),(2928651,5)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 3993615 6 1 := job.cert (by decide +kernel) (ball_cons via3461133 (ball_cons via2928651 ball_nil)) clear
-end K3993615x6
-theorem subG3993615k6 : SubRefute 3993615 6 1 := K3993615x6.done
-namespace K10918505x6
-def job : Job := ⟨0xa69a69,0x201a29,0x868040,0x7ffffffff,0x20,0x20,0x6,[(10918464,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 10918505 6 1 := job.cert (by decide +kernel) (ball_cons subG10918464k5 ball_nil) clear
-end K10918505x6
-theorem subG10918505k6 : SubRefute 10918505 6 1 := K10918505x6.done
-namespace K95703x5
-def job : Job := ⟨0x175d7,0x15101,0x24d6,0x7ffffffff,0x20,0x20,0x5,[(29127,5)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 95703 5 1 := job.cert (by decide +kernel) (ball_cons subG29127k4 ball_nil) clear
-end K95703x5
-theorem subG95703k5 : SubRefute 95703 5 1 := K95703x5.done
-namespace K237177x6
-theorem via203889 : SubRefute 203889 5 1 := Sym.reuse [(11,9),(5,3),(17,15)] (by decide +kernel) subG104025k5
-def job : Job := ⟨0x39e79,0x11a29,0x28450,0x7ffffffff,0x820,0x820,0x6,[(104025,6),(203889,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 237177 6 1 := job.cert (by decide +kernel) (ball_cons subG104025k5 (ball_cons via203889 ball_nil)) clear
-end K237177x6
-theorem subG237177k6 : SubRefute 237177 6 1 := K237177x6.done
-namespace K120669x6
-def job : Job := ⟨0x1d75d,0x15309,0x8454,0x7ffffffff,0x20,0x20,0x6,[(54093,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 120669 6 1 := job.cert (by decide +kernel) (ball_cons subG54093k5 ball_nil) clear
-end K120669x6
-theorem subG120669k6 : SubRefute 120669 6 1 := K120669x6.done
-namespace K11799405x5
-theorem via9701733 : SubRefute 9701733 4 1 := Sym.reuse [(23,13),(18,1),(20,7),(5,12),(2,6),(11,14)] (by decide +kernel) subG29127k4
-def job : Job := ⟨0xb40b6d,0x200b29,0x940044,0x7ffffffff,0x20,0x20,0x5,[(9701733,5)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 11799405 5 1 := job.cert (by decide +kernel) (ball_cons via9701733 ball_nil) clear
-end K11799405x5
-theorem subG11799405k5 : SubRefute 11799405 5 1 := K11799405x5.done
-namespace K5592405x5
-def job : Job := ⟨0x555555,0x415101,0x140454,0xfffffffff,0x0,0x0,0x5,[]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 5592405 5 1 := job.cert (by decide +kernel) ball_nil clear
-end K5592405x5
-theorem subG5592405k5 : SubRefute 5592405 5 1 := K5592405x5.done
-namespace K13048945x7
-theorem via13048896 : SubRefute 13048896 5 1 := Sym.reuse [(22,21),(23,18),(10,15),(11,12),(6,17),(16,9)] (by decide +kernel) subG10918464k5
-theorem via13045809 : SubRefute 13045809 5 1 := Sym.reuse [(22,9),(18,6),(23,10),(16,3),(12,0),(17,4),(17,15),(5,16)] (by decide +kernel) subG104025k5
-theorem via12848241 : SubRefute 12848241 5 1 := Sym.reuse [(11,21),(10,18),(6,23),(6,15),(22,12),(10,17),(5,9),(4,6),(0,11)] (by decide +kernel) subG10918464k5
-theorem via203889 : SubRefute 203889 5 1 := Sym.reuse [(11,9),(5,3),(17,15)] (by decide +kernel) subG104025k5
-def job : Job := ⟨0xc71c71,0x411821,0x860450,0xfffffffff,0x820820,0x861861,0x7,[(203889,6),(12848241,6),(13045809,6),(13048896,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 13048945 7 1 := job.cert (by decide +kernel) (ball_cons via203889 (ball_cons via12848241 (ball_cons via13045809 (ball_cons via13048896 ball_nil)))) clear
-end K13048945x7
-theorem subG13048945k7 : SubRefute 13048945 7 1 := K13048945x7.done
-namespace K13897077x6
-theorem via13634868 : SubRefute 13634868 5 1 := Sym.reuse [(5,21),(4,18),(2,23),(2,15),(22,12),(20,17),(11,9),(10,6),(8,11)] (by decide +kernel) subG10918464k5
-theorem via12848241 : SubRefute 12848241 5 1 := Sym.reuse [(11,21),(10,18),(6,23),(6,15),(22,12),(10,17),(5,9),(4,6),(0,11)] (by decide +kernel) subG10918464k5
-def job : Job := ⟨0xd40d75,0x400921,0x940454,0x7ffffffff,0x820,0x820,0x6,[(12848241,6),(13634868,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 13897077 6 1 := job.cert (by decide +kernel) (ball_cons via12848241 (ball_cons via13634868 ball_nil)) clear
-end K13897077x6
-theorem subG13897077k6 : SubRefute 13897077 6 1 := K13897077x6.done
-namespace K11274987x4
-def job : Job := ⟨0xac0aeb,0x200a29,0x8c00c2,0xfffffffff,0x0,0x0,0x4,[]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 11274987 4 1 := job.cert (by decide +kernel) ball_nil clear
-end K11274987x4
-theorem subG11274987k4 : SubRefute 11274987 4 1 := K11274987x4.done
-namespace K954437176x7
-theorem via14913080 : SubRefute 14913080 6 1 := Sym.reuse [(5,9),(23,6),(17,10),(21,0),(15,4),(22,12)] (by decide +kernel) subG237177k6
-def job : Job := ⟨0x38e38e38,0x8610a28,0x30828410,0xffffffffffffff,0x20,0x20,0x7,[(14913080,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x38e38e38 7 1 := job.cert (by decide +kernel) (ball_cons via14913080 ball_nil) clear
-end K954437176x7
-theorem subG954437176k7 : SubRefute 0x38e38e38 7 1 := K954437176x7.done
-namespace K253821x7
-def job : Job := ⟨0x3df7d,0x15b29,0x28454,0x3fffffffffffff,0x20,0x20,0x7,[(120669,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 253821 7 1 := job.cert (by decide +kernel) (ball_cons subG120669k6 ball_nil) clear
-end K253821x7
-theorem subG253821k7 : SubRefute 253821 7 1 := K253821x7.done
-namespace K15994749x7
-theorem via14945913 : SubRefute 14945913 6 1 := Sym.reuse [(9,5),(10,17),(6,23),(21,0),(22,12),(4,15)] (by decide +kernel) subG10918505k6
-def job : Job := ⟨0xf40f7d,0x600b29,0x940454,0xffffffffffffff,0x820,0x820,0x7,[(13897077,7),(14945913,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 15994749 7 1 := job.cert (by decide +kernel) (ball_cons subG13897077k6 (ball_cons via14945913 ball_nil)) clear
-end K15994749x7
-theorem subG15994749k7 : SubRefute 15994749 7 1 := K15994749x7.done
-namespace K221565773x7
-theorem via3461952 : SubRefute 3461952 5 1 := Sym.reuse [(21,9),(20,6),(18,10),(21,3),(8,0),(20,4),(14,12),(14,16)] (by decide +kernel) subG104025k5
-theorem via3461133 : SubRefute 3461133 5 1 := Sym.reuse [(21,9),(18,6),(20,10),(2,4),(14,16)] (by decide +kernel) subG104025k5
-theorem via218157901 : SubRefute 0xd00d34d 6 1 := Sym.reuse [(12,3),(6,2),(24,4),(14,9),(26,10),(27,16)] (by decide +kernel) subG120669k6
-def job : Job := ⟨0xd34d34d,0x8205309,0x5148044,0xffffffffffffff,0x20820,0x21860,0x7,[(0xd00d34d,7),(3461133,6),(3461952,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0xd34d34d 7 1 := job.cert (by decide +kernel) (ball_cons via218157901 (ball_cons via3461133 (ball_cons via3461952 ball_nil))) clear
-end K221565773x7
-theorem subG221565773k7 : SubRefute 0xd34d34d 7 1 := K221565773x7.done
-namespace K12513327x7
-def job : Job := ⟨0xbef02f,0x205029,0x9ea006,0x3fffffffffffff,0x20,0x20,0x7,[(3993615,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 12513327 7 1 := job.cert (by decide +kernel) (ball_cons subG3993615k6 ball_nil) clear
-end K12513327x7
-theorem subG12513327k7 : SubRefute 12513327 7 1 := K12513327x7.done
-namespace K128991x7
-def job : Job := ⟨0x1f7df,0x15309,0xa4d6,0xffffffffffffff,0x20,0x20,0x7,[(62415,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 128991 7 1 := job.cert (by decide +kernel) (ball_cons subG62415k6 ball_nil) clear
-end K128991x7
-theorem subG128991k7 : SubRefute 128991 7 1 := K128991x7.done
-namespace K15179385x8
-theorem via15175737 : SubRefute 15175737 6 1 := Sym.reuse [(16,3),(12,0),(15,2),(17,4),(22,9),(18,6),(21,8),(23,10),(17,15),(16,14),(5,16)] (by decide +kernel) subG120669k6
-theorem via14945913 : SubRefute 14945913 6 1 := Sym.reuse [(9,5),(10,17),(6,23),(21,0),(22,12),(4,15)] (by decide +kernel) subG10918505k6
-theorem via14913080 : SubRefute 14913080 6 1 := Sym.reuse [(5,9),(23,6),(17,10),(21,0),(15,4),(22,12)] (by decide +kernel) subG237177k6
-theorem via6657625 : SubRefute 6657625 6 1 := Sym.reuse [(12,3),(18,2),(6,4),(16,9),(22,8),(21,14)] (by decide +kernel) subG120669k6
-theorem via15179328 : SubRefute 15179328 7 1 := Sym.reuse [(21,0),(22,12),(23,6),(9,5),(10,17),(15,4)] (by decide +kernel) subG13048945k7
-def job : Job := ⟨0xe79e79,0x611a29,0x868450,0x7fffffffffffffff,0x820820820820,0x861861861820,0x8,[(13048945,8),(15179328,8),(237177,7),(6657625,7),(10918505,7),(14913080,7),(14945913,7),(15175737,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 15179385 8 1 := job.cert (by decide +kernel) (ball_cons subG13048945k7 (ball_cons via15179328 (ball_cons subG237177k6 (ball_cons via6657625 (ball_cons subG10918505k6 (ball_cons via14913080 (ball_cons via14945913 (ball_cons via15175737 ball_nil)))))))) clear
-end K15179385x8
-theorem subG15179385k8 : SubRefute 15179385 8 1 := K15179385x8.done
-namespace K971477049x7
-theorem via15175737 : SubRefute 15175737 6 1 := Sym.reuse [(16,3),(12,0),(15,2),(17,4),(22,9),(18,6),(21,8),(23,10),(17,15),(16,14),(5,16)] (by decide +kernel) subG120669k6
-def job : Job := ⟨0x39e79039,0x8611029,0x31868010,0xffffffffffffffff,0x20,0x20,0x7,[(15175737,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x39e79039 7 1 := job.cert (by decide +kernel) (ball_cons via15175737 ball_nil) clear
-end K971477049x7
-theorem subG971477049k7 : SubRefute 0x39e79039 7 1 := K971477049x7.done
-namespace K56922213749x8
-theorem via56922213696 : SubRefute 0xd40d40d40 6 1 := Sym.reuse [(22,27),(18,29),(20,26),(23,28),(34,3),(30,5),(32,2),(35,4),(10,15),(6,17),(8,14),(11,16)] (by decide +kernel) subG1006878780k6
-theorem via56922210357 : SubRefute 0xd40d40035 6 1 := Sym.reuse [(22,21),(23,20),(23,19),(34,3),(30,0),(35,2),(32,1),(4,15),(30,12),(5,14),(35,13)] (by decide +kernel) subG3993615k6
-theorem via55848209716 : SubRefute 0xd00d00d34 6 1 := Sym.reuse [(8,27),(2,29),(20,26),(32,28),(11,3),(23,2),(35,4),(10,15),(35,17),(22,14),(34,16)] (by decide +kernel) subG1006878780k6
-theorem via39738149221 : SubRefute 0x940940965 6 1 := Sym.reuse [(8,21),(2,18),(32,20),(32,19),(11,3),(5,0),(35,2),(23,1),(6,15),(5,12),(30,14),(35,13)] (by decide +kernel) subG3993615k6
-theorem via22554084693 : SubRefute 0x540540555 6 1 := Sym.reuse [(8,22),(32,23),(2,18),(6,4),(30,5),(34,11)] (by decide +kernel) subG13897077k6
-theorem via56908320117 : SubRefute 0xd40000d75 7 1 := Sym.reuse [(5,12),(4,6),(2,18),(30,5),(35,17),(34,11),(32,23),(34,16),(8,22)] (by decide +kernel) subG13048945k7
-theorem via52626197617 : SubRefute 0xc40c40c71 7 1 := Sym.reuse [(30,12),(35,17),(34,16)] (by decide +kernel) subG13048945k7
-def job : Job := ⟨0xd40d40d75,0x440400921,0x900940454,0x7fffffffffffffff,0x820820820820,0x861861861820,0x8,[(0xc40c40c71,8),(0xd40000d75,8),(13897077,7),(0x540540555,7),(0x940940965,7),(0xd00d00d34,7),(0xd40d40035,7),(0xd40d40d40,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0xd40d40d75 8 1 := job.cert (by decide +kernel) (ball_cons via52626197617 (ball_cons via56908320117 (ball_cons subG13897077k6 (ball_cons via22554084693 (ball_cons via39738149221 (ball_cons via55848209716 (ball_cons via56922210357 (ball_cons via56922213696 ball_nil)))))))) clear
-end K56922213749x8
-theorem subG56922213749k8 : SubRefute 0xd40d40d75 8 1 := K56922213749x8.done
-namespace K971480640x8
-theorem via688036416 : SubRefute 0x29029a40 5 1 := Sym.reuse [(27,21),(24,18),(29,23)] (by decide +kernel) subG10918464k5
-theorem via426086400 : SubRefute 0x19659000 5 1 := Sym.reuse [(27,9),(28,6),(24,10),(21,3),(22,0),(18,4),(16,12)] (by decide +kernel) subG104025k5
-theorem via971476992 : SubRefute 0x39e79000 6 1 := Sym.reuse [(27,21),(28,18),(24,20),(29,19),(27,3),(22,0),(28,2),(23,1),(16,12),(16,14),(17,13)] (by decide +kernel) subG3993615k6
-theorem via956538432 : SubRefute 0x39039e40 6 1 := Sym.reuse [(24,26),(9,3),(11,5),(6,2),(10,4),(12,14)] (by decide +kernel) subG1006878780k6
-theorem via954437120 : SubRefute 0x38e38e00 6 1 := Sym.reuse [(11,22),(23,18),(17,23),(29,20),(10,4),(11,0),(16,5),(28,2),(9,16),(21,12),(15,17),(27,14)] (by decide +kernel) subG14110773k6
-theorem via15179328 : SubRefute 15179328 7 1 := Sym.reuse [(21,0),(22,12),(23,6),(9,5),(10,17),(15,4)] (by decide +kernel) subG13048945k7
-def job : Job := ⟨0x39e79e40,0x8611a00,0x31868440,0x7fffffffffffffff,0x820820820,0x8a2861860,0x8,[(15179328,8),(0x38e38e00,7),(0x39039e40,7),(0x39e79000,7),(0x19659000,6),(0x29029a40,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x39e79e40 8 1 := job.cert (by decide +kernel) (ball_cons via15179328 (ball_cons via954437120 (ball_cons via956538432 (ball_cons via971476992 (ball_cons via426086400 (ball_cons via688036416 ball_nil)))))) clear
-end K971480640x8
-theorem subG971480640k8 : SubRefute 0x39e79e40 8 1 := K971480640x8.done
-namespace K11451115x7
-theorem via145635 : SubRefute 145635 4 1 := Sym.reuse [(1,13),(7,1),(5,12),(11,0),(17,6),(11,14),(17,2),(5,8)] (by decide +kernel) subG29127k4
-theorem via45771 : SubRefute 45771 4 1 := Sym.reuse [(1,13),(7,1),(3,12),(9,0),(15,6),(9,14),(15,2),(3,8)] (by decide +kernel) subG29127k4
-theorem via11448363 : SubRefute 11448363 5 1 := Sym.reuse [(12,0),(15,2),(17,4),(13,1),(18,6),(21,8),(23,10),(19,7),(3,14),(5,16)] (by decide +kernel) subG95703k5
-def job : Job := ⟨0xaebaeb,0x201a29,0x8ea0c2,0x7fffffffffffffff,0x820820820,0x8a28a1860,0x7,[(10918505,7),(10918464,6),(11448363,6),(45771,5),(145635,5),(11274987,5)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 11451115 7 1 := job.cert (by decide +kernel) (ball_cons subG10918505k6 (ball_cons subG10918464k5 (ball_cons via11448363 (ball_cons via45771 (ball_cons via145635 (ball_cons subG11274987k4 ball_nil)))))) clear
-end K11451115x7
-theorem subG11451115k7 : SubRefute 11451115 7 1 := K11451115x7.done
-namespace K14114165x9
-theorem via13847808 : SubRefute 13847808 5 1 := Sym.reuse [(22,9),(20,6),(23,10),(16,3),(14,0),(17,4),(23,15),(8,12),(11,16)] (by decide +kernel) subG104025k5
-theorem via13844532 : SubRefute 13844532 5 1 := Sym.reuse [(22,21),(23,18),(20,23),(4,15),(5,12),(2,17),(16,9),(2,6),(14,11)] (by decide +kernel) subG10918464k5
-theorem via13634868 : SubRefute 13634868 5 1 := Sym.reuse [(5,21),(4,18),(2,23),(2,15),(22,12),(20,17),(11,9),(10,6),(8,11)] (by decide +kernel) subG10918464k5
-theorem via13048896 : SubRefute 13048896 5 1 := Sym.reuse [(22,21),(23,18),(10,15),(11,12),(6,17),(16,9)] (by decide +kernel) subG10918464k5
-theorem via13045809 : SubRefute 13045809 5 1 := Sym.reuse [(22,9),(18,6),(23,10),(16,3),(12,0),(17,4),(17,15),(5,16)] (by decide +kernel) subG104025k5
-theorem via12848241 : SubRefute 12848241 5 1 := Sym.reuse [(11,21),(10,18),(6,23),(6,15),(22,12),(10,17),(5,9),(4,6),(0,11)] (by decide +kernel) subG10918464k5
-theorem via216372 : SubRefute 216372 5 1 := Sym.reuse [(5,9),(2,6),(4,10),(11,3),(8,0),(17,15),(14,12)] (by decide +kernel) subG104025k5
-theorem via203889 : SubRefute 203889 5 1 := Sym.reuse [(11,9),(5,3),(17,15)] (by decide +kernel) subG104025k5
-theorem via153957 : SubRefute 153957 5 1 := Sym.reuse [(17,15),(5,3),(11,9)] (by decide +kernel) subG54093k5
-theorem via14114112 : SubRefute 14114112 6 1 := Sym.reuse [(20,18),(10,4),(8,0),(11,5),(6,2),(14,12)] (by decide +kernel) subG14110773k6
-theorem via9853285 : SubRefute 9853285 6 1 := Sym.reuse [(5,12),(11,14),(17,15),(23,13),(6,2),(5,3),(18,1),(11,9),(20,7)] (by decide +kernel) subG62415k6
-theorem via220533 : SubRefute 220533 6 1 := Sym.reuse [(5,3),(11,9),(17,15)] (by decide +kernel) subG120669k6
-theorem via13847860 : SubRefute 13847860 7 1 := Sym.reuse [(8,0),(14,12),(2,6),(20,18),(11,5),(10,4)] (by decide +kernel) subG13048945k7
-def job : Job := ⟨0xd75d75,0x415921,0x960454,0xffffffffffffffff,0x820820820820820820820820,0x8e38e38e38e38e28a28a2861,0x9,[(13048945,8),(13847860,8),(220533,7),(9853285,7),(13897077,7),(14110773,7),(14114112,7),(153957,6),(203889,6),(216372,6),(12848241,6),(13045809,6),(13048896,6),(13634868,6),(13844532,6),(13847808,6)]⟩
-def w0 : W := ⟨0x35,0xffff,0x303030303030303,0xfcfc,0x30303030303fcfc,0x40001000000001000000000,0x0,0x40001000000001000000000⟩
-def w1 : W := ⟨0xd40,0xffff0000,0xc0c0c0c0c0c0c0c,0xf3f30000,0xc0c0c0cf3f30c0c,0x1000040000000040000000,0x0,0x1000040000000040000000⟩
-def w2 : W := ⟨0x35000,0xffffff00000000,0x1010101010101010,0xefefef00000000,0x10efefef10101010,0x40001000000001000000,0x0,0x40001000000001000000⟩
-def w3 : W := ⟨0xd40000,0xff00000000000000,0xe0e0e0e0e0e0e0e0,0x1f00000000000000,0x1fe0e0e0e0e0e0e0,0x41040000001000,0x0,0x41040000001000⟩
-def w4 : W := ⟨0x41041,0xff000000ff,0x2424242424242424,0xdb000000db,0x242424db242424db,0x41040000040000000000040,0x0,0x41040000040000000000040⟩
-def w5 : W := ⟨0x104104,0xff0000ff0000,0x4141414141414141,0xbe0000be0000,0x4141be4141be4141,0x1041001000000000001,0x0,0x1041001000000000001⟩
-def w6 : W := ⟨0x410410,0xffff000000000000,0xa0a0a0a0a0a0a0a,0xf5f5000000000000,0xf5f50a0a0a0a0a0a,0x40000040000,0x0,0x40000040000⟩
-def w7 : W := ⟨0x820820,0xff00ff00,0x9090909090909090,0x6f006f00,0x909090906f906f90,0x0,0x0,0x0⟩
-def r0 : St := ⟨0,0x8618618618a28a1861862820,[w0,w1,w2,w4,w5,w6]⟩
-def r1 : St := ⟨0,0x8618a1862861861862861820,[w0,w1,w3,w4,w5,w6]⟩
-def r2 : St := ⟨0,0x8628618a18618618a1861820,[w0,w2,w3,w4,w5,w6]⟩
-def r3 : St := ⟨0,0x8a1862861861862861861820,[w1,w2,w3,w4,w5,w6]⟩
-def r4 : St := ⟨0,0x861861861861861861861820,[w0,w1,w2,w3,w4,w5,w6]⟩
-def r5 : St := ⟨0,0x8618618618a28e18618a2820,[w0,w1,w2,w4,w5,w7]⟩
-def r6 : St := ⟨0,0x8618a18628618a18628a1820,[w0,w1,w3,w4,w5,w7]⟩
-def r7 : St := ⟨0,0x8628618a18618a18a18a1820,[w0,w2,w3,w4,w5,w7]⟩
-def r8 : St := ⟨0,0x8a18628618618a28618a1820,[w1,w2,w3,w4,w5,w7]⟩
-def r9 : St := ⟨0,0x8618618618618a18618a1820,[w0,w1,w2,w3,w4,w5,w7]⟩
-def r10 : St := ⟨0,0x8618628a28a38a1861862821,[w0,w1,w2,w4,w6,w7]⟩
-def r11 : St := ⟨0,0x8618a28a3862861862861821,[w0,w1,w3,w4,w6,w7]⟩
-def r12 : St := ⟨0,0x8628628e28628618a1861821,[w0,w2,w3,w4,w6,w7]⟩
-def r13 : St := ⟨0,0x8a18638a2862862861861821,[w1,w2,w3,w4,w6,w7]⟩
-def r14 : St := ⟨0,0x8618628a2862861861861821,[w0,w1,w2,w3,w4,w6,w7]⟩
-def r15 : St := ⟨0,0x8a28a18618e28a1861862860,[w0,w1,w2,w5,w6,w7]⟩
-def r16 : St := ⟨0,0x8a28e18628a1861862861860,[w0,w1,w3,w5,w6,w7]⟩
-def r17 : St := ⟨0,0x8a38a18a18a18618a1861860,[w0,w2,w3,w5,w6,w7]⟩
-def r18 : St := ⟨0,0x8e28a28618a1862861861860,[w1,w2,w3,w5,w6,w7]⟩
-def r19 : St := ⟨0,0x8a28a18618a1861861861860,[w0,w1,w2,w3,w5,w6,w7]⟩
-def r20 : St := ⟨0,0x8618618618a28a1861862820,[w0,w1,w2,w4,w5,w6,w7]⟩
-def r21 : St := ⟨0,0x8618a1862861861862861820,[w0,w1,w3,w4,w5,w6,w7]⟩
-def r22 : St := ⟨0,0x8628618a18618618a1861820,[w0,w2,w3,w4,w5,w6,w7]⟩
-def r23 : St := ⟨0,0x8a1862861861862861861820,[w1,w2,w3,w4,w5,w6,w7]⟩
-def r24 : St := ⟨0,0x861861861861861861861820,[w0,w1,w2,w3,w4,w5,w6,w7]⟩
-set_option maxRecDepth 100000 in
-theorem recover : job.roots = [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24] := by rfl
-def B12 := kidsLB 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r12
-def fB12 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U12 := kidsLU 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r12
-def fU12 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B13 := kidsLB 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r13
-def fB13 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U13 := kidsLU 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r13
-def fU13 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B14 := kidsLB 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r14
-def fB14 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U14 := kidsLU 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r14
-def fU14 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B17 := kidsLB 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r17
-def fB17 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U17 := kidsLU 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r17
-def fU17 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B18 := kidsLB 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r18
-def fB18 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U18 := kidsLU 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r18
-def fU18 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B19 := kidsLB 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r19
-def fB19 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U19 := kidsLU 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r19
-def fU19 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B24 := kidsLB 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r24
-def fB24 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U24 := kidsLU 14114165 0xffffffffffffffff 0x820820820820820820820820 8 r24
-def fU24 (s : St) := !noptF 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-set_option maxRecDepth 100000 in
-theorem h0 : job.reject r0 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h1 : job.reject r1 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h2 : job.reject r2 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h3 : job.reject r3 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h4 : job.reject r4 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h5 : job.reject r5 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h6 : job.reject r6 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h7 : job.reject r7 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h8 : job.reject r8 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h9 : job.reject r9 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h10 : job.reject r10 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h11 : job.reject r11 = true := by decide +kernel
-theorem cB12_0 : sliceOK B12 fB12 0 10 := by decide +kernel
-theorem cB12_10 : sliceOK B12 fB12 10 10 := by decide +kernel
-theorem cB12_20 : sliceOK B12 fB12 20 10 := by decide +kernel
-theorem hB12 : B12.all fB12 = true := by
-  change (B12.drop 0).all fB12 = true
-  apply joinSlice cB12_0
-  apply joinSlice cB12_10
-  apply joinSlice cB12_20
-  exact endSlices (by decide +kernel)
-theorem cU12_0 : sliceOK U12 fU12 0 3 := by decide +kernel
-theorem cU12_3 : sliceOK U12 fU12 3 3 := by decide +kernel
-theorem hU12 : U12.all fU12 = true := by
-  change (U12.drop 0).all fU12 = true
-  apply joinSlice cU12_0
-  apply joinSlice cU12_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h12 : job.reject r12 = true := by
-  have e := expand_refute 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 6 1 [r12] (by decide +kernel) (by simpa [B12,fB12] using hB12) (by simpa [U12,fU12] using hU12)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB13_0 : sliceOK B13 fB13 0 10 := by decide +kernel
-theorem cB13_10 : sliceOK B13 fB13 10 10 := by decide +kernel
-theorem cB13_20 : sliceOK B13 fB13 20 10 := by decide +kernel
-theorem hB13 : B13.all fB13 = true := by
-  change (B13.drop 0).all fB13 = true
-  apply joinSlice cB13_0
-  apply joinSlice cB13_10
-  apply joinSlice cB13_20
-  exact endSlices (by decide +kernel)
-theorem cU13_0 : sliceOK U13 fU13 0 3 := by decide +kernel
-theorem cU13_3 : sliceOK U13 fU13 3 3 := by decide +kernel
-theorem hU13 : U13.all fU13 = true := by
-  change (U13.drop 0).all fU13 = true
-  apply joinSlice cU13_0
-  apply joinSlice cU13_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h13 : job.reject r13 = true := by
-  have e := expand_refute 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 6 1 [r13] (by decide +kernel) (by simpa [B13,fB13] using hB13) (by simpa [U13,fU13] using hU13)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB14_0 : sliceOK B14 fB14 0 10 := by decide +kernel
-theorem cB14_10 : sliceOK B14 fB14 10 10 := by decide +kernel
-theorem cB14_20 : sliceOK B14 fB14 20 10 := by decide +kernel
-theorem cB14_30 : sliceOK B14 fB14 30 10 := by decide +kernel
-theorem hB14 : B14.all fB14 = true := by
-  change (B14.drop 0).all fB14 = true
-  apply joinSlice cB14_0
-  apply joinSlice cB14_10
-  apply joinSlice cB14_20
-  apply joinSlice cB14_30
-  exact endSlices (by decide +kernel)
-theorem cU14_0 : sliceOK U14 fU14 0 3 := by decide +kernel
-theorem cU14_3 : sliceOK U14 fU14 3 3 := by decide +kernel
-theorem hU14 : U14.all fU14 = true := by
-  change (U14.drop 0).all fU14 = true
-  apply joinSlice cU14_0
-  apply joinSlice cU14_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h14 : job.reject r14 = true := by
-  have e := expand_refute 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 6 1 [r14] (by decide +kernel) (by simpa [B14,fB14] using hB14) (by simpa [U14,fU14] using hU14)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h15 : job.reject r15 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h16 : job.reject r16 = true := by decide +kernel
-theorem cB17_0 : sliceOK B17 fB17 0 10 := by decide +kernel
-theorem cB17_10 : sliceOK B17 fB17 10 10 := by decide +kernel
-theorem cB17_20 : sliceOK B17 fB17 20 10 := by decide +kernel
-theorem hB17 : B17.all fB17 = true := by
-  change (B17.drop 0).all fB17 = true
-  apply joinSlice cB17_0
-  apply joinSlice cB17_10
-  apply joinSlice cB17_20
-  exact endSlices (by decide +kernel)
-theorem cU17_0 : sliceOK U17 fU17 0 3 := by decide +kernel
-theorem cU17_3 : sliceOK U17 fU17 3 3 := by decide +kernel
-theorem hU17 : U17.all fU17 = true := by
-  change (U17.drop 0).all fU17 = true
-  apply joinSlice cU17_0
-  apply joinSlice cU17_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h17 : job.reject r17 = true := by
-  have e := expand_refute 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 6 1 [r17] (by decide +kernel) (by simpa [B17,fB17] using hB17) (by simpa [U17,fU17] using hU17)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB18_0 : sliceOK B18 fB18 0 10 := by decide +kernel
-theorem cB18_10 : sliceOK B18 fB18 10 10 := by decide +kernel
-theorem cB18_20 : sliceOK B18 fB18 20 10 := by decide +kernel
-theorem hB18 : B18.all fB18 = true := by
-  change (B18.drop 0).all fB18 = true
-  apply joinSlice cB18_0
-  apply joinSlice cB18_10
-  apply joinSlice cB18_20
-  exact endSlices (by decide +kernel)
-theorem cU18_0 : sliceOK U18 fU18 0 3 := by decide +kernel
-theorem cU18_3 : sliceOK U18 fU18 3 3 := by decide +kernel
-theorem hU18 : U18.all fU18 = true := by
-  change (U18.drop 0).all fU18 = true
-  apply joinSlice cU18_0
-  apply joinSlice cU18_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h18 : job.reject r18 = true := by
-  have e := expand_refute 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 6 1 [r18] (by decide +kernel) (by simpa [B18,fB18] using hB18) (by simpa [U18,fU18] using hU18)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB19_0 : sliceOK B19 fB19 0 10 := by decide +kernel
-theorem cB19_10 : sliceOK B19 fB19 10 10 := by decide +kernel
-theorem cB19_20 : sliceOK B19 fB19 20 10 := by decide +kernel
-theorem cB19_30 : sliceOK B19 fB19 30 10 := by decide +kernel
-theorem hB19 : B19.all fB19 = true := by
-  change (B19.drop 0).all fB19 = true
-  apply joinSlice cB19_0
-  apply joinSlice cB19_10
-  apply joinSlice cB19_20
-  apply joinSlice cB19_30
-  exact endSlices (by decide +kernel)
-theorem cU19_0 : sliceOK U19 fU19 0 3 := by decide +kernel
-theorem cU19_3 : sliceOK U19 fU19 3 3 := by decide +kernel
-theorem hU19 : U19.all fU19 = true := by
-  change (U19.drop 0).all fU19 = true
-  apply joinSlice cU19_0
-  apply joinSlice cU19_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h19 : job.reject r19 = true := by
-  have e := expand_refute 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 6 1 [r19] (by decide +kernel) (by simpa [B19,fB19] using hB19) (by simpa [U19,fU19] using hU19)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h20 : job.reject r20 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h21 : job.reject r21 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h22 : job.reject r22 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h23 : job.reject r23 = true := by decide +kernel
-theorem cB24_0 : sliceOK B24 fB24 0 10 := by decide +kernel
-theorem cB24_10 : sliceOK B24 fB24 10 10 := by decide +kernel
-theorem cB24_20 : sliceOK B24 fB24 20 10 := by decide +kernel
-theorem cB24_30 : sliceOK B24 fB24 30 10 := by decide +kernel
-theorem cB24_40 : sliceOK B24 fB24 40 10 := by decide +kernel
-theorem cB24_50 : sliceOK B24 fB24 50 10 := by decide +kernel
-theorem cB24_60 : sliceOK B24 fB24 60 10 := by decide +kernel
-theorem hB24 : B24.all fB24 = true := by
-  change (B24.drop 0).all fB24 = true
-  apply joinSlice cB24_0
-  apply joinSlice cB24_10
-  apply joinSlice cB24_20
-  apply joinSlice cB24_30
-  apply joinSlice cB24_40
-  apply joinSlice cB24_50
-  apply joinSlice cB24_60
-  exact endSlices (by decide +kernel)
-theorem cU24_0 : sliceOK U24 fU24 0 3 := by decide +kernel
-theorem cU24_3 : sliceOK U24 fU24 3 3 := by decide +kernel
-theorem cU24_6 : sliceOK U24 fU24 6 3 := by decide +kernel
-theorem hU24 : U24.all fU24 = true := by
-  change (U24.drop 0).all fU24 = true
-  apply joinSlice cU24_0
-  apply joinSlice cU24_3
-  apply joinSlice cU24_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h24 : job.reject r24 = true := by
-  have e := expand_refute 14114165 4282657 9831508 0xffffffffffffffff 0x820820820820820820820820 6 1 [r24] (by decide +kernel) (by simpa [B24,fB24] using hB24) (by simpa [U24,fU24] using hU24)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem clear : job.clear = true := by
-  change job.roots.all job.reject = true
-  rw [recover]
-  simp only [List.all_cons,List.all_nil,Bool.true_and,h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19,h20,h21,h22,h23,h24]
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 14114165 9 1 := job.cert (by decide +kernel) (ball_cons subG13048945k7 (ball_cons via13847860 (ball_cons via220533 (ball_cons via9853285 (ball_cons subG13897077k6 (ball_cons subG14110773k6 (ball_cons via14114112 (ball_cons via153957 (ball_cons via203889 (ball_cons via216372 (ball_cons via12848241 (ball_cons via13045809 (ball_cons via13048896 (ball_cons via13634868 (ball_cons via13844532 (ball_cons via13847808 ball_nil)))))))))))))))) clear
-end K14114165x9
-theorem subG14114165k9 : SubRefute 14114165 9 1 := K14114165x9.done
-namespace K956538489x8
-theorem via939757056 : SubRefute 0x38038e00 5 1 := Sym.reuse [(27,21),(28,18),(29,23),(16,12),(10,6)] (by decide +kernel) subG10918464k5
-theorem via939753528 : SubRefute 0x38038038 5 1 := Sym.reuse [(27,21),(28,18),(29,23),(16,12),(3,9),(4,6),(5,11)] (by decide +kernel) subG10918464k5
-theorem via688036416 : SubRefute 0x29029a40 5 1 := Sym.reuse [(27,21),(24,18),(29,23)] (by decide +kernel) subG10918464k5
-theorem via419532825 : SubRefute 0x19019019 5 1 := Sym.reuse [(27,9),(24,6),(28,10)] (by decide +kernel) subG104025k5
-theorem via956538432 : SubRefute 0x39039e40 6 1 := Sym.reuse [(24,26),(9,3),(11,5),(6,2),(10,4),(12,14)] (by decide +kernel) subG1006878780k6
-theorem via822287473 : SubRefute 0x31031c71 6 1 := Sym.reuse [(16,21),(4,18),(10,20),(28,19),(12,3),(6,2),(24,1),(17,15),(5,12),(11,14),(29,13)] (by decide +kernel) subG3993615k6
-theorem via688036457 : SubRefute 0x29029a69 6 1 := Sym.reuse [(29,23),(24,18),(27,21)] (by decide +kernel) subG10918505k6
-def job : Job := ⟨0x39039e79,0x8011a29,0x31028450,0xffffffffffffffff,0x20820820820820,0x228a28a2861861,0x8,[(237177,7),(0x29029a69,7),(0x31031c71,7),(0x39039e40,7),(104025,6),(0x19019019,6),(0x29029a40,6),(0x38038038,6),(0x38038e00,6)]⟩
-def w0 : W := ⟨0x39,0xffffff,0x101010101010101,0xfefefe,0x101010101fefefe,0x1001000040000,0x0,0x1001000040000⟩
-def w1 : W := ⟨0xe40,0xffff000000,0x606060606060606,0xf9f9000000,0x60606f9f9060606,0x40040000000,0x0,0x40040000000⟩
-def w2 : W := ⟨0x39000,0xffff0000000000,0x1818181818181818,0xe7e70000000000,0x18e7e71818181818,0x0,0x0,0x0⟩
-def w3 : W := ⟨0x39000000,0xff00000000000000,0xe0e0e0e0e0e0e0e0,0x1f00000000000000,0x1fe0e0e0e0e0e0e0,0x1000001,0x0,0x1000001⟩
-def w4 : W := ⟨0x1001041,0xff00000000ff,0x2222222222222222,0xdd00000000dd,0x2222dd22222222dd,0x1040000000000,0x0,0x1040000000000⟩
-def w5 : W := ⟨0x8008208,0xff000000ff00ff00,0x808080808080808,0xf7000000f700f700,0xf7080808f708f708,0x1000,0x0,0x1000⟩
-def w6 : W := ⟨0x10010410,0xff000000000000,0x4545454545454545,0xba000000000000,0x45ba454545454545,0x1000000040,0x0,0x1000000040⟩
-def w7 : W := ⟨0x20020820,0xff00ff0000,0x9090909090909090,0x6f006f0000,0x9090906f906f9090,0x41000000,0x0,0x41000000⟩
-def r0 : St := ⟨0,0x20820862820821,[w0,w1,w2,w4,w5,w6]⟩
-def r1 : St := ⟨0,0x20820861820820,[w0,w1,w3,w4,w5,w6]⟩
-def r2 : St := ⟨0,0x208608a1820820,[w0,w2,w3,w4,w5,w6]⟩
-def r3 : St := ⟨0,0x21821861860820,[w1,w2,w3,w4,w5,w6]⟩
-def r4 : St := ⟨0,0x20820861820820,[w0,w1,w2,w3,w4,w5,w6]⟩
-def r5 : St := ⟨0,0x20821821820861,[w0,w1,w2,w4,w5,w7]⟩
-def r6 : St := ⟨0,0x20821820820860,[w0,w1,w3,w4,w5,w7]⟩
-def r7 : St := ⟨0,0x20861860820860,[w0,w2,w3,w4,w5,w7]⟩
-def r8 : St := ⟨0,0x21822820860860,[w1,w2,w3,w4,w5,w7]⟩
-def r9 : St := ⟨0,0x20821820820860,[w0,w1,w2,w3,w4,w5,w7]⟩
-def r10 : St := ⟨0,0x20820821821821,[w0,w1,w2,w4,w6,w7]⟩
-def r11 : St := ⟨0,0x20820820821820,[w0,w1,w3,w4,w6,w7]⟩
-def r12 : St := ⟨0,0x20860860821820,[w0,w2,w3,w4,w6,w7]⟩
-def r13 : St := ⟨0,0x21821820861820,[w1,w2,w3,w4,w6,w7]⟩
-def r14 : St := ⟨0,0x20820820821820,[w0,w1,w2,w3,w4,w6,w7]⟩
-def r15 : St := ⟨0,0x21860821820821,[w0,w1,w2,w5,w6,w7]⟩
-def r16 : St := ⟨0,0x21860820820820,[w0,w1,w3,w5,w6,w7]⟩
-def r17 : St := ⟨0,0x218a0860820820,[w0,w2,w3,w5,w6,w7]⟩
-def r18 : St := ⟨0,0x22861820860820,[w1,w2,w3,w5,w6,w7]⟩
-def r19 : St := ⟨0,0x21860820820820,[w0,w1,w2,w3,w5,w6,w7]⟩
-def r20 : St := ⟨0,0x20820821820821,[w0,w1,w2,w4,w5,w6,w7]⟩
-def r21 : St := ⟨0,0x20820820820820,[w0,w1,w3,w4,w5,w6,w7]⟩
-def r22 : St := ⟨0,0x20860860820820,[w0,w2,w3,w4,w5,w6,w7]⟩
-def r23 : St := ⟨0,0x21821820860820,[w1,w2,w3,w4,w5,w6,w7]⟩
-def r24 : St := ⟨0,0x20820820820820,[w0,w1,w2,w3,w4,w5,w6,w7]⟩
-set_option maxRecDepth 100000 in
-theorem recover : job.roots = [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24] := by rfl
-set_option maxRecDepth 100000 in
-theorem h0 : job.reject r0 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h1 : job.reject r1 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h2 : job.reject r2 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h3 : job.reject r3 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h4 : job.reject r4 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h5 : job.reject r5 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h6 : job.reject r6 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h7 : job.reject r7 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h8 : job.reject r8 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h9 : job.reject r9 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h10 : job.reject r10 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h11 : job.reject r11 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h12 : job.reject r12 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h13 : job.reject r13 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h14 : job.reject r14 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h15 : job.reject r15 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h16 : job.reject r16 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h17 : job.reject r17 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h18 : job.reject r18 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h19 : job.reject r19 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h20 : job.reject r20 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h21 : job.reject r21 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h22 : job.reject r22 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h23 : job.reject r23 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h24 : job.reject r24 = true := by decide +kernel
-theorem clear : job.clear = true := by
-  change job.roots.all job.reject = true
-  rw [recover]
-  simp only [List.all_cons,List.all_nil,Bool.true_and,h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19,h20,h21,h22,h23,h24]
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x39039e79 8 1 := job.cert (by decide +kernel) (ball_cons subG237177k6 (ball_cons via688036457 (ball_cons via822287473 (ball_cons via956538432 (ball_cons subG104025k5 (ball_cons via419532825 (ball_cons via688036416 (ball_cons via939753528 (ball_cons via939757056 ball_nil))))))))) clear
-end K956538489x8
-theorem subG956538489k8 : SubRefute 0x39039e79 8 1 := K956538489x8.done
-namespace K24702185495x6
-theorem via22554169365 : SubRefute 0x540555015 5 1 := Sym.reuse [(14,21),(32,23),(2,18),(12,3),(30,5),(16,9),(34,11),(4,6),(22,8)] (by decide +kernel) subG11799405k5
-theorem via6123543 : SubRefute 6123543 5 1 := Sym.reuse [(4,2),(18,6),(22,8),(20,10),(19,7),(16,14)] (by decide +kernel) subG95703k5
-def job : Job := ⟨0x5c05d7017,0x440415001,0x1801c2016,0x7fffffffffffffff,0x820,0x820,0x6,[(6123543,6),(0x540555015,6)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x5c05d7017 6 1 := job.cert (by decide +kernel) (ball_cons via6123543 (ball_cons via22554169365 ball_nil)) clear
-end K24702185495x6
-theorem subG24702185495k6 : SubRefute 0x5c05d7017 6 1 := K24702185495x6.done
-namespace K15445690x7
-theorem via15441978 : SubRefute 15441978 6 1 := Sym.reuse [(16,21),(15,18),(17,20),(13,19),(22,3),(16,0),(23,2),(13,1),(4,15),(22,12),(5,14)] (by decide +kernel) subG3993615k6
-theorem via14913080 : SubRefute 14913080 6 1 := Sym.reuse [(5,9),(23,6),(17,10),(21,0),(15,4),(22,12)] (by decide +kernel) subG237177k6
-def job : Job := ⟨0xebaeba,0x610a28,0x8aa492,0x7fffffffffffffff,0x820,0x820,0x7,[(14913080,7),(15441978,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 15445690 7 1 := job.cert (by decide +kernel) (ball_cons via14913080 (ball_cons via15441978 ball_nil)) clear
-end K15445690x7
-theorem subG15445690k7 : SubRefute 15445690 7 1 := K15445690x7.done
-namespace K3994575x7
-def job : Job := ⟨0x3cf3cf,0x205309,0x1ca0c6,0x7fffffffffffffff,0x20,0x20,0x7,[(62415,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 3994575 7 1 := job.cert (by decide +kernel) (ball_cons subG62415k6 ball_nil) clear
-end K3994575x7
-theorem subG3994575k7 : SubRefute 3994575 7 1 := K3994575x7.done
-namespace K48330181485x7
-theorem via39738149221 : SubRefute 0x940940965 6 1 := Sym.reuse [(8,21),(2,18),(32,20),(32,19),(11,3),(5,0),(35,2),(23,1),(6,15),(5,12),(30,14),(35,13)] (by decide +kernel) subG3993615k6
-theorem via13962052429 : SubRefute 0x34034034d 6 1 := Sym.reuse [(8,22),(2,18),(32,23),(6,4),(30,5),(9,16),(3,12),(33,17),(21,14)] (by decide +kernel) subG14110773k6
-def job : Job := ⟨0xb40b40b6d,0x40200b29,0xb00940044,0xffffffffffffffff,0x820,0x820,0x7,[(0x34034034d,7),(0x940940965,7)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0xb40b40b6d 7 1 := job.cert (by decide +kernel) (ball_cons via13962052429 (ball_cons via39738149221 ball_nil)) clear
-end K48330181485x7
-theorem subG48330181485k7 : SubRefute 0xb40b40b6d 7 1 := K48330181485x7.done
-namespace K11983725x8
-theorem via11714604 : SubRefute 11714604 5 1 := Sym.reuse [(20,18),(14,12),(3,9),(2,6),(5,11)] (by decide +kernel) subG10918464k5
-theorem via3461952 : SubRefute 3461952 5 1 := Sym.reuse [(21,9),(20,6),(18,10),(21,3),(8,0),(20,4),(14,12),(14,16)] (by decide +kernel) subG104025k5
-theorem via3461133 : SubRefute 3461133 5 1 := Sym.reuse [(21,9),(18,6),(20,10),(2,4),(14,16)] (by decide +kernel) subG104025k5
-theorem via153957 : SubRefute 153957 5 1 := Sym.reuse [(17,15),(5,3),(11,9)] (by decide +kernel) subG54093k5
-theorem via11717420 : SubRefute 11717420 6 1 := Sym.reuse [(11,5),(8,0),(2,6),(14,12),(20,18),(9,3)] (by decide +kernel) subG10918505k6
-theorem via9853285 : SubRefute 9853285 6 1 := Sym.reuse [(5,12),(11,14),(17,15),(23,13),(6,2),(5,3),(18,1),(11,9),(20,7)] (by decide +kernel) subG62415k6
-def job : Job := ⟨0xb6db6d,0x205b29,0x968044,0x7fffffffffffffff,0x20820820820820,0x228a28a28a1861,0x8,[(9853285,7),(10918505,7),(11717420,7),(54093,6),(153957,6),(3461133,6),(3461952,6),(10918464,6),(11714604,6)]⟩
-def w0 : W := ⟨0x2d,0x1fffff,0x102040810204081,0x1fbf7e,0x1020408103fbf7e,0x41000000000,0x0,0x41000000000⟩
-def w1 : W := ⟨0xb40,0x3ffffe00000,0x204081020408102,0x3efdfa00000,0x2040befdfa08102,0x1000040000000,0x0,0x1000040000000⟩
-def w2 : W := ⟨0x2d000,0xfffc0000000000,0xc183060c183060c,0xe7cc0000000000,0xce7cc60c183060c,0x0,0x0,0x0⟩
-def w3 : W := ⟨0xb40000,0x7f00000000000000,0x70e1c3870e1c3870,0xf00000000000000,0xfe1c3870e1c3870,0x1040000,0x0,0x1040000⟩
-def w4 : W := ⟨0x41041,0x1fc000000007f,0x1224489122448912,0x1b4000000006d,0x1225b4912244896d,0x1000000001000,0x0,0x1000000001000⟩
-def w5 : W := ⟨0x104104,0xfe00000fe00000,0x2142850a142850a1,0xbc00000bc00000,0x21bc850a1bc850a1,0x40000000040,0x0,0x40000000040⟩
-def w6 : W := ⟨0x208208,0x7f000007f0003f80,0x408102040810204,0x7b000007b0003d80,0x7b081027b0813d84,0x1000001,0x0,0x1000001⟩
-def w7 : W := ⟨0x820820,0x3f8001fc000,0x4891224489122448,0x1b8000dc000,0x489121bc890de448,0x1040040000,0x0,0x1040040000⟩
-def r0 : St := ⟨0,0x208218618a0820,[w0,w1,w2,w4,w5,w6]⟩
-def r1 : St := ⟨0,0x20821860860820,[w0,w1,w3,w4,w5,w6]⟩
-def r2 : St := ⟨0,0x218218a0860820,[w0,w2,w3,w4,w5,w6]⟩
-def r3 : St := ⟨0,0x20862860860820,[w1,w2,w3,w4,w5,w6]⟩
-def r4 : St := ⟨0,0x20821860860820,[w0,w1,w2,w3,w4,w5,w6]⟩
-def r5 : St := ⟨0,0x20820822860821,[w0,w1,w2,w4,w5,w7]⟩
-def r6 : St := ⟨0,0x20820821820821,[w0,w1,w3,w4,w5,w7]⟩
-def r7 : St := ⟨0,0x21820861820821,[w0,w2,w3,w4,w5,w7]⟩
-def r8 : St := ⟨0,0x20861821820821,[w1,w2,w3,w4,w5,w7]⟩
-def r9 : St := ⟨0,0x20820821820821,[w0,w1,w2,w3,w4,w5,w7]⟩
-def r10 : St := ⟨0,0x20860821860860,[w0,w1,w2,w4,w6,w7]⟩
-def r11 : St := ⟨0,0x20860820820860,[w0,w1,w3,w4,w6,w7]⟩
-def r12 : St := ⟨0,0x21860860820860,[w0,w2,w3,w4,w6,w7]⟩
-def r13 : St := ⟨0,0x208a1820820860,[w1,w2,w3,w4,w6,w7]⟩
-def r14 : St := ⟨0,0x20860820820860,[w0,w1,w2,w3,w4,w6,w7]⟩
-def r15 : St := ⟨0,0x21820821861820,[w0,w1,w2,w5,w6,w7]⟩
-def r16 : St := ⟨0,0x21820820821820,[w0,w1,w3,w5,w6,w7]⟩
-def r17 : St := ⟨0,0x22820860821820,[w0,w2,w3,w5,w6,w7]⟩
-def r18 : St := ⟨0,0x21861820821820,[w1,w2,w3,w5,w6,w7]⟩
-def r19 : St := ⟨0,0x21820820821820,[w0,w1,w2,w3,w5,w6,w7]⟩
-def r20 : St := ⟨0,0x20820821860820,[w0,w1,w2,w4,w5,w6,w7]⟩
-def r21 : St := ⟨0,0x20820820820820,[w0,w1,w3,w4,w5,w6,w7]⟩
-def r22 : St := ⟨0,0x21820860820820,[w0,w2,w3,w4,w5,w6,w7]⟩
-def r23 : St := ⟨0,0x20861820820820,[w1,w2,w3,w4,w5,w6,w7]⟩
-def r24 : St := ⟨0,0x20820820820820,[w0,w1,w2,w3,w4,w5,w6,w7]⟩
-set_option maxRecDepth 100000 in
-theorem recover : job.roots = [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24] := by rfl
-set_option maxRecDepth 100000 in
-theorem h0 : job.reject r0 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h1 : job.reject r1 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h2 : job.reject r2 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h3 : job.reject r3 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h4 : job.reject r4 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h5 : job.reject r5 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h6 : job.reject r6 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h7 : job.reject r7 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h8 : job.reject r8 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h9 : job.reject r9 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h10 : job.reject r10 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h11 : job.reject r11 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h12 : job.reject r12 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h13 : job.reject r13 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h14 : job.reject r14 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h15 : job.reject r15 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h16 : job.reject r16 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h17 : job.reject r17 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h18 : job.reject r18 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h19 : job.reject r19 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h20 : job.reject r20 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h21 : job.reject r21 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h22 : job.reject r22 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h23 : job.reject r23 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h24 : job.reject r24 = true := by decide +kernel
-theorem clear : job.clear = true := by
-  change job.roots.all job.reject = true
-  rw [recover]
-  simp only [List.all_cons,List.all_nil,Bool.true_and,h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19,h20,h21,h22,h23,h24]
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 11983725 8 1 := job.cert (by decide +kernel) (ball_cons via9853285 (ball_cons subG10918505k6 (ball_cons via11717420 (ball_cons subG54093k5 (ball_cons via153957 (ball_cons via3461133 (ball_cons via3461952 (ball_cons subG10918464k5 (ball_cons via11714604 ball_nil))))))))) clear
-end K11983725x8
-theorem subG11983725k8 : SubRefute 11983725 8 1 := K11983725x8.done
-namespace K6125015x7
-theorem via5858688 : SubRefute 5858688 4 1 := Sym.reuse [(7,1),(19,7),(14,12),(8,0),(20,6),(16,14),(10,2),(22,8)] (by decide +kernel) subG29127k4
-theorem via5058579 : SubRefute 5058579 4 1 := Sym.reuse [(19,7),(18,6),(16,14),(4,2),(22,8)] (by decide +kernel) subG29127k4
-def job : Job := ⟨0x5d75d7,0x415101,0x1c24d6,0xfffffffffffffff,0x20820,0x228a2,0x7,[(29127,5),(5058579,5),(5858688,5)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 6125015 7 1 := job.cert (by decide +kernel) (ball_cons subG29127k4 (ball_cons via5058579 (ball_cons via5858688 ball_nil))) clear
-end K6125015x7
-theorem subG6125015k7 : SubRefute 6125015 7 1 := K6125015x7.done
-namespace K7722845x9
-theorem via7456512 : SubRefute 7456512 5 1 := Sym.reuse [(8,12),(9,14),(10,15),(9,0),(10,2),(16,3),(20,6),(21,8),(22,9)] (by decide +kernel) subG54093k5
-theorem via7454748 : SubRefute 7454748 5 1 := Sym.reuse [(3,9),(4,6),(2,10),(21,3),(22,0),(20,4),(16,12),(14,16)] (by decide +kernel) subG104025k5
-theorem via6657600 : SubRefute 6657600 5 1 := Sym.reuse [(10,6),(21,3),(22,0),(18,4),(16,12)] (by decide +kernel) subG104025k5
-theorem via6656025 : SubRefute 6656025 5 1 := Sym.reuse [(0,12),(3,14),(4,15),(4,2),(16,3),(18,6),(21,8),(22,9)] (by decide +kernel) subG54093k5
-theorem via3461952 : SubRefute 3461952 5 1 := Sym.reuse [(21,9),(20,6),(18,10),(21,3),(8,0),(20,4),(14,12),(14,16)] (by decide +kernel) subG104025k5
-theorem via3461133 : SubRefute 3461133 5 1 := Sym.reuse [(21,9),(18,6),(20,10),(2,4),(14,16)] (by decide +kernel) subG104025k5
-theorem via116508 : SubRefute 116508 5 1 := Sym.reuse [(3,9),(2,6),(4,10),(8,0),(14,12)] (by decide +kernel) subG104025k5
-theorem via7722816 : SubRefute 7722816 6 1 := Sym.reuse [(9,3),(8,0),(10,2),(6,4),(21,9),(20,6),(22,8),(18,10),(14,12),(16,14)] (by decide +kernel) subG120669k6
-theorem via7720989 : SubRefute 7720989 6 1 := Sym.reuse [(4,2),(21,9),(18,6),(22,8),(20,10),(16,14)] (by decide +kernel) subG120669k6
-theorem via7456540 : SubRefute 7456540 6 1 := Sym.reuse [(14,3),(8,0),(20,2),(20,4),(16,9),(10,6),(22,8),(20,10),(16,12),(21,14),(21,16)] (by decide +kernel) subG120669k6
-theorem via6657625 : SubRefute 6657625 6 1 := Sym.reuse [(12,3),(18,2),(6,4),(16,9),(22,8),(21,14)] (by decide +kernel) subG120669k6
-theorem via3461965 : SubRefute 3461965 6 1 := Sym.reuse [(12,3),(6,2),(18,4),(14,9),(20,10),(21,16)] (by decide +kernel) subG120669k6
-def job : Job := ⟨0x75d75d,0x615309,0x148454,0x7fffffffffffffff,0x820820820820820820820820,0x8e38e38e38e38e38a28a28a2,0x9,[(120669,7),(3461965,7),(6657625,7),(7456540,7),(7720989,7),(7722816,7),(54093,6),(104025,6),(116508,6),(3461133,6),(3461952,6),(6656025,6),(6657600,6),(7454748,6),(7456512,6),(5592405,6)]⟩
-def w0 : W := ⟨0x1d,0x3fff,0x3060c183060c183,0x3e7c,0x3060c183060fe7c,0x1001001000000040000000,0x0,0x1001001000000040000000⟩
-def w1 : W := ⟨0x740,0xfffc000,0xc183060c183060c,0xe7cc000,0xc183060ce7cc60c,0x40040040000001000000,0x0,0x40040040000001000000⟩
-def w2 : W := ⟨0x1d000,0x1fffff0000000,0x1020408102040810,0x1bf7ef0000000,0x1021bf7ef2040810,0x0,0x0,0x0⟩
-def w3 : W := ⟨0x740000,0x7ffe000000000000,0x60c183060c183060,0x1f3e000000000000,0x1f3f83060c183060,0x1041000000001,0x0,0x1041000000001⟩
-def w4 : W := ⟨0x41041,0x7f000007f,0x2448912244891224,0x5b000005b,0x24489125b489125b,0x1040000001000000040000,0x0,0x1040000001000000040000⟩
-def w5 : W := ⟨0x104104,0x3f8001fc000,0x4183060c183060c1,0x1f0000f8000,0x418305f4182fa0c1,0x1040000040000001000,0x0,0x1040000040000001000⟩
-def w6 : W := ⟨0x208208,0xfe00000fe03f80,0x1020408102040810,0xde00000de03780,0x10de40810de43790,0x40000000000000000000000,0x0,0x40000000000000000000000⟩
-def w7 : W := ⟨0x410410,0x7f01fc0000000000,0xa142850a142850a,0x7501d40000000000,0x7515d450a142850a,0x1040001000000040,0x0,0x1040001000000040⟩
-def r0 : St := ⟨0,0x8a18618628a28a38618618a2,[w0,w1,w2,w4,w5,w6]⟩
-def r1 : St := ⟨0,0x8a18618628a18628618618a1,[w0,w1,w3,w4,w5,w6]⟩
-def r2 : St := ⟨0,0x8a18a18a28e18628628618a1,[w0,w2,w3,w4,w5,w6]⟩
-def r3 : St := ⟨0,0x8a28628638a18628a18618a1,[w1,w2,w3,w4,w5,w6]⟩
-def r4 : St := ⟨0,0x8a18618628a18628618618a1,[w0,w1,w2,w3,w4,w5,w6]⟩
-def r5 : St := ⟨0,0x8e18618618628a2861861862,[w0,w1,w2,w4,w5,w7]⟩
-def r6 : St := ⟨0,0x8e1861861861861861861861,[w0,w1,w3,w4,w5,w7]⟩
-def r7 : St := ⟨0,0x8e18a18a18a1861862861861,[w0,w2,w3,w4,w5,w7]⟩
-def r8 : St := ⟨0,0x8e28628628618618a1861861,[w1,w2,w3,w4,w5,w7]⟩
-def r9 : St := ⟨0,0x8e1861861861861861861861,[w0,w1,w2,w3,w4,w5,w7]⟩
-def r10 : St := ⟨0,0x8a18628a18628e2861862862,[w0,w1,w2,w4,w6,w7]⟩
-def r11 : St := ⟨0,0x8a18628a18618a1861862861,[w0,w1,w3,w4,w6,w7]⟩
-def r12 : St := ⟨0,0x8a18a28e18a18a1862862861,[w0,w2,w3,w4,w6,w7]⟩
-def r13 : St := ⟨0,0x8a28638a28618a18a1862861,[w1,w2,w3,w4,w6,w7]⟩
-def r14 : St := ⟨0,0x8a18628a18618a1861862861,[w0,w1,w2,w3,w4,w6,w7]⟩
-def r15 : St := ⟨0,0x8a28a18618638a28618a1862,[w0,w1,w2,w5,w6,w7]⟩
-def r16 : St := ⟨0,0x8a28a18618628618618a1861,[w0,w1,w3,w5,w6,w7]⟩
-def r17 : St := ⟨0,0x8a28e18a18a28618628a1861,[w0,w2,w3,w5,w6,w7]⟩
-def r18 : St := ⟨0,0x8a38a28628628618a18a1861,[w1,w2,w3,w5,w6,w7]⟩
-def r19 : St := ⟨0,0x8a28a18618628618618a1861,[w0,w1,w2,w3,w5,w6,w7]⟩
-def r20 : St := ⟨0,0x8a18618618628a2861861862,[w0,w1,w2,w4,w5,w6,w7]⟩
-def r21 : St := ⟨0,0x8a1861861861861861861861,[w0,w1,w3,w4,w5,w6,w7]⟩
-def r22 : St := ⟨0,0x8a18a18a18a1861862861861,[w0,w2,w3,w4,w5,w6,w7]⟩
-def r23 : St := ⟨0,0x8a28628628618618a1861861,[w1,w2,w3,w4,w5,w6,w7]⟩
-def r24 : St := ⟨0,0x8a1861861861861861861861,[w0,w1,w2,w3,w4,w5,w6,w7]⟩
-set_option maxRecDepth 100000 in
-theorem recover : job.roots = [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24] := by rfl
-def B0 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r0
-def fB0 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U0 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r0
-def fU0 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B2 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r2
-def fB2 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U2 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r2
-def fU2 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B3 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r3
-def fB3 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U3 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r3
-def fU3 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B4 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r4
-def fB4 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U4 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r4
-def fU4 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B10 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r10
-def fB10 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U10 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r10
-def fU10 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B12 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r12
-def fB12 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U12 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r12
-def fU12 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B13 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r13
-def fB13 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U13 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r13
-def fU13 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B14 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r14
-def fB14 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U14 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r14
-def fU14 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B15 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r15
-def fB15 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U15 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r15
-def fU15 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B17 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r17
-def fB17 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U17 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r17
-def fU17 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B18 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r18
-def fB18 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U18 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r18
-def fU18 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B19 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r19
-def fB19 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U19 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r19
-def fU19 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B20 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r20
-def fB20 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U20 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r20
-def fU20 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B22 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r22
-def fB22 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U22 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r22
-def fU22 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B23 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r23
-def fB23 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U23 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r23
-def fU23 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-def B24 := kidsLB 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r24
-def fB24 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 1 s.ls s.pz s.ws
-def U24 := kidsLU 7722845 0x7fffffffffffffff 0x820820820820820820820820 8 r24
-def fU24 (s : St) := !noptF 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 8 0 s.ls s.pz s.ws
-theorem cB0_0 : sliceOK B0 fB0 0 10 := by decide +kernel
-theorem cB0_10 : sliceOK B0 fB0 10 10 := by decide +kernel
-theorem cB0_20 : sliceOK B0 fB0 20 10 := by decide +kernel
-theorem cB0_30 : sliceOK B0 fB0 30 10 := by decide +kernel
-theorem hB0 : B0.all fB0 = true := by
-  change (B0.drop 0).all fB0 = true
-  apply joinSlice cB0_0
-  apply joinSlice cB0_10
-  apply joinSlice cB0_20
-  apply joinSlice cB0_30
-  exact endSlices (by decide +kernel)
-theorem cU0_0 : sliceOK U0 fU0 0 3 := by decide +kernel
-theorem cU0_3 : sliceOK U0 fU0 3 3 := by decide +kernel
-theorem cU0_6 : sliceOK U0 fU0 6 3 := by decide +kernel
-theorem hU0 : U0.all fU0 = true := by
-  change (U0.drop 0).all fU0 = true
-  apply joinSlice cU0_0
-  apply joinSlice cU0_3
-  apply joinSlice cU0_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h0 : job.reject r0 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r0] (by decide +kernel) (by simpa [B0,fB0] using hB0) (by simpa [U0,fU0] using hU0)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h1 : job.reject r1 = true := by decide +kernel
-theorem cB2_0 : sliceOK B2 fB2 0 10 := by decide +kernel
-theorem cB2_10 : sliceOK B2 fB2 10 10 := by decide +kernel
-theorem cB2_20 : sliceOK B2 fB2 20 10 := by decide +kernel
-theorem cB2_30 : sliceOK B2 fB2 30 10 := by decide +kernel
-theorem hB2 : B2.all fB2 = true := by
-  change (B2.drop 0).all fB2 = true
-  apply joinSlice cB2_0
-  apply joinSlice cB2_10
-  apply joinSlice cB2_20
-  apply joinSlice cB2_30
-  exact endSlices (by decide +kernel)
-theorem cU2_0 : sliceOK U2 fU2 0 3 := by decide +kernel
-theorem cU2_3 : sliceOK U2 fU2 3 3 := by decide +kernel
-theorem cU2_6 : sliceOK U2 fU2 6 3 := by decide +kernel
-theorem hU2 : U2.all fU2 = true := by
-  change (U2.drop 0).all fU2 = true
-  apply joinSlice cU2_0
-  apply joinSlice cU2_3
-  apply joinSlice cU2_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h2 : job.reject r2 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r2] (by decide +kernel) (by simpa [B2,fB2] using hB2) (by simpa [U2,fU2] using hU2)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB3_0 : sliceOK B3 fB3 0 10 := by decide +kernel
-theorem cB3_10 : sliceOK B3 fB3 10 10 := by decide +kernel
-theorem cB3_20 : sliceOK B3 fB3 20 10 := by decide +kernel
-theorem cB3_30 : sliceOK B3 fB3 30 10 := by decide +kernel
-theorem hB3 : B3.all fB3 = true := by
-  change (B3.drop 0).all fB3 = true
-  apply joinSlice cB3_0
-  apply joinSlice cB3_10
-  apply joinSlice cB3_20
-  apply joinSlice cB3_30
-  exact endSlices (by decide +kernel)
-theorem cU3_0 : sliceOK U3 fU3 0 3 := by decide +kernel
-theorem cU3_3 : sliceOK U3 fU3 3 3 := by decide +kernel
-theorem cU3_6 : sliceOK U3 fU3 6 3 := by decide +kernel
-theorem hU3 : U3.all fU3 = true := by
-  change (U3.drop 0).all fU3 = true
-  apply joinSlice cU3_0
-  apply joinSlice cU3_3
-  apply joinSlice cU3_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h3 : job.reject r3 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r3] (by decide +kernel) (by simpa [B3,fB3] using hB3) (by simpa [U3,fU3] using hU3)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB4_0 : sliceOK B4 fB4 0 10 := by decide +kernel
-theorem cB4_10 : sliceOK B4 fB4 10 10 := by decide +kernel
-theorem cB4_20 : sliceOK B4 fB4 20 10 := by decide +kernel
-theorem cB4_30 : sliceOK B4 fB4 30 10 := by decide +kernel
-theorem cB4_40 : sliceOK B4 fB4 40 10 := by decide +kernel
-theorem hB4 : B4.all fB4 = true := by
-  change (B4.drop 0).all fB4 = true
-  apply joinSlice cB4_0
-  apply joinSlice cB4_10
-  apply joinSlice cB4_20
-  apply joinSlice cB4_30
-  apply joinSlice cB4_40
-  exact endSlices (by decide +kernel)
-theorem cU4_0 : sliceOK U4 fU4 0 3 := by decide +kernel
-theorem cU4_3 : sliceOK U4 fU4 3 3 := by decide +kernel
-theorem cU4_6 : sliceOK U4 fU4 6 3 := by decide +kernel
-theorem hU4 : U4.all fU4 = true := by
-  change (U4.drop 0).all fU4 = true
-  apply joinSlice cU4_0
-  apply joinSlice cU4_3
-  apply joinSlice cU4_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h4 : job.reject r4 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r4] (by decide +kernel) (by simpa [B4,fB4] using hB4) (by simpa [U4,fU4] using hU4)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h5 : job.reject r5 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h6 : job.reject r6 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h7 : job.reject r7 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h8 : job.reject r8 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h9 : job.reject r9 = true := by decide +kernel
-theorem cB10_0 : sliceOK B10 fB10 0 10 := by decide +kernel
-theorem cB10_10 : sliceOK B10 fB10 10 10 := by decide +kernel
-theorem cB10_20 : sliceOK B10 fB10 20 10 := by decide +kernel
-theorem cB10_30 : sliceOK B10 fB10 30 10 := by decide +kernel
-theorem hB10 : B10.all fB10 = true := by
-  change (B10.drop 0).all fB10 = true
-  apply joinSlice cB10_0
-  apply joinSlice cB10_10
-  apply joinSlice cB10_20
-  apply joinSlice cB10_30
-  exact endSlices (by decide +kernel)
-theorem cU10_0 : sliceOK U10 fU10 0 3 := by decide +kernel
-theorem cU10_3 : sliceOK U10 fU10 3 3 := by decide +kernel
-theorem cU10_6 : sliceOK U10 fU10 6 3 := by decide +kernel
-theorem hU10 : U10.all fU10 = true := by
-  change (U10.drop 0).all fU10 = true
-  apply joinSlice cU10_0
-  apply joinSlice cU10_3
-  apply joinSlice cU10_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h10 : job.reject r10 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r10] (by decide +kernel) (by simpa [B10,fB10] using hB10) (by simpa [U10,fU10] using hU10)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h11 : job.reject r11 = true := by decide +kernel
-theorem cB12_0 : sliceOK B12 fB12 0 10 := by decide +kernel
-theorem cB12_10 : sliceOK B12 fB12 10 10 := by decide +kernel
-theorem cB12_20 : sliceOK B12 fB12 20 10 := by decide +kernel
-theorem cB12_30 : sliceOK B12 fB12 30 10 := by decide +kernel
-theorem hB12 : B12.all fB12 = true := by
-  change (B12.drop 0).all fB12 = true
-  apply joinSlice cB12_0
-  apply joinSlice cB12_10
-  apply joinSlice cB12_20
-  apply joinSlice cB12_30
-  exact endSlices (by decide +kernel)
-theorem cU12_0 : sliceOK U12 fU12 0 3 := by decide +kernel
-theorem cU12_3 : sliceOK U12 fU12 3 3 := by decide +kernel
-theorem cU12_6 : sliceOK U12 fU12 6 3 := by decide +kernel
-theorem hU12 : U12.all fU12 = true := by
-  change (U12.drop 0).all fU12 = true
-  apply joinSlice cU12_0
-  apply joinSlice cU12_3
-  apply joinSlice cU12_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h12 : job.reject r12 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r12] (by decide +kernel) (by simpa [B12,fB12] using hB12) (by simpa [U12,fU12] using hU12)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB13_0 : sliceOK B13 fB13 0 10 := by decide +kernel
-theorem cB13_10 : sliceOK B13 fB13 10 10 := by decide +kernel
-theorem cB13_20 : sliceOK B13 fB13 20 10 := by decide +kernel
-theorem cB13_30 : sliceOK B13 fB13 30 10 := by decide +kernel
-theorem hB13 : B13.all fB13 = true := by
-  change (B13.drop 0).all fB13 = true
-  apply joinSlice cB13_0
-  apply joinSlice cB13_10
-  apply joinSlice cB13_20
-  apply joinSlice cB13_30
-  exact endSlices (by decide +kernel)
-theorem cU13_0 : sliceOK U13 fU13 0 3 := by decide +kernel
-theorem cU13_3 : sliceOK U13 fU13 3 3 := by decide +kernel
-theorem cU13_6 : sliceOK U13 fU13 6 3 := by decide +kernel
-theorem hU13 : U13.all fU13 = true := by
-  change (U13.drop 0).all fU13 = true
-  apply joinSlice cU13_0
-  apply joinSlice cU13_3
-  apply joinSlice cU13_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h13 : job.reject r13 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r13] (by decide +kernel) (by simpa [B13,fB13] using hB13) (by simpa [U13,fU13] using hU13)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB14_0 : sliceOK B14 fB14 0 10 := by decide +kernel
-theorem cB14_10 : sliceOK B14 fB14 10 10 := by decide +kernel
-theorem cB14_20 : sliceOK B14 fB14 20 10 := by decide +kernel
-theorem cB14_30 : sliceOK B14 fB14 30 10 := by decide +kernel
-theorem cB14_40 : sliceOK B14 fB14 40 10 := by decide +kernel
-theorem hB14 : B14.all fB14 = true := by
-  change (B14.drop 0).all fB14 = true
-  apply joinSlice cB14_0
-  apply joinSlice cB14_10
-  apply joinSlice cB14_20
-  apply joinSlice cB14_30
-  apply joinSlice cB14_40
-  exact endSlices (by decide +kernel)
-theorem cU14_0 : sliceOK U14 fU14 0 3 := by decide +kernel
-theorem cU14_3 : sliceOK U14 fU14 3 3 := by decide +kernel
-theorem cU14_6 : sliceOK U14 fU14 6 3 := by decide +kernel
-theorem hU14 : U14.all fU14 = true := by
-  change (U14.drop 0).all fU14 = true
-  apply joinSlice cU14_0
-  apply joinSlice cU14_3
-  apply joinSlice cU14_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h14 : job.reject r14 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r14] (by decide +kernel) (by simpa [B14,fB14] using hB14) (by simpa [U14,fU14] using hU14)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB15_0 : sliceOK B15 fB15 0 10 := by decide +kernel
-theorem cB15_10 : sliceOK B15 fB15 10 10 := by decide +kernel
-theorem cB15_20 : sliceOK B15 fB15 20 10 := by decide +kernel
-theorem cB15_30 : sliceOK B15 fB15 30 10 := by decide +kernel
-theorem hB15 : B15.all fB15 = true := by
-  change (B15.drop 0).all fB15 = true
-  apply joinSlice cB15_0
-  apply joinSlice cB15_10
-  apply joinSlice cB15_20
-  apply joinSlice cB15_30
-  exact endSlices (by decide +kernel)
-theorem cU15_0 : sliceOK U15 fU15 0 3 := by decide +kernel
-theorem cU15_3 : sliceOK U15 fU15 3 3 := by decide +kernel
-theorem cU15_6 : sliceOK U15 fU15 6 3 := by decide +kernel
-theorem hU15 : U15.all fU15 = true := by
-  change (U15.drop 0).all fU15 = true
-  apply joinSlice cU15_0
-  apply joinSlice cU15_3
-  apply joinSlice cU15_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h15 : job.reject r15 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r15] (by decide +kernel) (by simpa [B15,fB15] using hB15) (by simpa [U15,fU15] using hU15)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h16 : job.reject r16 = true := by decide +kernel
-theorem cB17_0 : sliceOK B17 fB17 0 10 := by decide +kernel
-theorem cB17_10 : sliceOK B17 fB17 10 10 := by decide +kernel
-theorem cB17_20 : sliceOK B17 fB17 20 10 := by decide +kernel
-theorem cB17_30 : sliceOK B17 fB17 30 10 := by decide +kernel
-theorem hB17 : B17.all fB17 = true := by
-  change (B17.drop 0).all fB17 = true
-  apply joinSlice cB17_0
-  apply joinSlice cB17_10
-  apply joinSlice cB17_20
-  apply joinSlice cB17_30
-  exact endSlices (by decide +kernel)
-theorem cU17_0 : sliceOK U17 fU17 0 3 := by decide +kernel
-theorem cU17_3 : sliceOK U17 fU17 3 3 := by decide +kernel
-theorem cU17_6 : sliceOK U17 fU17 6 3 := by decide +kernel
-theorem hU17 : U17.all fU17 = true := by
-  change (U17.drop 0).all fU17 = true
-  apply joinSlice cU17_0
-  apply joinSlice cU17_3
-  apply joinSlice cU17_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h17 : job.reject r17 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r17] (by decide +kernel) (by simpa [B17,fB17] using hB17) (by simpa [U17,fU17] using hU17)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB18_0 : sliceOK B18 fB18 0 10 := by decide +kernel
-theorem cB18_10 : sliceOK B18 fB18 10 10 := by decide +kernel
-theorem cB18_20 : sliceOK B18 fB18 20 10 := by decide +kernel
-theorem cB18_30 : sliceOK B18 fB18 30 10 := by decide +kernel
-theorem hB18 : B18.all fB18 = true := by
-  change (B18.drop 0).all fB18 = true
-  apply joinSlice cB18_0
-  apply joinSlice cB18_10
-  apply joinSlice cB18_20
-  apply joinSlice cB18_30
-  exact endSlices (by decide +kernel)
-theorem cU18_0 : sliceOK U18 fU18 0 3 := by decide +kernel
-theorem cU18_3 : sliceOK U18 fU18 3 3 := by decide +kernel
-theorem cU18_6 : sliceOK U18 fU18 6 3 := by decide +kernel
-theorem hU18 : U18.all fU18 = true := by
-  change (U18.drop 0).all fU18 = true
-  apply joinSlice cU18_0
-  apply joinSlice cU18_3
-  apply joinSlice cU18_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h18 : job.reject r18 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r18] (by decide +kernel) (by simpa [B18,fB18] using hB18) (by simpa [U18,fU18] using hU18)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB19_0 : sliceOK B19 fB19 0 10 := by decide +kernel
-theorem cB19_10 : sliceOK B19 fB19 10 10 := by decide +kernel
-theorem cB19_20 : sliceOK B19 fB19 20 10 := by decide +kernel
-theorem cB19_30 : sliceOK B19 fB19 30 10 := by decide +kernel
-theorem cB19_40 : sliceOK B19 fB19 40 10 := by decide +kernel
-theorem hB19 : B19.all fB19 = true := by
-  change (B19.drop 0).all fB19 = true
-  apply joinSlice cB19_0
-  apply joinSlice cB19_10
-  apply joinSlice cB19_20
-  apply joinSlice cB19_30
-  apply joinSlice cB19_40
-  exact endSlices (by decide +kernel)
-theorem cU19_0 : sliceOK U19 fU19 0 3 := by decide +kernel
-theorem cU19_3 : sliceOK U19 fU19 3 3 := by decide +kernel
-theorem cU19_6 : sliceOK U19 fU19 6 3 := by decide +kernel
-theorem hU19 : U19.all fU19 = true := by
-  change (U19.drop 0).all fU19 = true
-  apply joinSlice cU19_0
-  apply joinSlice cU19_3
-  apply joinSlice cU19_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h19 : job.reject r19 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r19] (by decide +kernel) (by simpa [B19,fB19] using hB19) (by simpa [U19,fU19] using hU19)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB20_0 : sliceOK B20 fB20 0 10 := by decide +kernel
-theorem cB20_10 : sliceOK B20 fB20 10 10 := by decide +kernel
-theorem cB20_20 : sliceOK B20 fB20 20 10 := by decide +kernel
-theorem cB20_30 : sliceOK B20 fB20 30 10 := by decide +kernel
-theorem cB20_40 : sliceOK B20 fB20 40 10 := by decide +kernel
-theorem hB20 : B20.all fB20 = true := by
-  change (B20.drop 0).all fB20 = true
-  apply joinSlice cB20_0
-  apply joinSlice cB20_10
-  apply joinSlice cB20_20
-  apply joinSlice cB20_30
-  apply joinSlice cB20_40
-  exact endSlices (by decide +kernel)
-theorem cU20_0 : sliceOK U20 fU20 0 3 := by decide +kernel
-theorem cU20_3 : sliceOK U20 fU20 3 3 := by decide +kernel
-theorem cU20_6 : sliceOK U20 fU20 6 3 := by decide +kernel
-theorem hU20 : U20.all fU20 = true := by
-  change (U20.drop 0).all fU20 = true
-  apply joinSlice cU20_0
-  apply joinSlice cU20_3
-  apply joinSlice cU20_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h20 : job.reject r20 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r20] (by decide +kernel) (by simpa [B20,fB20] using hB20) (by simpa [U20,fU20] using hU20)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h21 : job.reject r21 = true := by decide +kernel
-theorem cB22_0 : sliceOK B22 fB22 0 10 := by decide +kernel
-theorem cB22_10 : sliceOK B22 fB22 10 10 := by decide +kernel
-theorem cB22_20 : sliceOK B22 fB22 20 10 := by decide +kernel
-theorem cB22_30 : sliceOK B22 fB22 30 10 := by decide +kernel
-theorem cB22_40 : sliceOK B22 fB22 40 10 := by decide +kernel
-theorem hB22 : B22.all fB22 = true := by
-  change (B22.drop 0).all fB22 = true
-  apply joinSlice cB22_0
-  apply joinSlice cB22_10
-  apply joinSlice cB22_20
-  apply joinSlice cB22_30
-  apply joinSlice cB22_40
-  exact endSlices (by decide +kernel)
-theorem cU22_0 : sliceOK U22 fU22 0 3 := by decide +kernel
-theorem cU22_3 : sliceOK U22 fU22 3 3 := by decide +kernel
-theorem cU22_6 : sliceOK U22 fU22 6 3 := by decide +kernel
-theorem hU22 : U22.all fU22 = true := by
-  change (U22.drop 0).all fU22 = true
-  apply joinSlice cU22_0
-  apply joinSlice cU22_3
-  apply joinSlice cU22_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h22 : job.reject r22 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r22] (by decide +kernel) (by simpa [B22,fB22] using hB22) (by simpa [U22,fU22] using hU22)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB23_0 : sliceOK B23 fB23 0 10 := by decide +kernel
-theorem cB23_10 : sliceOK B23 fB23 10 10 := by decide +kernel
-theorem cB23_20 : sliceOK B23 fB23 20 10 := by decide +kernel
-theorem cB23_30 : sliceOK B23 fB23 30 10 := by decide +kernel
-theorem cB23_40 : sliceOK B23 fB23 40 10 := by decide +kernel
-theorem hB23 : B23.all fB23 = true := by
-  change (B23.drop 0).all fB23 = true
-  apply joinSlice cB23_0
-  apply joinSlice cB23_10
-  apply joinSlice cB23_20
-  apply joinSlice cB23_30
-  apply joinSlice cB23_40
-  exact endSlices (by decide +kernel)
-theorem cU23_0 : sliceOK U23 fU23 0 3 := by decide +kernel
-theorem cU23_3 : sliceOK U23 fU23 3 3 := by decide +kernel
-theorem cU23_6 : sliceOK U23 fU23 6 3 := by decide +kernel
-theorem hU23 : U23.all fU23 = true := by
-  change (U23.drop 0).all fU23 = true
-  apply joinSlice cU23_0
-  apply joinSlice cU23_3
-  apply joinSlice cU23_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h23 : job.reject r23 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r23] (by decide +kernel) (by simpa [B23,fB23] using hB23) (by simpa [U23,fU23] using hU23)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB24_0 : sliceOK B24 fB24 0 10 := by decide +kernel
-theorem cB24_10 : sliceOK B24 fB24 10 10 := by decide +kernel
-theorem cB24_20 : sliceOK B24 fB24 20 10 := by decide +kernel
-theorem cB24_30 : sliceOK B24 fB24 30 10 := by decide +kernel
-theorem cB24_40 : sliceOK B24 fB24 40 10 := by decide +kernel
-theorem cB24_50 : sliceOK B24 fB24 50 10 := by decide +kernel
-theorem cB24_60 : sliceOK B24 fB24 60 10 := by decide +kernel
-theorem cB24_70 : sliceOK B24 fB24 70 10 := by decide +kernel
-theorem cB24_80 : sliceOK B24 fB24 80 10 := by decide +kernel
-theorem hB24 : B24.all fB24 = true := by
-  change (B24.drop 0).all fB24 = true
-  apply joinSlice cB24_0
-  apply joinSlice cB24_10
-  apply joinSlice cB24_20
-  apply joinSlice cB24_30
-  apply joinSlice cB24_40
-  apply joinSlice cB24_50
-  apply joinSlice cB24_60
-  apply joinSlice cB24_70
-  apply joinSlice cB24_80
-  exact endSlices (by decide +kernel)
-theorem cU24_0 : sliceOK U24 fU24 0 3 := by decide +kernel
-theorem cU24_3 : sliceOK U24 fU24 3 3 := by decide +kernel
-theorem cU24_6 : sliceOK U24 fU24 6 3 := by decide +kernel
-theorem cU24_9 : sliceOK U24 fU24 9 3 := by decide +kernel
-theorem hU24 : U24.all fU24 = true := by
-  change (U24.drop 0).all fU24 = true
-  apply joinSlice cU24_0
-  apply joinSlice cU24_3
-  apply joinSlice cU24_6
-  apply joinSlice cU24_9
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h24 : job.reject r24 = true := by
-  have e := expand_refute 7722845 6378249 1344596 0x7fffffffffffffff 0x820820820820820820820820 6 1 [r24] (by decide +kernel) (by simpa [B24,fB24] using hB24) (by simpa [U24,fU24] using hU24)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem clear : job.clear = true := by
-  change job.roots.all job.reject = true
-  rw [recover]
-  simp only [List.all_cons,List.all_nil,Bool.true_and,h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19,h20,h21,h22,h23,h24]
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 7722845 9 1 := job.cert (by decide +kernel) (ball_cons subG120669k6 (ball_cons via3461965 (ball_cons via6657625 (ball_cons via7456540 (ball_cons via7720989 (ball_cons via7722816 (ball_cons subG54093k5 (ball_cons subG104025k5 (ball_cons via116508 (ball_cons via3461133 (ball_cons via3461952 (ball_cons via6656025 (ball_cons via6657600 (ball_cons via7454748 (ball_cons via7456512 (ball_cons subG5592405k5 ball_nil)))))))))))))))) clear
-end K7722845x9
-theorem subG7722845k9 : SubRefute 7722845 9 1 := K7722845x9.done
-namespace K16110121935x8
-theorem via13962105664 : SubRefute 0x34034d340 7 1 := Sym.reuse [(8,0),(14,12),(20,6),(32,18),(9,5),(15,17),(21,11),(33,23),(20,4),(14,16),(32,10),(30,22)] (by decide +kernel) subG13048945k7
-def job : Job := ⟨0x3c03cf3cf,0x40205309,0x3801ca0c6,0xffffffffffffffffffffffff,0x20,0x20,0x8,[(0x34034d340,8)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x3c03cf3cf 8 1 := job.cert (by decide +kernel) (ball_cons via13962105664 ball_nil) clear
-end K16110121935x8
-theorem subG16110121935k8 : SubRefute 0x3c03cf3cf 8 1 := K16110121935x8.done
-namespace K1022611260x10
-theorem via954437120 : SubRefute 0x38e38e00 6 1 := Sym.reuse [(11,22),(23,18),(17,23),(29,20),(10,4),(11,0),(16,5),(28,2),(9,16),(21,12),(15,17),(27,14)] (by decide +kernel) subG14110773k6
-theorem via954433592 : SubRefute 0x38e38038 6 1 := Sym.reuse [(5,22),(23,18),(17,23),(29,20),(5,0),(16,5),(28,2),(3,16),(21,12),(15,17),(27,14)] (by decide +kernel) subG14110773k6
-theorem via886263040 : SubRefute 0x34d34d00 6 1 := Sym.reuse [(11,21),(17,18),(23,20),(29,19),(8,3),(14,0),(23,2),(26,1),(10,15),(16,12),(22,14),(28,13)] (by decide +kernel) subG3993615k6
-theorem via872631604 : SubRefute 0x34034d34 6 1 := Sym.reuse [(16,21),(10,18),(4,20),(28,19),(14,3),(8,0),(26,1),(17,15),(11,12),(5,14),(29,13)] (by decide +kernel) subG3993615k6
-theorem via738380588 : SubRefute 0x2c02cb2c 6 1 := Sym.reuse [(11,5),(29,23),(8,0),(2,6),(14,12),(26,18),(9,3),(27,21)] (by decide +kernel) subG10918505k6
-theorem via477218560 : SubRefute 0x1c71c700 6 1 := Sym.reuse [(14,3),(8,0),(20,2),(26,4),(16,9),(10,6),(22,8),(28,10),(16,12),(21,14),(27,16)] (by decide +kernel) subG120669k6
-theorem via15978240 : SubRefute 15978240 6 1 := Sym.reuse [(16,3),(14,0),(15,2),(17,4),(22,9),(20,6),(21,8),(23,10),(23,15),(21,12),(22,14),(11,16)] (by decide +kernel) subG120669k6
-theorem via15732540 : SubRefute 15732540 6 1 := Sym.reuse [(3,5),(3,11),(4,17),(2,23),(21,0),(2,6),(22,12),(20,18),(9,3),(10,15),(8,21)] (by decide +kernel) subG10918505k6
-theorem via14913080 : SubRefute 14913080 6 1 := Sym.reuse [(5,9),(23,6),(17,10),(21,0),(15,4),(22,12)] (by decide +kernel) subG237177k6
-theorem via11717420 : SubRefute 11717420 6 1 := Sym.reuse [(11,5),(8,0),(2,6),(14,12),(20,18),(9,3)] (by decide +kernel) subG10918505k6
-theorem via7456540 : SubRefute 7456540 6 1 := Sym.reuse [(14,3),(8,0),(20,2),(20,4),(16,9),(10,6),(22,8),(20,10),(16,12),(21,14),(21,16)] (by decide +kernel) subG120669k6
-theorem via249660 : SubRefute 249660 6 1 := Sym.reuse [(3,9),(5,11),(2,6),(4,10),(8,0),(14,12)] (by decide +kernel) subG237177k6
-theorem via1022611200 : SubRefute 0x3cf3cf00 7 1 := Sym.reuse [(26,24),(20,18),(14,12),(9,3),(10,4),(8,0),(11,5)] (by decide +kernel) subG971477049k7
-theorem via477218588 : SubRefute 0x1c71c71c 7 1 := Sym.reuse [(14,12),(8,0),(20,6),(2,18),(26,24),(16,14),(10,2),(22,8),(4,20),(28,26),(9,3),(21,9)] (by decide +kernel) subG221565773k7
-theorem via15974460 : SubRefute 15974460 7 1 := Sym.reuse [(21,0),(22,12),(23,6),(20,18),(3,5),(4,17),(3,11),(2,23),(15,4),(15,10),(14,22)] (by decide +kernel) subG13048945k7
-theorem via13847860 : SubRefute 13847860 7 1 := Sym.reuse [(8,0),(14,12),(2,6),(20,18),(11,5),(10,4)] (by decide +kernel) subG13048945k7
-theorem via1022607420 : SubRefute 0x3cf3c03c 8 1 := Sym.reuse [(14,12),(2,6),(20,18),(26,24),(5,11),(4,10),(3,9)] (by decide +kernel) subG971480640k8
-theorem via1006882620 : SubRefute 0x3c03cf3c 8 1 := Sym.reuse [(10,4),(14,12),(8,0),(2,6),(26,24),(11,5),(9,3)] (by decide +kernel) subG956538489k8
-theorem via15978300 : SubRefute 15978300 8 1 := Sym.reuse [(20,18),(3,9),(4,10),(5,11),(2,6),(14,12),(8,0)] (by decide +kernel) subG15179385k8
-def job : Job := ⟨0x3cf3cf3c,0x8614b28,0x34928414,0xfffffffffffffffffffffffff,0x820820820820820820820820820820,0x8e38e38e38e38e38e38a28a28a1861,0xa,[(15978300,9),(0x3c03cf3c,9),(0x3cf3c03c,9),(13847860,8),(15974460,8),(0x1c71c71c,8),(0x38e38e38,8),(0x3cf3cf00,8),(249660,7),(7456540,7),(11717420,7),(14913080,7),(15732540,7),(15978240,7),(0x1c71c700,7),(0x2c02cb2c,7),(0x34034d34,7),(0x34d34d00,7),(0x38e38038,7),(0x38e38e00,7)]⟩
-def w0 : W := ⟨0x3c,0xfffff,0xc0300c0300c0300c0300c03,0xff3fc,0xc0300c0300c0300c03ff3fc,0x40040001040000000040000000000,0x0,0x40040001040000000040000000000⟩
-def w1 : W := ⟨0xf00,0x3fffffff00000,0x100401004010040100401004,0x3fbfeffb00000,0x100401004013fbfeffb01004,0x1000000000000000000001001000,0x0,0x1000000000000000000001001000⟩
-def w2 : W := ⟨0x3c000,0x3ffffc000000000000,0x601806018060180601806018,0x3e7f9c000000000000,0x6018063e7f9c180601806018,0x1000000000000000000,0x0,0x1000000000000000000⟩
-def w3 : W := ⟨0xf00000,0x3ffffc00000000000000000,0x1806018060180601806018060,0x39fe7c00000000000000000,0x1839fe7c60180601806018060,0x1040000000001000000000040,0x0,0x1040000000001000000000040⟩
-def w4 : W := ⟨0x3c000000,0xffc0000000000000000000000,0xe0380e0380e0380e0380e0380,0x1fc0000000000000000000000,0x1ff80e0380e0380e0380e0380,0x41041041000001040001,0x0,0x41041041000001040001⟩
-def w5 : W := ⟨0x4104104,0xffc00003ff00000,0x284a1284a1284a1284a1284a1,0xd78000035e00000,0x284a1284a1d78a12875e284a1,0x41000000000040000001000000000,0x0,0x41000000000040000001000000000⟩
-def w6 : W := ⟨0x8208208,0xffc00ffc0000000ffc00003ff,0x200802008020080200802008,0xfdc00fdc0000000fdc00003f7,0xfdc08fdc0802008fdc08023f7,0x41000000000000000000040000,0x0,0x41000000000000000000040000⟩
-def w7 : W := ⟨0x10410410,0x3ff003ff000000000000000,0x4190641906419064190641906,0x2f9002f9000000000000000,0x41af941af9419064190641906,0x40000001000000000000000,0x0,0x40000001000000000000000⟩
-def w8 : W := ⟨0x20820820,0x3ff00000ffc00,0x9425094250942509425094250,0x1af000006bc00,0x9425094250941af942506be50,0x1000000040000040000000,0x0,0x1000000040000040000000⟩
-def r0 : St := ⟨0,0x8618618628a28a28e28618a1860821,[w0,w1,w2,w3,w5,w6,w7]⟩
-def r1 : St := ⟨0,0x8618628a28618618a28618a0820860,[w0,w1,w2,w4,w5,w6,w7]⟩
-def r2 : St := ⟨0,0x8618618628628618a18618a0820820,[w0,w1,w3,w4,w5,w6,w7]⟩
-def r3 : St := ⟨0,0x8628618628618618a18618a1821820,[w0,w2,w3,w4,w5,w6,w7]⟩
-def r4 : St := ⟨0,0x8a18a18638a18618a18a18a0820820,[w1,w2,w3,w4,w5,w6,w7]⟩
-def r5 : St := ⟨0,0x8618618628618618a18618a0820820,[w0,w1,w2,w3,w4,w5,w6,w7]⟩
-def r6 : St := ⟨0,0x8618618a18a28a38a2861861860821,[w0,w1,w2,w3,w5,w6,w8]⟩
-def r7 : St := ⟨0,0x8618628e1861862862861860820860,[w0,w1,w2,w4,w5,w6,w8]⟩
-def r8 : St := ⟨0,0x8618618a1862862861861860820820,[w0,w1,w3,w4,w5,w6,w8]⟩
-def r9 : St := ⟨0,0x8628618a1861862861861861821820,[w0,w2,w3,w4,w5,w6,w8]⟩
-def r10 : St := ⟨0,0x8a18a18a28a18628618a1860820820,[w1,w2,w3,w4,w5,w6,w8]⟩
-def r11 : St := ⟨0,0x8618618a1861862861861860820820,[w0,w1,w2,w3,w4,w5,w6,w8]⟩
-def r12 : St := ⟨0,0x8618a28618a28a28a28618618a0821,[w0,w1,w2,w3,w5,w7,w8]⟩
-def r13 : St := ⟨0,0x8618a38a1861861862861860860860,[w0,w1,w2,w4,w5,w7,w8]⟩
-def r14 : St := ⟨0,0x8618a2861862861861861860860820,[w0,w1,w3,w4,w5,w7,w8]⟩
-def r15 : St := ⟨0,0x8628a2861861861861861861861820,[w0,w2,w3,w4,w5,w7,w8]⟩
-def r16 : St := ⟨0,0x8a18e28628a18618618a1860860820,[w1,w2,w3,w4,w5,w7,w8]⟩
-def r17 : St := ⟨0,0x8618a2861861861861861860860820,[w0,w1,w2,w3,w4,w5,w7,w8]⟩
-def r18 : St := ⟨0,0x8a28618618a28e28a2862861860821,[w0,w1,w2,w3,w6,w7,w8]⟩
-def r19 : St := ⟨0,0x8a28628a18618a1862862860820860,[w0,w1,w2,w4,w6,w7,w8]⟩
-def r20 : St := ⟨0,0x8a28618618628a1861862860820820,[w0,w1,w3,w4,w6,w7,w8]⟩
-def r21 : St := ⟨0,0x8a38618618618a1861862861821820,[w0,w2,w3,w4,w6,w7,w8]⟩
-def r22 : St := ⟨0,0x8e28a18628a18a18618a2860820820,[w1,w2,w3,w4,w6,w7,w8]⟩
-def r23 : St := ⟨0,0x8a28618618618a1861862860820820,[w0,w1,w2,w3,w4,w6,w7,w8]⟩
-def r24 : St := ⟨0,0x8618618618a28a28a2861861860821,[w0,w1,w2,w3,w5,w6,w7,w8]⟩
-def r25 : St := ⟨0,0x8618628a1861861862861860820860,[w0,w1,w2,w4,w5,w6,w7,w8]⟩
-def r26 : St := ⟨0,0x861861861862861861861860820820,[w0,w1,w3,w4,w5,w6,w7,w8]⟩
-def r27 : St := ⟨0,0x862861861861861861861861821820,[w0,w2,w3,w4,w5,w6,w7,w8]⟩
-def r28 : St := ⟨0,0x8a18a18628a18618618a1860820820,[w1,w2,w3,w4,w5,w6,w7,w8]⟩
-def r29 : St := ⟨0,0x861861861861861861861860820820,[w0,w1,w2,w3,w4,w5,w6,w7,w8]⟩
-set_option maxRecDepth 100000 in
-theorem recover : job.roots = [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24,r25,r26,r27,r28,r29] := by rfl
-def B0 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r0
-def fB0 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U0 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r0
-def fU0 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B1 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r1
-def fB1 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U1 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r1
-def fU1 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B3 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r3
-def fB3 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U3 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r3
-def fU3 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B4 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r4
-def fB4 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U4 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r4
-def fU4 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B5 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r5
-def fB5 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U5 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r5
-def fU5 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B6 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r6
-def fB6 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U6 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r6
-def fU6 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B7 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r7
-def fB7 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U7 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r7
-def fU7 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B10 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r10
-def fB10 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U10 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r10
-def fU10 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B12 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r12
-def fB12 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U12 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r12
-def fU12 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B13 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r13
-def fB13 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U13 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r13
-def fU13 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B15 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r15
-def fB15 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U15 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r15
-def fU15 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B16 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r16
-def fB16 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U16 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r16
-def fU16 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B17 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r17
-def fB17 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U17 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r17
-def fU17 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B18 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r18
-def fB18 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U18 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r18
-def fU18 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B19 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r19
-def fB19 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U19 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r19
-def fU19 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B21 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r21
-def fB21 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U21 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r21
-def fU21 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B22 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r22
-def fB22 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U22 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r22
-def fU22 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B23 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r23
-def fB23 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U23 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r23
-def fU23 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B24 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r24
-def fB24 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U24 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r24
-def fU24 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B25 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r25
-def fB25 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U25 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r25
-def fU25 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B27 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r27
-def fB27 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U27 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r27
-def fU27 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B28 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r28
-def fB28 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U28 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r28
-def fU28 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B29 := kidsLB 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r29
-def fB29 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U29 := kidsLU 0x3cf3cf3c 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r29
-def fU29 (s : St) := !noptF 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-theorem cB0_0 : sliceOK B0 fB0 0 7 := by decide +kernel
-theorem cB0_7 : sliceOK B0 fB0 7 7 := by decide +kernel
-theorem cB0_14 : sliceOK B0 fB0 14 7 := by decide +kernel
-theorem cB0_21 : sliceOK B0 fB0 21 7 := by decide +kernel
-theorem cB0_28 : sliceOK B0 fB0 28 7 := by decide +kernel
-theorem hB0 : B0.all fB0 = true := by
-  change (B0.drop 0).all fB0 = true
-  apply joinSlice cB0_0
-  apply joinSlice cB0_7
-  apply joinSlice cB0_14
-  apply joinSlice cB0_21
-  apply joinSlice cB0_28
-  exact endSlices (by decide +kernel)
-theorem cU0_0 : sliceOK U0 fU0 0 3 := by decide +kernel
-theorem cU0_3 : sliceOK U0 fU0 3 3 := by decide +kernel
-theorem hU0 : U0.all fU0 = true := by
-  change (U0.drop 0).all fU0 = true
-  apply joinSlice cU0_0
-  apply joinSlice cU0_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h0 : job.reject r0 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r0] (by decide +kernel) (by simpa [B0,fB0] using hB0) (by simpa [U0,fU0] using hU0)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB1_0 : sliceOK B1 fB1 0 9 := by decide +kernel
-theorem cB1_9 : sliceOK B1 fB1 9 9 := by decide +kernel
-theorem cB1_18 : sliceOK B1 fB1 18 9 := by decide +kernel
-theorem hB1 : B1.all fB1 = true := by
-  change (B1.drop 0).all fB1 = true
-  apply joinSlice cB1_0
-  apply joinSlice cB1_9
-  apply joinSlice cB1_18
-  exact endSlices (by decide +kernel)
-theorem cU1_0 : sliceOK U1 fU1 0 3 := by decide +kernel
-theorem cU1_3 : sliceOK U1 fU1 3 3 := by decide +kernel
-theorem hU1 : U1.all fU1 = true := by
-  change (U1.drop 0).all fU1 = true
-  apply joinSlice cU1_0
-  apply joinSlice cU1_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h1 : job.reject r1 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r1] (by decide +kernel) (by simpa [B1,fB1] using hB1) (by simpa [U1,fU1] using hU1)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h2 : job.reject r2 = true := by decide +kernel
-theorem cB3_0 : sliceOK B3 fB3 0 10 := by decide +kernel
-theorem cB3_10 : sliceOK B3 fB3 10 10 := by decide +kernel
-theorem cB3_20 : sliceOK B3 fB3 20 10 := by decide +kernel
-theorem hB3 : B3.all fB3 = true := by
-  change (B3.drop 0).all fB3 = true
-  apply joinSlice cB3_0
-  apply joinSlice cB3_10
-  apply joinSlice cB3_20
-  exact endSlices (by decide +kernel)
-theorem cU3_0 : sliceOK U3 fU3 0 3 := by decide +kernel
-theorem cU3_3 : sliceOK U3 fU3 3 3 := by decide +kernel
-theorem hU3 : U3.all fU3 = true := by
-  change (U3.drop 0).all fU3 = true
-  apply joinSlice cU3_0
-  apply joinSlice cU3_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h3 : job.reject r3 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r3] (by decide +kernel) (by simpa [B3,fB3] using hB3) (by simpa [U3,fU3] using hU3)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB4_0 : sliceOK B4 fB4 0 8 := by decide +kernel
-theorem cB4_8 : sliceOK B4 fB4 8 8 := by decide +kernel
-theorem cB4_16 : sliceOK B4 fB4 16 8 := by decide +kernel
-theorem hB4 : B4.all fB4 = true := by
-  change (B4.drop 0).all fB4 = true
-  apply joinSlice cB4_0
-  apply joinSlice cB4_8
-  apply joinSlice cB4_16
-  exact endSlices (by decide +kernel)
-theorem cU4_0 : sliceOK U4 fU4 0 3 := by decide +kernel
-theorem hU4 : U4.all fU4 = true := by
-  change (U4.drop 0).all fU4 = true
-  apply joinSlice cU4_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h4 : job.reject r4 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r4] (by decide +kernel) (by simpa [B4,fB4] using hB4) (by simpa [U4,fU4] using hU4)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB5_0 : sliceOK B5 fB5 0 10 := by decide +kernel
-theorem cB5_10 : sliceOK B5 fB5 10 10 := by decide +kernel
-theorem cB5_20 : sliceOK B5 fB5 20 10 := by decide +kernel
-theorem cB5_30 : sliceOK B5 fB5 30 10 := by decide +kernel
-theorem hB5 : B5.all fB5 = true := by
-  change (B5.drop 0).all fB5 = true
-  apply joinSlice cB5_0
-  apply joinSlice cB5_10
-  apply joinSlice cB5_20
-  apply joinSlice cB5_30
-  exact endSlices (by decide +kernel)
-theorem cU5_0 : sliceOK U5 fU5 0 3 := by decide +kernel
-theorem cU5_3 : sliceOK U5 fU5 3 3 := by decide +kernel
-theorem hU5 : U5.all fU5 = true := by
-  change (U5.drop 0).all fU5 = true
-  apply joinSlice cU5_0
-  apply joinSlice cU5_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h5 : job.reject r5 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r5] (by decide +kernel) (by simpa [B5,fB5] using hB5) (by simpa [U5,fU5] using hU5)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB6_0 : sliceOK B6 fB6 0 10 := by decide +kernel
-theorem cB6_10 : sliceOK B6 fB6 10 10 := by decide +kernel
-theorem cB6_20 : sliceOK B6 fB6 20 10 := by decide +kernel
-theorem hB6 : B6.all fB6 = true := by
-  change (B6.drop 0).all fB6 = true
-  apply joinSlice cB6_0
-  apply joinSlice cB6_10
-  apply joinSlice cB6_20
-  exact endSlices (by decide +kernel)
-theorem cU6_0 : sliceOK U6 fU6 0 3 := by decide +kernel
-theorem cU6_3 : sliceOK U6 fU6 3 3 := by decide +kernel
-theorem hU6 : U6.all fU6 = true := by
-  change (U6.drop 0).all fU6 = true
-  apply joinSlice cU6_0
-  apply joinSlice cU6_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h6 : job.reject r6 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r6] (by decide +kernel) (by simpa [B6,fB6] using hB6) (by simpa [U6,fU6] using hU6)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB7_0 : sliceOK B7 fB7 0 10 := by decide +kernel
-theorem cB7_10 : sliceOK B7 fB7 10 10 := by decide +kernel
-theorem cB7_20 : sliceOK B7 fB7 20 10 := by decide +kernel
-theorem hB7 : B7.all fB7 = true := by
-  change (B7.drop 0).all fB7 = true
-  apply joinSlice cB7_0
-  apply joinSlice cB7_10
-  apply joinSlice cB7_20
-  exact endSlices (by decide +kernel)
-theorem cU7_0 : sliceOK U7 fU7 0 3 := by decide +kernel
-theorem cU7_3 : sliceOK U7 fU7 3 3 := by decide +kernel
-theorem hU7 : U7.all fU7 = true := by
-  change (U7.drop 0).all fU7 = true
-  apply joinSlice cU7_0
-  apply joinSlice cU7_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h7 : job.reject r7 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r7] (by decide +kernel) (by simpa [B7,fB7] using hB7) (by simpa [U7,fU7] using hU7)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h8 : job.reject r8 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h9 : job.reject r9 = true := by decide +kernel
-theorem cB10_0 : sliceOK B10 fB10 0 10 := by decide +kernel
-theorem cB10_10 : sliceOK B10 fB10 10 10 := by decide +kernel
-theorem hB10 : B10.all fB10 = true := by
-  change (B10.drop 0).all fB10 = true
-  apply joinSlice cB10_0
-  apply joinSlice cB10_10
-  exact endSlices (by decide +kernel)
-theorem cU10_0 : sliceOK U10 fU10 0 3 := by decide +kernel
-theorem hU10 : U10.all fU10 = true := by
-  change (U10.drop 0).all fU10 = true
-  apply joinSlice cU10_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h10 : job.reject r10 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r10] (by decide +kernel) (by simpa [B10,fB10] using hB10) (by simpa [U10,fU10] using hU10)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h11 : job.reject r11 = true := by decide +kernel
-theorem cB12_0 : sliceOK B12 fB12 0 10 := by decide +kernel
-theorem cB12_10 : sliceOK B12 fB12 10 10 := by decide +kernel
-theorem cB12_20 : sliceOK B12 fB12 20 10 := by decide +kernel
-theorem hB12 : B12.all fB12 = true := by
-  change (B12.drop 0).all fB12 = true
-  apply joinSlice cB12_0
-  apply joinSlice cB12_10
-  apply joinSlice cB12_20
-  exact endSlices (by decide +kernel)
-theorem cU12_0 : sliceOK U12 fU12 0 3 := by decide +kernel
-theorem cU12_3 : sliceOK U12 fU12 3 3 := by decide +kernel
-theorem hU12 : U12.all fU12 = true := by
-  change (U12.drop 0).all fU12 = true
-  apply joinSlice cU12_0
-  apply joinSlice cU12_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h12 : job.reject r12 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r12] (by decide +kernel) (by simpa [B12,fB12] using hB12) (by simpa [U12,fU12] using hU12)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB13_0 : sliceOK B13 fB13 0 10 := by decide +kernel
-theorem cB13_10 : sliceOK B13 fB13 10 10 := by decide +kernel
-theorem cB13_20 : sliceOK B13 fB13 20 10 := by decide +kernel
-theorem hB13 : B13.all fB13 = true := by
-  change (B13.drop 0).all fB13 = true
-  apply joinSlice cB13_0
-  apply joinSlice cB13_10
-  apply joinSlice cB13_20
-  exact endSlices (by decide +kernel)
-theorem cU13_0 : sliceOK U13 fU13 0 3 := by decide +kernel
-theorem cU13_3 : sliceOK U13 fU13 3 3 := by decide +kernel
-theorem hU13 : U13.all fU13 = true := by
-  change (U13.drop 0).all fU13 = true
-  apply joinSlice cU13_0
-  apply joinSlice cU13_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h13 : job.reject r13 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r13] (by decide +kernel) (by simpa [B13,fB13] using hB13) (by simpa [U13,fU13] using hU13)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h14 : job.reject r14 = true := by decide +kernel
-theorem cB15_0 : sliceOK B15 fB15 0 10 := by decide +kernel
-theorem cB15_10 : sliceOK B15 fB15 10 10 := by decide +kernel
-theorem cB15_20 : sliceOK B15 fB15 20 10 := by decide +kernel
-theorem hB15 : B15.all fB15 = true := by
-  change (B15.drop 0).all fB15 = true
-  apply joinSlice cB15_0
-  apply joinSlice cB15_10
-  apply joinSlice cB15_20
-  exact endSlices (by decide +kernel)
-theorem cU15_0 : sliceOK U15 fU15 0 3 := by decide +kernel
-theorem cU15_3 : sliceOK U15 fU15 3 3 := by decide +kernel
-theorem hU15 : U15.all fU15 = true := by
-  change (U15.drop 0).all fU15 = true
-  apply joinSlice cU15_0
-  apply joinSlice cU15_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h15 : job.reject r15 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r15] (by decide +kernel) (by simpa [B15,fB15] using hB15) (by simpa [U15,fU15] using hU15)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB16_0 : sliceOK B16 fB16 0 10 := by decide +kernel
-theorem cB16_10 : sliceOK B16 fB16 10 10 := by decide +kernel
-theorem cB16_20 : sliceOK B16 fB16 20 10 := by decide +kernel
-theorem hB16 : B16.all fB16 = true := by
-  change (B16.drop 0).all fB16 = true
-  apply joinSlice cB16_0
-  apply joinSlice cB16_10
-  apply joinSlice cB16_20
-  exact endSlices (by decide +kernel)
-theorem cU16_0 : sliceOK U16 fU16 0 3 := by decide +kernel
-theorem cU16_3 : sliceOK U16 fU16 3 3 := by decide +kernel
-theorem hU16 : U16.all fU16 = true := by
-  change (U16.drop 0).all fU16 = true
-  apply joinSlice cU16_0
-  apply joinSlice cU16_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h16 : job.reject r16 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r16] (by decide +kernel) (by simpa [B16,fB16] using hB16) (by simpa [U16,fU16] using hU16)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB17_0 : sliceOK B17 fB17 0 10 := by decide +kernel
-theorem cB17_10 : sliceOK B17 fB17 10 10 := by decide +kernel
-theorem cB17_20 : sliceOK B17 fB17 20 10 := by decide +kernel
-theorem cB17_30 : sliceOK B17 fB17 30 10 := by decide +kernel
-theorem hB17 : B17.all fB17 = true := by
-  change (B17.drop 0).all fB17 = true
-  apply joinSlice cB17_0
-  apply joinSlice cB17_10
-  apply joinSlice cB17_20
-  apply joinSlice cB17_30
-  exact endSlices (by decide +kernel)
-theorem cU17_0 : sliceOK U17 fU17 0 3 := by decide +kernel
-theorem cU17_3 : sliceOK U17 fU17 3 3 := by decide +kernel
-theorem hU17 : U17.all fU17 = true := by
-  change (U17.drop 0).all fU17 = true
-  apply joinSlice cU17_0
-  apply joinSlice cU17_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h17 : job.reject r17 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r17] (by decide +kernel) (by simpa [B17,fB17] using hB17) (by simpa [U17,fU17] using hU17)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB18_0 : sliceOK B18 fB18 0 6 := by decide +kernel
-theorem cB18_6 : sliceOK B18 fB18 6 6 := by decide +kernel
-theorem cB18_12 : sliceOK B18 fB18 12 6 := by decide +kernel
-theorem cB18_18 : sliceOK B18 fB18 18 6 := by decide +kernel
-theorem cB18_24 : sliceOK B18 fB18 24 6 := by decide +kernel
-theorem cB18_30 : sliceOK B18 fB18 30 6 := by decide +kernel
-theorem hB18 : B18.all fB18 = true := by
-  change (B18.drop 0).all fB18 = true
-  apply joinSlice cB18_0
-  apply joinSlice cB18_6
-  apply joinSlice cB18_12
-  apply joinSlice cB18_18
-  apply joinSlice cB18_24
-  apply joinSlice cB18_30
-  exact endSlices (by decide +kernel)
-theorem cU18_0 : sliceOK U18 fU18 0 3 := by decide +kernel
-theorem cU18_3 : sliceOK U18 fU18 3 3 := by decide +kernel
-theorem hU18 : U18.all fU18 = true := by
-  change (U18.drop 0).all fU18 = true
-  apply joinSlice cU18_0
-  apply joinSlice cU18_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h18 : job.reject r18 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r18] (by decide +kernel) (by simpa [B18,fB18] using hB18) (by simpa [U18,fU18] using hU18)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB19_0 : sliceOK B19 fB19 0 10 := by decide +kernel
-theorem cB19_10 : sliceOK B19 fB19 10 10 := by decide +kernel
-theorem cB19_20 : sliceOK B19 fB19 20 10 := by decide +kernel
-theorem hB19 : B19.all fB19 = true := by
-  change (B19.drop 0).all fB19 = true
-  apply joinSlice cB19_0
-  apply joinSlice cB19_10
-  apply joinSlice cB19_20
-  exact endSlices (by decide +kernel)
-theorem cU19_0 : sliceOK U19 fU19 0 3 := by decide +kernel
-theorem cU19_3 : sliceOK U19 fU19 3 3 := by decide +kernel
-theorem hU19 : U19.all fU19 = true := by
-  change (U19.drop 0).all fU19 = true
-  apply joinSlice cU19_0
-  apply joinSlice cU19_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h19 : job.reject r19 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r19] (by decide +kernel) (by simpa [B19,fB19] using hB19) (by simpa [U19,fU19] using hU19)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h20 : job.reject r20 = true := by decide +kernel
-theorem cB21_0 : sliceOK B21 fB21 0 10 := by decide +kernel
-theorem cB21_10 : sliceOK B21 fB21 10 10 := by decide +kernel
-theorem cB21_20 : sliceOK B21 fB21 20 10 := by decide +kernel
-theorem hB21 : B21.all fB21 = true := by
-  change (B21.drop 0).all fB21 = true
-  apply joinSlice cB21_0
-  apply joinSlice cB21_10
-  apply joinSlice cB21_20
-  exact endSlices (by decide +kernel)
-theorem cU21_0 : sliceOK U21 fU21 0 3 := by decide +kernel
-theorem cU21_3 : sliceOK U21 fU21 3 3 := by decide +kernel
-theorem hU21 : U21.all fU21 = true := by
-  change (U21.drop 0).all fU21 = true
-  apply joinSlice cU21_0
-  apply joinSlice cU21_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h21 : job.reject r21 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r21] (by decide +kernel) (by simpa [B21,fB21] using hB21) (by simpa [U21,fU21] using hU21)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB22_0 : sliceOK B22 fB22 0 10 := by decide +kernel
-theorem cB22_10 : sliceOK B22 fB22 10 10 := by decide +kernel
-theorem hB22 : B22.all fB22 = true := by
-  change (B22.drop 0).all fB22 = true
-  apply joinSlice cB22_0
-  apply joinSlice cB22_10
-  exact endSlices (by decide +kernel)
-theorem cU22_0 : sliceOK U22 fU22 0 3 := by decide +kernel
-theorem hU22 : U22.all fU22 = true := by
-  change (U22.drop 0).all fU22 = true
-  apply joinSlice cU22_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h22 : job.reject r22 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r22] (by decide +kernel) (by simpa [B22,fB22] using hB22) (by simpa [U22,fU22] using hU22)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB23_0 : sliceOK B23 fB23 0 10 := by decide +kernel
-theorem cB23_10 : sliceOK B23 fB23 10 10 := by decide +kernel
-theorem cB23_20 : sliceOK B23 fB23 20 10 := by decide +kernel
-theorem cB23_30 : sliceOK B23 fB23 30 10 := by decide +kernel
-theorem hB23 : B23.all fB23 = true := by
-  change (B23.drop 0).all fB23 = true
-  apply joinSlice cB23_0
-  apply joinSlice cB23_10
-  apply joinSlice cB23_20
-  apply joinSlice cB23_30
-  exact endSlices (by decide +kernel)
-theorem cU23_0 : sliceOK U23 fU23 0 3 := by decide +kernel
-theorem cU23_3 : sliceOK U23 fU23 3 3 := by decide +kernel
-theorem hU23 : U23.all fU23 = true := by
-  change (U23.drop 0).all fU23 = true
-  apply joinSlice cU23_0
-  apply joinSlice cU23_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h23 : job.reject r23 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r23] (by decide +kernel) (by simpa [B23,fB23] using hB23) (by simpa [U23,fU23] using hU23)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB24_0 : sliceOK B24 fB24 0 5 := by decide +kernel
-theorem cB24_5 : sliceOK B24 fB24 5 5 := by decide +kernel
-theorem cB24_10 : sliceOK B24 fB24 10 5 := by decide +kernel
-theorem cB24_15 : sliceOK B24 fB24 15 5 := by decide +kernel
-theorem cB24_20 : sliceOK B24 fB24 20 5 := by decide +kernel
-theorem cB24_25 : sliceOK B24 fB24 25 5 := by decide +kernel
-theorem cB24_30 : sliceOK B24 fB24 30 5 := by decide +kernel
-theorem cB24_35 : sliceOK B24 fB24 35 5 := by decide +kernel
-theorem cB24_40 : sliceOK B24 fB24 40 5 := by decide +kernel
-theorem cB24_45 : sliceOK B24 fB24 45 5 := by decide +kernel
-theorem cB24_50 : sliceOK B24 fB24 50 5 := by decide +kernel
-theorem hB24 : B24.all fB24 = true := by
-  change (B24.drop 0).all fB24 = true
-  apply joinSlice cB24_0
-  apply joinSlice cB24_5
-  apply joinSlice cB24_10
-  apply joinSlice cB24_15
-  apply joinSlice cB24_20
-  apply joinSlice cB24_25
-  apply joinSlice cB24_30
-  apply joinSlice cB24_35
-  apply joinSlice cB24_40
-  apply joinSlice cB24_45
-  apply joinSlice cB24_50
-  exact endSlices (by decide +kernel)
-theorem cU24_0 : sliceOK U24 fU24 0 3 := by decide +kernel
-theorem cU24_3 : sliceOK U24 fU24 3 3 := by decide +kernel
-theorem cU24_6 : sliceOK U24 fU24 6 3 := by decide +kernel
-theorem hU24 : U24.all fU24 = true := by
-  change (U24.drop 0).all fU24 = true
-  apply joinSlice cU24_0
-  apply joinSlice cU24_3
-  apply joinSlice cU24_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h24 : job.reject r24 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r24] (by decide +kernel) (by simpa [B24,fB24] using hB24) (by simpa [U24,fU24] using hU24)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB25_0 : sliceOK B25 fB25 0 10 := by decide +kernel
-theorem cB25_10 : sliceOK B25 fB25 10 10 := by decide +kernel
-theorem cB25_20 : sliceOK B25 fB25 20 10 := by decide +kernel
-theorem cB25_30 : sliceOK B25 fB25 30 10 := by decide +kernel
-theorem hB25 : B25.all fB25 = true := by
-  change (B25.drop 0).all fB25 = true
-  apply joinSlice cB25_0
-  apply joinSlice cB25_10
-  apply joinSlice cB25_20
-  apply joinSlice cB25_30
-  exact endSlices (by decide +kernel)
-theorem cU25_0 : sliceOK U25 fU25 0 3 := by decide +kernel
-theorem cU25_3 : sliceOK U25 fU25 3 3 := by decide +kernel
-theorem hU25 : U25.all fU25 = true := by
-  change (U25.drop 0).all fU25 = true
-  apply joinSlice cU25_0
-  apply joinSlice cU25_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h25 : job.reject r25 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r25] (by decide +kernel) (by simpa [B25,fB25] using hB25) (by simpa [U25,fU25] using hU25)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h26 : job.reject r26 = true := by decide +kernel
-theorem cB27_0 : sliceOK B27 fB27 0 10 := by decide +kernel
-theorem cB27_10 : sliceOK B27 fB27 10 10 := by decide +kernel
-theorem cB27_20 : sliceOK B27 fB27 20 10 := by decide +kernel
-theorem cB27_30 : sliceOK B27 fB27 30 10 := by decide +kernel
-theorem hB27 : B27.all fB27 = true := by
-  change (B27.drop 0).all fB27 = true
-  apply joinSlice cB27_0
-  apply joinSlice cB27_10
-  apply joinSlice cB27_20
-  apply joinSlice cB27_30
-  exact endSlices (by decide +kernel)
-theorem cU27_0 : sliceOK U27 fU27 0 3 := by decide +kernel
-theorem cU27_3 : sliceOK U27 fU27 3 3 := by decide +kernel
-theorem hU27 : U27.all fU27 = true := by
-  change (U27.drop 0).all fU27 = true
-  apply joinSlice cU27_0
-  apply joinSlice cU27_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h27 : job.reject r27 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r27] (by decide +kernel) (by simpa [B27,fB27] using hB27) (by simpa [U27,fU27] using hU27)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB28_0 : sliceOK B28 fB28 0 10 := by decide +kernel
-theorem cB28_10 : sliceOK B28 fB28 10 10 := by decide +kernel
-theorem cB28_20 : sliceOK B28 fB28 20 10 := by decide +kernel
-theorem hB28 : B28.all fB28 = true := by
-  change (B28.drop 0).all fB28 = true
-  apply joinSlice cB28_0
-  apply joinSlice cB28_10
-  apply joinSlice cB28_20
-  exact endSlices (by decide +kernel)
-theorem cU28_0 : sliceOK U28 fU28 0 3 := by decide +kernel
-theorem cU28_3 : sliceOK U28 fU28 3 3 := by decide +kernel
-theorem hU28 : U28.all fU28 = true := by
-  change (U28.drop 0).all fU28 = true
-  apply joinSlice cU28_0
-  apply joinSlice cU28_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h28 : job.reject r28 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r28] (by decide +kernel) (by simpa [B28,fB28] using hB28) (by simpa [U28,fU28] using hU28)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB29_0 : sliceOK B29 fB29 0 8 := by decide +kernel
-theorem cB29_8 : sliceOK B29 fB29 8 8 := by decide +kernel
-theorem cB29_16 : sliceOK B29 fB29 16 8 := by decide +kernel
-theorem cB29_24 : sliceOK B29 fB29 24 8 := by decide +kernel
-theorem cB29_32 : sliceOK B29 fB29 32 8 := by decide +kernel
-theorem cB29_40 : sliceOK B29 fB29 40 8 := by decide +kernel
-theorem cB29_48 : sliceOK B29 fB29 48 8 := by decide +kernel
-theorem cB29_56 : sliceOK B29 fB29 56 8 := by decide +kernel
-theorem hB29 : B29.all fB29 = true := by
-  change (B29.drop 0).all fB29 = true
-  apply joinSlice cB29_0
-  apply joinSlice cB29_8
-  apply joinSlice cB29_16
-  apply joinSlice cB29_24
-  apply joinSlice cB29_32
-  apply joinSlice cB29_40
-  apply joinSlice cB29_48
-  apply joinSlice cB29_56
-  exact endSlices (by decide +kernel)
-theorem cU29_0 : sliceOK U29 fU29 0 3 := by decide +kernel
-theorem cU29_3 : sliceOK U29 fU29 3 3 := by decide +kernel
-theorem hU29 : U29.all fU29 = true := by
-  change (U29.drop 0).all fU29 = true
-  apply joinSlice cU29_0
-  apply joinSlice cU29_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h29 : job.reject r29 = true := by
-  have e := expand_refute 0x3cf3cf3c 0x8614b28 0x34928414 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r29] (by decide +kernel) (by simpa [B29,fB29] using hB29) (by simpa [U29,fU29] using hU29)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem clear : job.clear = true := by
-  change job.roots.all job.reject = true
-  rw [recover]
-  simp only [List.all_cons,List.all_nil,Bool.true_and,h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19,h20,h21,h22,h23,h24,h25,h26,h27,h28,h29]
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x3cf3cf3c 10 1 := job.cert (by decide +kernel) (ball_cons via15978300 (ball_cons via1006882620 (ball_cons via1022607420 (ball_cons via13847860 (ball_cons via15974460 (ball_cons via477218588 (ball_cons subG954437176k7 (ball_cons via1022611200 (ball_cons via249660 (ball_cons via7456540 (ball_cons via11717420 (ball_cons via14913080 (ball_cons via15732540 (ball_cons via15978240 (ball_cons via477218560 (ball_cons via738380588 (ball_cons via872631604 (ball_cons via886263040 (ball_cons via954433592 (ball_cons via954437120 ball_nil)))))))))))))))))))) clear
-end K1022611260x10
-theorem subG1022611260k10 : SubRefute 0x3cf3cf3c 10 1 := K1022611260x10.done
-namespace K33294250015x9
-theorem via6123543 : SubRefute 6123543 5 1 := Sym.reuse [(4,2),(18,6),(22,8),(20,10),(19,7),(16,14)] (by decide +kernel) subG95703k5
-theorem via30064885788 : SubRefute 0x70001c01c 5 1 := Sym.reuse [(34,21),(33,18),(32,23),(4,15),(3,12),(2,17),(16,9),(4,6),(14,11)] (by decide +kernel) subG10918464k5
-theorem via26850099225 : SubRefute 0x640640019 5 1 := Sym.reuse [(0,12),(3,14),(4,15),(30,0),(33,2),(34,3),(18,6),(21,8),(22,9)] (by decide +kernel) subG54093k5
-theorem via13962104832 : SubRefute 0x34034d000 5 1 := Sym.reuse [(30,21),(33,18),(32,23),(33,15),(30,12),(20,17),(30,9),(33,6),(14,11)] (by decide +kernel) subG10918464k5
-theorem via7454748 : SubRefute 7454748 5 1 := Sym.reuse [(3,9),(4,6),(2,10),(21,3),(22,0),(20,4),(16,12),(14,16)] (by decide +kernel) subG104025k5
-theorem via6656025 : SubRefute 6656025 5 1 := Sym.reuse [(0,12),(3,14),(4,15),(4,2),(16,3),(18,6),(21,8),(22,9)] (by decide +kernel) subG54093k5
-theorem via3461133 : SubRefute 3461133 5 1 := Sym.reuse [(21,9),(18,6),(20,10),(2,4),(14,16)] (by decide +kernel) subG104025k5
-theorem via31146233856 : SubRefute 0x74075d000 6 1 := Sym.reuse [(34,5),(30,11),(33,17),(32,23),(22,0),(18,6),(21,12),(20,18),(16,3),(21,9),(14,21)] (by decide +kernel) subG10918505k6
-theorem via31146115101 : SubRefute 0x74074001d 6 1 := Sym.reuse [(0,12),(3,14),(4,15),(2,13),(30,0),(33,2),(34,3),(32,1),(18,6),(21,8),(22,9),(20,7)] (by decide +kernel) subG62415k6
-theorem via31138631709 : SubRefute 0x74001d01d 6 1 := Sym.reuse [(30,5),(34,11),(33,17),(32,23),(4,6),(3,12),(2,18),(16,9),(14,21)] (by decide +kernel) subG10918505k6
-theorem via30072225820 : SubRefute 0x70071c01c 6 1 := Sym.reuse [(14,22),(20,18),(2,23),(32,20),(15,4),(21,0),(3,5),(33,2),(14,12),(15,17),(34,14)] (by decide +kernel) subG14110773k6
-theorem via28998107163 : SubRefute 0x6c06c001b 6 1 := Sym.reuse [(0,12),(3,14),(4,15),(1,13),(30,0),(33,2),(34,3),(31,1),(18,6),(21,8),(22,9),(19,7)] (by decide +kernel) subG62415k6
-theorem via13962104845 : SubRefute 0x34034d00d 6 1 := Sym.reuse [(14,22),(2,18),(20,23),(32,20),(15,4),(3,0),(21,5),(33,2),(12,16),(3,12),(33,17),(30,14)] (by decide +kernel) subG14110773k6
-theorem via7987230 : SubRefute 7987230 6 1 := Sym.reuse [(3,21),(4,18),(2,20),(1,19),(22,0),(16,12)] (by decide +kernel) subG3993615k6
-theorem via7720989 : SubRefute 7720989 6 1 := Sym.reuse [(4,2),(21,9),(18,6),(22,8),(20,10),(16,14)] (by decide +kernel) subG120669k6
-theorem via7188507 : SubRefute 7188507 6 1 := Sym.reuse [(0,12),(3,14),(4,15),(1,13),(4,2),(16,3),(18,6),(21,8),(22,9),(19,7)] (by decide +kernel) subG62415k6
-theorem via8253471 : SubRefute 8253471 7 1 := Sym.reuse [(4,2),(21,9),(18,6),(22,8),(20,10),(19,7),(16,14)] (by decide +kernel) subG128991k7
-theorem via31146233885 : SubRefute 0x74075d01d 8 1 := Sym.reuse [(14,21),(2,18),(32,23),(3,12),(33,17),(30,5),(16,9),(4,6),(22,8),(34,11)] (by decide +kernel) subG11983725k8
-def job : Job := ⟨0x7c07df01f,0x440615009,0x3801ca016,0x7ffffffffffffffffffffffff,0x820820820820820820820820820820,0x8e38e38e38e28a28a28a28a28a2860,0x9,[(0x74075d01d,9),(8253471,8),(3993615,7),(7188507,7),(7720989,7),(7987230,7),(0x34034d00d,7),(0x6c06c001b,7),(0x70071c01c,7),(0x74001d01d,7),(0x74074001d,7),(0x74075d000,7),(0x5c05d7017,7),(3461133,6),(6656025,6),(7454748,6),(0x34034d000,6),(0x640640019,6),(0x70001c01c,6),(6123543,6)]⟩
-def w0 : W := ⟨0x1f,0x3fffff,0x700e01c0380700e01c03807,0x3fc7f8,0x700e01c0380700e01ffc7f8,0x1000000040000000000000000,0x0,0x1000000040000000000000000⟩
-def w1 : W := ⟨0x1f000,0x7fffffffc00000,0x180300600c0180300600c018,0x7e7fcff9c00000,0x180300600c7e7fcff9c0c018,0x40000000001000040000000000,0x0,0x40000000001000040000000000⟩
-def w2 : W := ⟨0x7c0000,0x1fffff80000000000000,0xe01c0380700e01c0380700e0,0x1c7f8f80000000000000,0xe01c1c7f8f8e01c0380700e0,0x1000000000000040000000000000,0x0,0x1000000000000040000000000000⟩
-def w3 : W := ⟨0x7c0000000,0x7ffffe0000000000000000000,0x700e01c0380700e01c0380700,0xff1fe0000000000000000000,0xff1ffc0380700e01c0380700,0x40000041040000000000041041040,0x0,0x40000041040000000000041041040⟩
-def w4 : W := ⟨0x40041001,0xffe00000000001ffc007ff,0x200400801002004008010020,0xfbe00000000001f7c007df,0x20fbe08010020041f7c107df,0x1000040000000001000040000000,0x0,0x1000040000000001000040000000⟩
-def w5 : W := ⟨0x80082002,0x0,0x149292524a4949292524a4949,0x0,0x149292524a4949292524a4949,0x1041041040041041001001000001,0x0,0x1041041040041041001001000001⟩
-def w6 : W := ⟨0x100104004,0xffe00000000,0x282504a0941282504a0941282,0xafa00000000,0x282504a0941282afaa0941282,0x40001000000000040000040000,0x0,0x40001000000000040000040000⟩
-def w7 : W := ⟨0x200208008,0x3ff800000003ff800,0x4108210420841082104208410,0x1f7800000001f7800,0x410821041f7c10821041f7c10,0x40000000001000000000000000000,0x0,0x40000000001000000000000000000⟩
-def w8 : W := ⟨0x400410010,0x7ff001ffc007ff00000000000,0x40080100200400801002004,0x7fb001fec007fb00000000000,0x7fb009fec027fb00801002004,0x1000040000000001000001000,0x0,0x1000040000000001000001000⟩
-def r0 : St := ⟨0,0x8a18618a28a1861861821862861860,[w0,w1,w2,w4,w6,w7,w8]⟩
-def r1 : St := ⟨0,0x8628618618618618a1821821820820,[w0,w1,w3,w4,w6,w7,w8]⟩
-def r2 : St := ⟨0,0x8618a1861861862861861821820820,[w0,w2,w3,w4,w6,w7,w8]⟩
-def r3 : St := ⟨0,0x8618628618618a1861821821820820,[w1,w2,w3,w4,w6,w7,w8]⟩
-def r4 : St := ⟨0,0x861861861861861861821821820820,[w0,w1,w2,w3,w4,w6,w7,w8]⟩
-set_option maxRecDepth 100000 in
-theorem recover : job.roots = [r0,r1,r2,r3,r4] := by rfl
-def B4 := kidsLB 0x7c07df01f 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 r4
-def fB4 (s : St) := !noptF 0x7c07df01f 0x440615009 0x3801ca016 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 1 s.ls s.pz s.ws
-def U4 := kidsLU 0x7c07df01f 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 r4
-def fU4 (s : St) := !noptF 0x7c07df01f 0x440615009 0x3801ca016 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 0 s.ls s.pz s.ws
-set_option maxRecDepth 100000 in
-theorem h0 : job.reject r0 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h1 : job.reject r1 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h2 : job.reject r2 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h3 : job.reject r3 = true := by decide +kernel
-theorem cB4_0 : sliceOK B4 fB4 0 10 := by decide +kernel
-theorem cB4_10 : sliceOK B4 fB4 10 10 := by decide +kernel
-theorem hB4 : B4.all fB4 = true := by
-  change (B4.drop 0).all fB4 = true
-  apply joinSlice cB4_0
-  apply joinSlice cB4_10
-  exact endSlices (by decide +kernel)
-theorem cU4_0 : sliceOK U4 fU4 0 3 := by decide +kernel
-theorem hU4 : U4.all fU4 = true := by
-  change (U4.drop 0).all fU4 = true
-  apply joinSlice cU4_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h4 : job.reject r4 = true := by
-  have e := expand_refute 0x7c07df01f 0x440615009 0x3801ca016 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 6 1 [r4] (by decide +kernel) (by simpa [B4,fB4] using hB4) (by simpa [U4,fU4] using hU4)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem clear : job.clear = true := by
-  change job.roots.all job.reject = true
-  rw [recover]
-  simp only [List.all_cons,List.all_nil,Bool.true_and,h0,h1,h2,h3,h4]
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x7c07df01f 9 1 := job.cert (by decide +kernel) (ball_cons via31146233885 (ball_cons via8253471 (ball_cons subG3993615k6 (ball_cons via7188507 (ball_cons via7720989 (ball_cons via7987230 (ball_cons via13962104845 (ball_cons via28998107163 (ball_cons via30072225820 (ball_cons via31138631709 (ball_cons via31146115101 (ball_cons via31146233856 (ball_cons subG24702185495k6 (ball_cons via3461133 (ball_cons via6656025 (ball_cons via7454748 (ball_cons via13962104832 (ball_cons via26850099225 (ball_cons via30064885788 (ball_cons via6123543 ball_nil)))))))))))))))))))) clear
-end K33294250015x9
-theorem subG33294250015k9 : SubRefute 0x7c07df01f 9 1 := K33294250015x9.done
-namespace K12516335x9
-theorem via11448363 : SubRefute 11448363 5 1 := Sym.reuse [(12,0),(15,2),(17,4),(13,1),(18,6),(21,8),(23,10),(19,7),(3,14),(5,16)] (by decide +kernel) subG95703k5
-theorem via3461952 : SubRefute 3461952 5 1 := Sym.reuse [(21,9),(20,6),(18,10),(21,3),(8,0),(20,4),(14,12),(14,16)] (by decide +kernel) subG104025k5
-theorem via3461133 : SubRefute 3461133 5 1 := Sym.reuse [(21,9),(18,6),(20,10),(2,4),(14,16)] (by decide +kernel) subG104025k5
-theorem via3994560 : SubRefute 3994560 6 1 := Sym.reuse [(20,18),(9,3),(8,0),(6,2),(7,1),(14,12)] (by decide +kernel) subG3993615k6
-theorem via9853285 : SubRefute 9853285 6 1 := Sym.reuse [(5,12),(11,14),(17,15),(23,13),(6,2),(5,3),(18,1),(11,9),(20,7)] (by decide +kernel) subG62415k6
-theorem via162279 : SubRefute 162279 6 1 := Sym.reuse [(17,15),(5,3),(11,9)] (by decide +kernel) subG62415k6
-theorem via11717420 : SubRefute 11717420 6 1 := Sym.reuse [(11,5),(8,0),(2,6),(14,12),(20,18),(9,3)] (by decide +kernel) subG10918505k6
-theorem via3461965 : SubRefute 3461965 6 1 := Sym.reuse [(12,3),(6,2),(18,4),(14,9),(20,10),(21,16)] (by decide +kernel) subG120669k6
-theorem via11983680 : SubRefute 11983680 6 1 := Sym.reuse [(21,22),(20,18),(20,23),(15,4),(14,0),(12,5),(17,2),(9,16),(8,12),(6,17),(11,14)] (by decide +kernel) subG14110773k6
-theorem via11980845 : SubRefute 11980845 6 1 := Sym.reuse [(21,22),(20,23),(15,4),(12,0),(14,5),(17,2),(3,16)] (by decide +kernel) subG14110773k6
-theorem via12250030 : SubRefute 12250030 7 1 := Sym.reuse [(7,1),(11,5),(8,0),(2,6),(14,12),(20,18),(9,3)] (by decide +kernel) subG11451115k7
-theorem via12516288 : SubRefute 12516288 7 1 := Sym.reuse [(20,18),(14,12),(9,3),(8,0),(6,2),(11,5),(7,1)] (by decide +kernel) subG12513327k7
-def job : Job := ⟨0xbefbef,0x205b29,0x9ea0c6,0x7ffffffffffffffffffffffff,0x820820820820820820820820820820,0x8e38e38a28a28a28a28a2861861860,0x9,[(11983725,9),(3994575,8),(12513327,8),(12516288,8),(11451115,8),(12250030,8),(11980845,7),(11983680,7),(3461965,7),(10918505,7),(11717420,7),(62415,7),(162279,7),(9853285,7),(3993615,7),(3994560,7),(11799405,6),(3461133,6),(3461952,6),(11448363,6)]⟩
-def w0 : W := ⟨0x2f,0x1ffffffff,0x300600c0180300600c01803,0x1ff3fe7fc,0x300600c01803007ff3fe7fc,0x1000040000000000040000040000,0x0,0x1000040000000000040000040000⟩
-def w1 : W := ⟨0xbc0,0x3fffffffe00000000,0xc0180300600c0180300600c,0x3f9ff3fe600000000,0xc018033f9ff3fe60300600c,0x40040001000000000001000001000,0x0,0x40040001000000000001000001000⟩
-def w2 : W := ⟨0x2f000,0xfffffc0000000000000000,0x700e01c0380700e01c038070,0xf1fe3c0000000000000000,0x70f1fe3c380700e01c038070,0x1000000000000000000000000,0x0,0x1000000000000000000000000⟩
-def w3 : W := ⟨0xbc0000,0x7ff0000000000000000000000,0x780f01e03c0780f01e03c0780,0x7f0000000000000000000000,0x7ff01e03c0780f01e03c0780,0x1040000000000000000,0x0,0x1040000000000000000⟩
-def w4 : W := ⟨0x41041,0x1ffc00000000000007ff,0x841082104208410821042084,0x1dec000000000000077b,0x84109dec420841082104277b,0x1000000040000000,0x0,0x1000000040000000⟩
-def w5 : W := ⟨0x82082,0x0,0x1192324648c9192324648c919,0x0,0x1192324648c9192324648c919,0x1041000040001041041000000001,0x0,0x1041000040001041041000000001⟩
-def w6 : W := ⟨0x104104,0xffe00000000ffe00000000,0x2024048090120240480901202,0xbfa00000000bfa00000000,0x202bfa80901202bfa80901202,0x40000000000000040000001000000,0x0,0x40000000000000040000001000000⟩
-def w7 : W := ⟨0x208208,0x7ff000000007ff000003ff800,0x200400801002004008010020,0x7df000000007df000003ef800,0x7df040080107df040083ef820,0x41000000000000000000,0x0,0x41000000000000000000⟩
-def w8 : W := ⟨0x820820,0x3ff800001ffc00000,0x4408811022044088110220440,0x1df800000efc00000,0x440881101dfc40880efe20440,0x1040041000040001000000000040,0x0,0x1040041000040001000000000040⟩
-def r0 : St := ⟨0,0x861862820861861861861820820820,[w0,w1,w2,w4,w6,w7,w8]⟩
-def r1 : St := ⟨0,0x861863820860821861861820820820,[w0,w1,w3,w4,w6,w7,w8]⟩
-def r2 : St := ⟨0,0x8a18a2821860821861862820821820,[w0,w2,w3,w4,w6,w7,w8]⟩
-def r3 : St := ⟨0,0x8628628608608218618a1820860820,[w1,w2,w3,w4,w6,w7,w8]⟩
-def r4 : St := ⟨0,0x861862820860821861861820820820,[w0,w1,w2,w3,w4,w6,w7,w8]⟩
-set_option maxRecDepth 100000 in
-theorem recover : job.roots = [r0,r1,r2,r3,r4] := by rfl
-def B0 := kidsLB 12516335 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 r0
-def fB0 (s : St) := !noptF 12516335 2120489 10395846 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 1 s.ls s.pz s.ws
-def U0 := kidsLU 12516335 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 r0
-def fU0 (s : St) := !noptF 12516335 2120489 10395846 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 0 s.ls s.pz s.ws
-def B4 := kidsLB 12516335 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 r4
-def fB4 (s : St) := !noptF 12516335 2120489 10395846 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 1 s.ls s.pz s.ws
-def U4 := kidsLU 12516335 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 r4
-def fU4 (s : St) := !noptF 12516335 2120489 10395846 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 8 0 s.ls s.pz s.ws
-theorem cB0_0 : sliceOK B0 fB0 0 9 := by decide +kernel
-theorem cB0_9 : sliceOK B0 fB0 9 9 := by decide +kernel
-theorem hB0 : B0.all fB0 = true := by
-  change (B0.drop 0).all fB0 = true
-  apply joinSlice cB0_0
-  apply joinSlice cB0_9
-  exact endSlices (by decide +kernel)
-theorem cU0_0 : sliceOK U0 fU0 0 3 := by decide +kernel
-theorem hU0 : U0.all fU0 = true := by
-  change (U0.drop 0).all fU0 = true
-  apply joinSlice cU0_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h0 : job.reject r0 = true := by
-  have e := expand_refute 12516335 2120489 10395846 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 6 1 [r0] (by decide +kernel) (by simpa [B0,fB0] using hB0) (by simpa [U0,fU0] using hU0)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-set_option maxRecDepth 100000 in
-theorem h1 : job.reject r1 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h2 : job.reject r2 = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem h3 : job.reject r3 = true := by decide +kernel
-theorem cB4_0 : sliceOK B4 fB4 0 8 := by decide +kernel
-theorem cB4_8 : sliceOK B4 fB4 8 8 := by decide +kernel
-theorem hB4 : B4.all fB4 = true := by
-  change (B4.drop 0).all fB4 = true
-  apply joinSlice cB4_0
-  apply joinSlice cB4_8
-  exact endSlices (by decide +kernel)
-theorem cU4_0 : sliceOK U4 fU4 0 3 := by decide +kernel
-theorem hU4 : U4.all fU4 = true := by
-  change (U4.drop 0).all fU4 = true
-  apply joinSlice cU4_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h4 : job.reject r4 = true := by
-  have e := expand_refute 12516335 2120489 10395846 0x7ffffffffffffffffffffffff 0x820820820820820820820820820820 6 1 [r4] (by decide +kernel) (by simpa [B4,fB4] using hB4) (by simpa [U4,fU4] using hU4)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem clear : job.clear = true := by
-  change job.roots.all job.reject = true
-  rw [recover]
-  simp only [List.all_cons,List.all_nil,Bool.true_and,h0,h1,h2,h3,h4]
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 12516335 9 1 := job.cert (by decide +kernel) (ball_cons subG11983725k8 (ball_cons subG3994575k7 (ball_cons subG12513327k7 (ball_cons via12516288 (ball_cons subG11451115k7 (ball_cons via12250030 (ball_cons via11980845 (ball_cons via11983680 (ball_cons via3461965 (ball_cons subG10918505k6 (ball_cons via11717420 (ball_cons subG62415k6 (ball_cons via162279 (ball_cons via9853285 (ball_cons subG3993615k6 (ball_cons via3994560 (ball_cons subG11799405k5 (ball_cons via3461133 (ball_cons via3461952 (ball_cons via11448363 ball_nil)))))))))))))))))))) clear
-end K12516335x9
-theorem subG12516335k9 : SubRefute 12516335 9 1 := K12516335x9.done
-namespace K8255455x10
-theorem via7190208 : SubRefute 7190208 6 1 := Sym.reuse [(9,21),(10,18),(6,20),(7,19),(9,3),(22,0),(10,2),(7,1),(16,12),(16,14)] (by decide +kernel) subG3993615k6
-theorem via7188507 : SubRefute 7188507 6 1 := Sym.reuse [(0,12),(3,14),(4,15),(1,13),(4,2),(16,3),(18,6),(21,8),(22,9),(19,7)] (by decide +kernel) subG62415k6
-theorem via3994560 : SubRefute 3994560 6 1 := Sym.reuse [(20,18),(9,3),(8,0),(6,2),(7,1),(14,12)] (by decide +kernel) subG3993615k6
-theorem via124830 : SubRefute 124830 6 1 := Sym.reuse [(3,21),(2,18),(4,20),(1,19),(9,3),(8,0),(10,2),(7,1),(14,12),(16,14)] (by decide +kernel) subG3993615k6
-theorem via112347 : SubRefute 112347 6 1 := Sym.reuse [(9,21),(6,18),(10,20),(7,19),(4,2),(16,14)] (by decide +kernel) subG3993615k6
-def job : Job := ⟨0x7df7df,0x615309,0x1ca4d6,0x7ffffffffffffffffffffffff,0x20820820820820,0x238e38e38e38a0,0xa,[(7722845,10),(6125015,8),(62415,7),(112347,7),(124830,7),(3993615,7),(3994560,7),(7188507,7),(7190208,7)]⟩
-def w0 : W := ⟨0x1f,0x3fffff,0x700e01c0380700e01c03807,0x3fc7f8,0x700e01c0380700e01ffc7f8,0x1001000000000,0x0,0x1001000000000⟩
-def w1 : W := ⟨0x7c0,0xfffffc00000,0x380700e01c0380700e01c038,0xf8ff1c00000,0x380700e01c038f8ff1c1c038,0x40040000000,0x0,0x40040000000⟩
-def w2 : W := ⟨0x1f000,0x1ffffffff00000000000,0xc0180300600c0180300600c0,0x1cff9ff3f00000000000,0xc0181cff9ff3f180300600c0,0x0,0x0,0x0⟩
-def w3 : W := ⟨0x7c0000,0x7ffffe0000000000000000000,0x700e01c0380700e01c0380700,0xff1fe0000000000000000000,0xff1ffc0380700e01c0380700,0x1041000,0x0,0x1041000⟩
-def w4 : W := ⟨0x41041,0x7ff000000007ff,0x1082104208410821042084108,0x6f7000000006f7,0x108210420846f7210420846f7,0x1000000,0x0,0x1000000⟩
-def w5 : W := ⟨0x82082,0x0,0x2514a294528a514a294528a51,0x0,0x2514a294528a514a294528a51,0x1,0x0,0x1⟩
-def w6 : W := ⟨0x104104,0x3ff800001ffc00000,0x40280500a0140280500a01402,0x1fe800000ff400000,0x402805009fec02804ff601402,0x1040000040000,0x0,0x1040000040000⟩
-def w7 : W := ⟨0x208208,0xffe00000000ffe003ff800,0x801002004008010020040080,0xefe00000000efe003bf800,0x80efe20040080efe203bf880,0x40,0x0,0x40⟩
-def w8 : W := ⟨0x410410,0x7ff001ffc0000000000000000,0x240480901202404809012024,0x7db001f6c0000000000000000,0x7db049f6c1202404809012024,0x1040001000,0x0,0x1040001000⟩
-def r0 : St := ⟨0,0x218618628a2860,[w0,w1,w2,w4,w6,w7,w8]⟩
-def r1 : St := ⟨0,0x21861861861860,[w0,w1,w3,w4,w6,w7,w8]⟩
-def r2 : St := ⟨0,0x218a18a1861860,[w0,w2,w3,w4,w6,w7,w8]⟩
-def r3 : St := ⟨0,0x22862861861860,[w1,w2,w3,w4,w6,w7,w8]⟩
-def r4 : St := ⟨0,0x21861861861860,[w0,w1,w2,w3,w4,w6,w7,w8]⟩
-set_option maxRecDepth 100000 in
-theorem recover : job.roots = [r0,r1,r2,r3,r4] := by rfl
-def B0 := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820820 9 r0
-def fB0 (s : St) := !noptF 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 9 1 s.ls s.pz s.ws
-def U0 := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820820 9 r0
-def fU0 (s : St) := !noptF 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 9 0 s.ls s.pz s.ws
-def B1 := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820820 9 r1
-def fB1 (s : St) := !noptF 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 9 1 s.ls s.pz s.ws
-def U1 := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820820 9 r1
-def fU1 (s : St) := !noptF 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 9 0 s.ls s.pz s.ws
-def B2 := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820820 9 r2
-def fB2 (s : St) := !noptF 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 9 1 s.ls s.pz s.ws
-def U2 := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820820 9 r2
-def fU2 (s : St) := !noptF 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 9 0 s.ls s.pz s.ws
-def B3 := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820820 9 r3
-def fB3 (s : St) := !noptF 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 9 1 s.ls s.pz s.ws
-def U3 := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820820 9 r3
-def fU3 (s : St) := !noptF 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 9 0 s.ls s.pz s.ws
-def B4 := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820820 9 r4
-def fB4 (s : St) := !noptF 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 9 1 s.ls s.pz s.ws
-def U4 := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820820 9 r4
-def fU4 (s : St) := !noptF 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 9 0 s.ls s.pz s.ws
-theorem cB0_0 : sliceOK B0 fB0 0 9 := by decide +kernel
-theorem cB0_9 : sliceOK B0 fB0 9 9 := by decide +kernel
-theorem cB0_18 : sliceOK B0 fB0 18 9 := by decide +kernel
-theorem cB0_27 : sliceOK B0 fB0 27 9 := by decide +kernel
-theorem cB0_36 : sliceOK B0 fB0 36 9 := by decide +kernel
-theorem cB0_45 : sliceOK B0 fB0 45 9 := by decide +kernel
-theorem hB0 : B0.all fB0 = true := by
-  change (B0.drop 0).all fB0 = true
-  apply joinSlice cB0_0
-  apply joinSlice cB0_9
-  apply joinSlice cB0_18
-  apply joinSlice cB0_27
-  apply joinSlice cB0_36
-  apply joinSlice cB0_45
-  exact endSlices (by decide +kernel)
-theorem cU0_0 : sliceOK U0 fU0 0 3 := by decide +kernel
-theorem cU0_3 : sliceOK U0 fU0 3 3 := by decide +kernel
-theorem cU0_6 : sliceOK U0 fU0 6 3 := by decide +kernel
-theorem hU0 : U0.all fU0 = true := by
-  change (U0.drop 0).all fU0 = true
-  apply joinSlice cU0_0
-  apply joinSlice cU0_3
-  apply joinSlice cU0_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h0 : job.reject r0 = true := by
-  have e := expand_refute 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 7 1 [r0] (by decide +kernel) (by simpa [B0,fB0] using hB0) (by simpa [U0,fU0] using hU0)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB1_0 : sliceOK B1 fB1 0 10 := by decide +kernel
-theorem cB1_10 : sliceOK B1 fB1 10 10 := by decide +kernel
-theorem cB1_20 : sliceOK B1 fB1 20 10 := by decide +kernel
-theorem cB1_30 : sliceOK B1 fB1 30 10 := by decide +kernel
-theorem cB1_40 : sliceOK B1 fB1 40 10 := by decide +kernel
-theorem hB1 : B1.all fB1 = true := by
-  change (B1.drop 0).all fB1 = true
-  apply joinSlice cB1_0
-  apply joinSlice cB1_10
-  apply joinSlice cB1_20
-  apply joinSlice cB1_30
-  apply joinSlice cB1_40
-  exact endSlices (by decide +kernel)
-theorem cU1_0 : sliceOK U1 fU1 0 3 := by decide +kernel
-theorem cU1_3 : sliceOK U1 fU1 3 3 := by decide +kernel
-theorem cU1_6 : sliceOK U1 fU1 6 3 := by decide +kernel
-theorem hU1 : U1.all fU1 = true := by
-  change (U1.drop 0).all fU1 = true
-  apply joinSlice cU1_0
-  apply joinSlice cU1_3
-  apply joinSlice cU1_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h1 : job.reject r1 = true := by
-  have e := expand_refute 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 7 1 [r1] (by decide +kernel) (by simpa [B1,fB1] using hB1) (by simpa [U1,fU1] using hU1)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB2_0 : sliceOK B2 fB2 0 9 := by decide +kernel
-theorem cB2_9 : sliceOK B2 fB2 9 9 := by decide +kernel
-theorem cB2_18 : sliceOK B2 fB2 18 9 := by decide +kernel
-theorem cB2_27 : sliceOK B2 fB2 27 9 := by decide +kernel
-theorem cB2_36 : sliceOK B2 fB2 36 9 := by decide +kernel
-theorem cB2_45 : sliceOK B2 fB2 45 9 := by decide +kernel
-theorem hB2 : B2.all fB2 = true := by
-  change (B2.drop 0).all fB2 = true
-  apply joinSlice cB2_0
-  apply joinSlice cB2_9
-  apply joinSlice cB2_18
-  apply joinSlice cB2_27
-  apply joinSlice cB2_36
-  apply joinSlice cB2_45
-  exact endSlices (by decide +kernel)
-theorem cU2_0 : sliceOK U2 fU2 0 3 := by decide +kernel
-theorem cU2_3 : sliceOK U2 fU2 3 3 := by decide +kernel
-theorem cU2_6 : sliceOK U2 fU2 6 3 := by decide +kernel
-theorem hU2 : U2.all fU2 = true := by
-  change (U2.drop 0).all fU2 = true
-  apply joinSlice cU2_0
-  apply joinSlice cU2_3
-  apply joinSlice cU2_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h2 : job.reject r2 = true := by
-  have e := expand_refute 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 7 1 [r2] (by decide +kernel) (by simpa [B2,fB2] using hB2) (by simpa [U2,fU2] using hU2)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB3_0 : sliceOK B3 fB3 0 9 := by decide +kernel
-theorem cB3_9 : sliceOK B3 fB3 9 9 := by decide +kernel
-theorem cB3_18 : sliceOK B3 fB3 18 9 := by decide +kernel
-theorem cB3_27 : sliceOK B3 fB3 27 9 := by decide +kernel
-theorem cB3_36 : sliceOK B3 fB3 36 9 := by decide +kernel
-theorem cB3_45 : sliceOK B3 fB3 45 9 := by decide +kernel
-theorem hB3 : B3.all fB3 = true := by
-  change (B3.drop 0).all fB3 = true
-  apply joinSlice cB3_0
-  apply joinSlice cB3_9
-  apply joinSlice cB3_18
-  apply joinSlice cB3_27
-  apply joinSlice cB3_36
-  apply joinSlice cB3_45
-  exact endSlices (by decide +kernel)
-theorem cU3_0 : sliceOK U3 fU3 0 3 := by decide +kernel
-theorem cU3_3 : sliceOK U3 fU3 3 3 := by decide +kernel
-theorem cU3_6 : sliceOK U3 fU3 6 3 := by decide +kernel
-theorem hU3 : U3.all fU3 = true := by
-  change (U3.drop 0).all fU3 = true
-  apply joinSlice cU3_0
-  apply joinSlice cU3_3
-  apply joinSlice cU3_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h3 : job.reject r3 = true := by
-  have e := expand_refute 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 7 1 [r3] (by decide +kernel) (by simpa [B3,fB3] using hB3) (by simpa [U3,fU3] using hU3)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB4_0 : sliceOK B4 fB4 0 1 := by decide +kernel
-theorem cB4_1 : sliceOK B4 fB4 1 1 := by decide +kernel
-theorem cB4_2 : sliceOK B4 fB4 2 1 := by decide +kernel
-theorem cB4_3 : sliceOK B4 fB4 3 1 := by decide +kernel
-theorem cB4_4 : sliceOK B4 fB4 4 1 := by decide +kernel
-theorem cB4_5 : sliceOK B4 fB4 5 1 := by decide +kernel
-theorem cB4_6 : sliceOK B4 fB4 6 1 := by decide +kernel
-theorem cB4_7 : sliceOK B4 fB4 7 1 := by decide +kernel
-theorem cB4_8 : sliceOK B4 fB4 8 1 := by decide +kernel
-theorem cB4_9 : sliceOK B4 fB4 9 1 := by decide +kernel
-theorem cB4_10 : sliceOK B4 fB4 10 1 := by decide +kernel
-theorem cB4_11 : sliceOK B4 fB4 11 1 := by decide +kernel
-theorem cB4_12 : sliceOK B4 fB4 12 1 := by decide +kernel
-theorem cB4_13 : sliceOK B4 fB4 13 1 := by decide +kernel
-theorem cB4_14 : sliceOK B4 fB4 14 1 := by decide +kernel
-theorem cB4_15 : sliceOK B4 fB4 15 1 := by decide +kernel
-theorem cB4_16 : sliceOK B4 fB4 16 1 := by decide +kernel
-theorem cB4_17 : sliceOK B4 fB4 17 1 := by decide +kernel
-theorem cB4_18 : sliceOK B4 fB4 18 1 := by decide +kernel
-theorem cB4_19 : sliceOK B4 fB4 19 1 := by decide +kernel
-theorem cB4_20 : sliceOK B4 fB4 20 1 := by decide +kernel
-theorem cB4_21 : sliceOK B4 fB4 21 1 := by decide +kernel
-theorem cB4_22 : sliceOK B4 fB4 22 1 := by decide +kernel
-theorem cB4_23 : sliceOK B4 fB4 23 1 := by decide +kernel
-theorem cB4_24 : sliceOK B4 fB4 24 1 := by decide +kernel
-theorem cB4_25 : sliceOK B4 fB4 25 1 := by decide +kernel
-theorem cB4_26 : sliceOK B4 fB4 26 1 := by decide +kernel
-theorem cB4_27 : sliceOK B4 fB4 27 1 := by decide +kernel
-theorem cB4_28 : sliceOK B4 fB4 28 1 := by decide +kernel
-theorem cB4_29 : sliceOK B4 fB4 29 1 := by decide +kernel
-theorem cB4_30 : sliceOK B4 fB4 30 1 := by decide +kernel
-theorem cB4_31 : sliceOK B4 fB4 31 1 := by decide +kernel
-theorem cB4_32 : sliceOK B4 fB4 32 1 := by decide +kernel
-theorem cB4_33 : sliceOK B4 fB4 33 1 := by decide +kernel
-theorem cB4_34 : sliceOK B4 fB4 34 1 := by decide +kernel
-theorem cB4_35 : sliceOK B4 fB4 35 1 := by decide +kernel
-theorem cB4_36 : sliceOK B4 fB4 36 1 := by decide +kernel
-theorem cB4_37 : sliceOK B4 fB4 37 1 := by decide +kernel
-theorem cB4_38 : sliceOK B4 fB4 38 1 := by decide +kernel
-theorem cB4_39 : sliceOK B4 fB4 39 1 := by decide +kernel
-theorem cB4_40 : sliceOK B4 fB4 40 1 := by decide +kernel
-theorem cB4_41 : sliceOK B4 fB4 41 1 := by decide +kernel
-theorem cB4_42 : sliceOK B4 fB4 42 1 := by decide +kernel
-theorem cB4_43 : sliceOK B4 fB4 43 1 := by decide +kernel
-theorem cB4_44 : sliceOK B4 fB4 44 1 := by decide +kernel
-theorem cB4_45 : sliceOK B4 fB4 45 1 := by decide +kernel
-theorem cB4_46 : sliceOK B4 fB4 46 1 := by decide +kernel
-theorem cB4_47 : sliceOK B4 fB4 47 1 := by decide +kernel
-theorem cB4_48 : sliceOK B4 fB4 48 1 := by decide +kernel
-theorem cB4_49 : sliceOK B4 fB4 49 1 := by decide +kernel
-theorem cB4_50 : sliceOK B4 fB4 50 1 := by decide +kernel
-theorem cB4_51 : sliceOK B4 fB4 51 1 := by decide +kernel
-theorem cB4_52 : sliceOK B4 fB4 52 1 := by decide +kernel
-theorem cB4_53 : sliceOK B4 fB4 53 1 := by decide +kernel
-theorem cB4_54 : sliceOK B4 fB4 54 1 := by decide +kernel
-theorem cB4_55 : sliceOK B4 fB4 55 1 := by decide +kernel
-theorem cB4_56 : sliceOK B4 fB4 56 1 := by decide +kernel
-theorem cB4_57 : sliceOK B4 fB4 57 1 := by decide +kernel
-theorem cB4_58 : sliceOK B4 fB4 58 1 := by decide +kernel
-theorem cB4_59 : sliceOK B4 fB4 59 1 := by decide +kernel
-theorem cB4_60 : sliceOK B4 fB4 60 1 := by decide +kernel
-theorem cB4_61 : sliceOK B4 fB4 61 1 := by decide +kernel
-theorem cB4_62 : sliceOK B4 fB4 62 1 := by decide +kernel
-theorem cB4_63 : sliceOK B4 fB4 63 1 := by decide +kernel
-theorem cB4_64 : sliceOK B4 fB4 64 1 := by decide +kernel
-theorem cB4_65 : sliceOK B4 fB4 65 1 := by decide +kernel
-theorem cB4_66 : sliceOK B4 fB4 66 1 := by decide +kernel
-theorem cB4_67 : sliceOK B4 fB4 67 1 := by decide +kernel
-theorem cB4_68 : sliceOK B4 fB4 68 1 := by decide +kernel
-theorem cB4_69 : sliceOK B4 fB4 69 1 := by decide +kernel
-theorem cB4_70 : sliceOK B4 fB4 70 1 := by decide +kernel
-theorem cB4_71 : sliceOK B4 fB4 71 1 := by decide +kernel
-theorem cB4_72 : sliceOK B4 fB4 72 1 := by decide +kernel
-theorem cB4_73 : sliceOK B4 fB4 73 1 := by decide +kernel
-theorem cB4_74 : sliceOK B4 fB4 74 1 := by decide +kernel
-theorem cB4_75 : sliceOK B4 fB4 75 1 := by decide +kernel
-theorem hB4 : B4.all fB4 = true := by
-  change (B4.drop 0).all fB4 = true
-  apply joinSlice cB4_0
-  apply joinSlice cB4_1
-  apply joinSlice cB4_2
-  apply joinSlice cB4_3
-  apply joinSlice cB4_4
-  apply joinSlice cB4_5
-  apply joinSlice cB4_6
-  apply joinSlice cB4_7
-  apply joinSlice cB4_8
-  apply joinSlice cB4_9
-  apply joinSlice cB4_10
-  apply joinSlice cB4_11
-  apply joinSlice cB4_12
-  apply joinSlice cB4_13
-  apply joinSlice cB4_14
-  apply joinSlice cB4_15
-  apply joinSlice cB4_16
-  apply joinSlice cB4_17
-  apply joinSlice cB4_18
-  apply joinSlice cB4_19
-  apply joinSlice cB4_20
-  apply joinSlice cB4_21
-  apply joinSlice cB4_22
-  apply joinSlice cB4_23
-  apply joinSlice cB4_24
-  apply joinSlice cB4_25
-  apply joinSlice cB4_26
-  apply joinSlice cB4_27
-  apply joinSlice cB4_28
-  apply joinSlice cB4_29
-  apply joinSlice cB4_30
-  apply joinSlice cB4_31
-  apply joinSlice cB4_32
-  apply joinSlice cB4_33
-  apply joinSlice cB4_34
-  apply joinSlice cB4_35
-  apply joinSlice cB4_36
-  apply joinSlice cB4_37
-  apply joinSlice cB4_38
-  apply joinSlice cB4_39
-  apply joinSlice cB4_40
-  apply joinSlice cB4_41
-  apply joinSlice cB4_42
-  apply joinSlice cB4_43
-  apply joinSlice cB4_44
-  apply joinSlice cB4_45
-  apply joinSlice cB4_46
-  apply joinSlice cB4_47
-  apply joinSlice cB4_48
-  apply joinSlice cB4_49
-  apply joinSlice cB4_50
-  apply joinSlice cB4_51
-  apply joinSlice cB4_52
-  apply joinSlice cB4_53
-  apply joinSlice cB4_54
-  apply joinSlice cB4_55
-  apply joinSlice cB4_56
-  apply joinSlice cB4_57
-  apply joinSlice cB4_58
-  apply joinSlice cB4_59
-  apply joinSlice cB4_60
-  apply joinSlice cB4_61
-  apply joinSlice cB4_62
-  apply joinSlice cB4_63
-  apply joinSlice cB4_64
-  apply joinSlice cB4_65
-  apply joinSlice cB4_66
-  apply joinSlice cB4_67
-  apply joinSlice cB4_68
-  apply joinSlice cB4_69
-  apply joinSlice cB4_70
-  apply joinSlice cB4_71
-  apply joinSlice cB4_72
-  apply joinSlice cB4_73
-  apply joinSlice cB4_74
-  apply joinSlice cB4_75
-  exact endSlices (by decide +kernel)
-theorem cU4_0 : sliceOK U4 fU4 0 3 := by decide +kernel
-theorem cU4_3 : sliceOK U4 fU4 3 3 := by decide +kernel
-theorem cU4_6 : sliceOK U4 fU4 6 3 := by decide +kernel
-theorem hU4 : U4.all fU4 = true := by
-  change (U4.drop 0).all fU4 = true
-  apply joinSlice cU4_0
-  apply joinSlice cU4_3
-  apply joinSlice cU4_6
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h4 : job.reject r4 = true := by
-  have e := expand_refute 8255455 6378249 1877206 0x7ffffffffffffffffffffffff 0x20820820820820 7 1 [r4] (by decide +kernel) (by simpa [B4,fB4] using hB4) (by simpa [U4,fU4] using hU4)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem clear : job.clear = true := by
-  change job.roots.all job.reject = true
-  rw [recover]
-  simp only [List.all_cons,List.all_nil,Bool.true_and,h0,h1,h2,h3,h4]
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 8255455 10 1 := job.cert (by decide +kernel) (ball_cons subG7722845k9 (ball_cons subG6125015k7 (ball_cons subG62415k6 (ball_cons via112347 (ball_cons via124830 (ball_cons subG3993615k6 (ball_cons via3994560 (ball_cons via7188507 (ball_cons via7190208 ball_nil))))))))) clear
-end K8255455x10
-theorem subG8255455k10 : SubRefute 8255455 10 1 := K8255455x10.done
-namespace K28998219483x8
-theorem via28991141595 : SubRefute 0x6c001b6db 7 1 := Sym.reuse [(13,1),(31,7),(13,19),(31,13),(16,5),(34,11),(4,23),(10,17),(12,3),(30,9),(0,21),(6,15),(6,4),(33,10),(12,22),(30,16)] (by decide +kernel) subG15445690k7
-theorem via26850203225 : SubRefute 0x640659659 7 1 := Sym.reuse [(12,3),(30,5),(18,2),(6,4),(16,9),(34,11),(22,8),(33,17),(21,14)] (by decide +kernel) subG253821k7
-def job : Job := ⟨0x6c06db6db,0x440611209,0x2800ca4d2,0x7ffffffffffffffffffffffff,0x820,0x820,0x8,[(0x640659659,8),(0x6c001b6db,8)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x6c06db6db 8 1 := job.cert (by decide +kernel) (ball_cons via26850203225 (ball_cons via28991141595 ball_nil)) clear
-end K28998219483x8
-theorem subG28998219483k8 : SubRefute 0x6c06db6db 8 1 := K28998219483x8.done
-namespace K24702186967x8
-theorem via24696157655 : SubRefute 0x5c00175d7 7 1 := Sym.reuse [(13,1),(31,7),(31,13),(31,19),(16,5),(34,11),(10,17),(4,23),(14,0),(32,6),(8,12),(2,18),(8,3),(30,9),(32,15),(14,21)] (by decide +kernel) subG11451115k7
-def job : Job := ⟨0x5c05d75d7,0x440415101,0x1801c24d6,0xffffffffffffffffffffffff,0x820,0x820,0x8,[(6125015,8),(0x5c00175d7,8)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x5c05d75d7 8 1 := job.cert (by decide +kernel) (ball_cons subG6125015k7 (ball_cons via24696157655 ball_nil)) clear
-end K24702186967x8
-theorem subG24702186967k8 : SubRefute 0x5c05d75d7 8 1 := K24702186967x8.done
-namespace K16244605x10
-def job : Job := ⟨0xf7df7d,0x615b29,0x968454,0x7ffffffffffffffffffffffff,0x820,0x820,0xa,[(7722845,10),(14114165,10)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 16244605 10 1 := job.cert (by decide +kernel) (ball_cons subG7722845k9 (ball_cons subG14114165k9 ball_nil)) clear
-end K16244605x10
-theorem subG16244605k10 : SubRefute 16244605 10 1 := K16244605x10.done
-namespace K56922430837x10
-theorem via22554170688 : SubRefute 0x540555540 6 1 := Sym.reuse [(12,5),(30,11),(6,17),(18,23),(14,0),(32,6),(8,12),(20,18),(16,3),(34,9),(10,15),(22,21)] (by decide +kernel) subG10918505k6
-theorem via22548665685 : SubRefute 0x540015555 6 1 := Sym.reuse [(16,5),(34,11),(10,17),(4,23),(14,0),(32,6),(8,12),(2,18),(8,3),(30,9),(32,15),(14,21)] (by decide +kernel) subG10918505k6
-theorem via39728601445 : SubRefute 0x940025965 6 1 := Sym.reuse [(11,3),(5,0),(17,2),(35,4),(8,9),(17,6),(14,8),(32,10),(17,15),(5,12),(5,14),(30,16)] (by decide +kernel) subG120669k6
-theorem via220533 : SubRefute 220533 6 1 := Sym.reuse [(5,3),(11,9),(17,15)] (by decide +kernel) subG120669k6
-theorem via14114112 : SubRefute 14114112 6 1 := Sym.reuse [(20,18),(10,4),(8,0),(11,5),(6,2),(14,12)] (by decide +kernel) subG14110773k6
-theorem via22554084693 : SubRefute 0x540540555 6 1 := Sym.reuse [(8,22),(32,23),(2,18),(6,4),(30,5),(34,11)] (by decide +kernel) subG13897077k6
-theorem via56908320117 : SubRefute 0xd40000d75 7 1 := Sym.reuse [(5,12),(4,6),(2,18),(30,5),(35,17),(34,11),(32,23),(34,16),(8,22)] (by decide +kernel) subG13048945k7
-theorem via55834791220 : SubRefute 0xd00034d34 7 1 := Sym.reuse [(8,0),(14,12),(2,6),(32,18),(11,5),(35,23),(10,4),(34,22)] (by decide +kernel) subG13048945k7
-theorem via52626197617 : SubRefute 0xc40c40c71 7 1 := Sym.reuse [(30,12),(35,17),(34,16)] (by decide +kernel) subG13048945k7
-theorem via13847860 : SubRefute 13847860 7 1 := Sym.reuse [(8,0),(14,12),(2,6),(20,18),(11,5),(10,4)] (by decide +kernel) subG13048945k7
-theorem via56922427445 : SubRefute 0xd40d75035 7 1 := Sym.reuse [(14,21),(2,18),(32,23),(17,33),(5,30),(12,3),(16,9),(4,6),(34,11),(22,8)] (by decide +kernel) subG48330181485k7
-theorem via56922430784 : SubRefute 0xd40d75d40 8 1 := Sym.reuse [(11,16),(17,4),(35,10),(23,28),(8,12),(14,0),(32,6),(20,24),(32,17),(8,5),(30,11),(18,29),(35,15),(30,3),(34,9),(22,27)] (by decide +kernel) subG956538489k8
-theorem via39738300773 : SubRefute 0x940965965 7 1 := Sym.reuse [(11,3),(5,0),(17,2),(35,4),(23,1),(8,9),(17,6),(14,8),(32,10),(20,7),(17,15),(5,12),(5,14),(30,16),(18,13)] (by decide +kernel) subG128991k7
-theorem via22554170709 : SubRefute 0x540555555 7 1 := Sym.reuse [(14,21),(8,22),(32,23),(2,18),(12,3),(6,4),(30,5),(16,9),(34,11)] (by decide +kernel) subG15994749k7
-theorem via56908537205 : SubRefute 0xd40035d75 8 1 := Sym.reuse [(0,21),(5,22),(4,23),(2,18),(30,9),(35,10),(34,11),(32,6),(32,15),(34,16),(35,17),(8,12),(8,3),(35,4),(34,5),(14,0)] (by decide +kernel) subG15179385k8
-def job : Job := ⟨0xd40d75d75,0x440415921,0x900960454,0xfffffffffffffffffffffffff,0x820820820820820820820820820820,0x8e38238e38e38e28a28a28a18a2861,0xa,[(0xd40035d75,9),(0xd40d40d75,9),(0x540555555,8),(0x940965965,8),(0xd40d75d40,9),(0xd40d75035,8),(13048945,8),(13847860,8),(0xc40c40c71,8),(0xd00034d34,8),(0xd40000d75,8),(13897077,7),(0x540540555,7),(14110773,7),(14114112,7),(220533,7),(0x940025965,7),(14114165,10),(0x540015555,7),(0x540555540,7)]⟩
-def w0 : W := ⟨0x35,0xfffff,0xc0300c0300c0300c0300c03,0xff3fc,0xc0300c0300c0300c03ff3fc,0x40000001000000000000001000000,0x0,0x40000001000000000000001000000⟩
-def w1 : W := ⟨0xd40,0xfffff00000,0x300c0300c0300c0300c0300c,0xfcff300000,0x300c0300c0300cfcff30300c,0x40000000000040000000,0x0,0x40000000000040000000⟩
-def w2 : W := ⟨0x35000,0x3fffffff0000000000,0x401004010040100401004010,0x3effbfef0000000000,0x4010043effbfef0401004010,0x1041001000000000040,0x0,0x1041001000000000040⟩
-def w3 : W := ⟨0xd40000,0xffc00000000000000000,0x380e0380e0380e0380e0380e0,0xc7c00000000000000000,0x380e0c7ce0380e0380e0380e0,0x1001040000001040000000000001,0x0,0x1001040000001040000000000001⟩
-def w4 : W := ⟨0xd40000000,0xfffff00000000000000000000,0xc0300c0300c0300c0300c0300,0x3fcff00000000000000000000,0x3fcffc0300c0300c0300c0300,0x40041040040000041000000000,0x0,0x40041040040000041000000000⟩
-def w5 : W := ⟨0x40041041,0x3ff00000003ff00000003ff,0x902409024090240902409024,0x3db00000003db00000003db,0x93db09024093db09024093db,0x40040000000000,0x0,0x40040000000000⟩
-def w6 : W := ⟨0x100104104,0xffc00003ff00000,0x5054150541505415054150541,0xaf800002be00000,0x5054150541af941506be50541,0x1001000000000,0x0,0x1001000000000⟩
-def w7 : W := ⟨0x400410410,0xffc00fffff000000000000000,0x280a0280a0280a0280a0280a,0xfd400fd7f5000000000000000,0xfd40afd7f50280a0280a0280a,0x1000000000000000000040000,0x0,0x1000000000000000000040000⟩
-def w8 : W := ⟨0x800820820,0xffc00ffc00,0xa4290a4290a4290a4290a4290,0x5bc005bc00,0xa4290a4290a42905be905be90,0x41000000001000000000000001000,0x0,0x41000000001000000000000001000⟩
-def r0 : St := ⟨0,0x8a28218a28a28a0820861860862820,[w0,w1,w2,w3,w5,w6,w7]⟩
-def r1 : St := ⟨0,0x8618228a28a18a08208618608a1820,[w0,w1,w2,w3,w5,w6,w8]⟩
-def r2 : St := ⟨0,0x8618218a28a18a0821862860861820,[w0,w1,w2,w3,w5,w7,w8]⟩
-def r3 : St := ⟨0,0x8618218a28a18a08608a1860861820,[w0,w1,w2,w3,w6,w7,w8]⟩
-def r4 : St := ⟨0,0x8618218a28a18a0820861860861820,[w0,w1,w2,w3,w5,w6,w7,w8]⟩
-set_option maxRecDepth 100000 in
-theorem recover : job.roots = [r0,r1,r2,r3,r4] := by rfl
-def B0 := kidsLB 0xd40d75d75 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r0
-def fB0 (s : St) := !noptF 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U0 := kidsLU 0xd40d75d75 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r0
-def fU0 (s : St) := !noptF 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B1 := kidsLB 0xd40d75d75 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r1
-def fB1 (s : St) := !noptF 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U1 := kidsLU 0xd40d75d75 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r1
-def fU1 (s : St) := !noptF 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B2 := kidsLB 0xd40d75d75 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r2
-def fB2 (s : St) := !noptF 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U2 := kidsLU 0xd40d75d75 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r2
-def fU2 (s : St) := !noptF 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B3 := kidsLB 0xd40d75d75 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r3
-def fB3 (s : St) := !noptF 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U3 := kidsLU 0xd40d75d75 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r3
-def fU3 (s : St) := !noptF 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-def B4 := kidsLB 0xd40d75d75 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r4
-def fB4 (s : St) := !noptF 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 1 s.ls s.pz s.ws
-def U4 := kidsLU 0xd40d75d75 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 r4
-def fU4 (s : St) := !noptF 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 9 0 s.ls s.pz s.ws
-theorem cB0_0 : sliceOK B0 fB0 0 8 := by decide +kernel
-theorem cB0_8 : sliceOK B0 fB0 8 8 := by decide +kernel
-theorem hB0 : B0.all fB0 = true := by
-  change (B0.drop 0).all fB0 = true
-  apply joinSlice cB0_0
-  apply joinSlice cB0_8
-  exact endSlices (by decide +kernel)
-theorem cU0_0 : sliceOK U0 fU0 0 3 := by decide +kernel
-theorem hU0 : U0.all fU0 = true := by
-  change (U0.drop 0).all fU0 = true
-  apply joinSlice cU0_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h0 : job.reject r0 = true := by
-  have e := expand_refute 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r0] (by decide +kernel) (by simpa [B0,fB0] using hB0) (by simpa [U0,fU0] using hU0)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB1_0 : sliceOK B1 fB1 0 8 := by decide +kernel
-theorem cB1_8 : sliceOK B1 fB1 8 8 := by decide +kernel
-theorem hB1 : B1.all fB1 = true := by
-  change (B1.drop 0).all fB1 = true
-  apply joinSlice cB1_0
-  apply joinSlice cB1_8
-  exact endSlices (by decide +kernel)
-theorem cU1_0 : sliceOK U1 fU1 0 3 := by decide +kernel
-theorem hU1 : U1.all fU1 = true := by
-  change (U1.drop 0).all fU1 = true
-  apply joinSlice cU1_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h1 : job.reject r1 = true := by
-  have e := expand_refute 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r1] (by decide +kernel) (by simpa [B1,fB1] using hB1) (by simpa [U1,fU1] using hU1)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB2_0 : sliceOK B2 fB2 0 9 := by decide +kernel
-theorem cB2_9 : sliceOK B2 fB2 9 9 := by decide +kernel
-theorem hB2 : B2.all fB2 = true := by
-  change (B2.drop 0).all fB2 = true
-  apply joinSlice cB2_0
-  apply joinSlice cB2_9
-  exact endSlices (by decide +kernel)
-theorem cU2_0 : sliceOK U2 fU2 0 3 := by decide +kernel
-theorem hU2 : U2.all fU2 = true := by
-  change (U2.drop 0).all fU2 = true
-  apply joinSlice cU2_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h2 : job.reject r2 = true := by
-  have e := expand_refute 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r2] (by decide +kernel) (by simpa [B2,fB2] using hB2) (by simpa [U2,fU2] using hU2)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB3_0 : sliceOK B3 fB3 0 9 := by decide +kernel
-theorem cB3_9 : sliceOK B3 fB3 9 9 := by decide +kernel
-theorem hB3 : B3.all fB3 = true := by
-  change (B3.drop 0).all fB3 = true
-  apply joinSlice cB3_0
-  apply joinSlice cB3_9
-  exact endSlices (by decide +kernel)
-theorem cU3_0 : sliceOK U3 fU3 0 3 := by decide +kernel
-theorem hU3 : U3.all fU3 = true := by
-  change (U3.drop 0).all fU3 = true
-  apply joinSlice cU3_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h3 : job.reject r3 = true := by
-  have e := expand_refute 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r3] (by decide +kernel) (by simpa [B3,fB3] using hB3) (by simpa [U3,fU3] using hU3)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem cB4_0 : sliceOK B4 fB4 0 10 := by decide +kernel
-theorem cB4_10 : sliceOK B4 fB4 10 10 := by decide +kernel
-theorem cB4_20 : sliceOK B4 fB4 20 10 := by decide +kernel
-theorem hB4 : B4.all fB4 = true := by
-  change (B4.drop 0).all fB4 = true
-  apply joinSlice cB4_0
-  apply joinSlice cB4_10
-  apply joinSlice cB4_20
-  exact endSlices (by decide +kernel)
-theorem cU4_0 : sliceOK U4 fU4 0 3 := by decide +kernel
-theorem hU4 : U4.all fU4 = true := by
-  change (U4.drop 0).all fU4 = true
-  apply joinSlice cU4_0
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h4 : job.reject r4 = true := by
-  have e := expand_refute 0xd40d75d75 0x440415921 0x900960454 0xfffffffffffffffffffffffff 0x820820820820820820820820820820 7 1 [r4] (by decide +kernel) (by simpa [B4,fB4] using hB4) (by simpa [U4,fU4] using hU4)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem clear : job.clear = true := by
-  change job.roots.all job.reject = true
-  rw [recover]
-  simp only [List.all_cons,List.all_nil,Bool.true_and,h0,h1,h2,h3,h4]
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0xd40d75d75 10 1 := job.cert (by decide +kernel) (ball_cons via56908537205 (ball_cons subG56922213749k8 (ball_cons via22554170709 (ball_cons via39738300773 (ball_cons via56922430784 (ball_cons via56922427445 (ball_cons subG13048945k7 (ball_cons via13847860 (ball_cons via52626197617 (ball_cons via55834791220 (ball_cons via56908320117 (ball_cons subG13897077k6 (ball_cons via22554084693 (ball_cons subG14110773k6 (ball_cons via14114112 (ball_cons via220533 (ball_cons via39728601445 (ball_cons subG14114165k9 (ball_cons via22548665685 (ball_cons via22554170688 ball_nil)))))))))))))))))))) clear
-end K56922430837x10
-theorem subG56922430837k10 : SubRefute 0xd40d75d75 10 1 := K56922430837x10.done
-namespace K1073737791x9
-theorem via1022607420 : SubRefute 0x3cf3c03c 8 1 := Sym.reuse [(14,12),(2,6),(20,18),(26,24),(5,11),(4,10),(3,9)] (by decide +kernel) subG971480640k8
-def job : Job := ⟨0x3ffff03f,0x8615029,0x379ea016,0x7fffffffffffffffffffffffffffffffff,0x20,0x20,0x9,[(0x3cf3c03c,9)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x3ffff03f 9 1 := job.cert (by decide +kernel) (ball_cons via1022607420 ball_nil) clear
-end K1073737791x9
-theorem subG1073737791k9 : SubRefute 0x3ffff03f 9 1 := K1073737791x9.done
-namespace K33294251999x11
-theorem via31146116928 : SubRefute 0x740740740 7 1 := Sym.reuse [(21,0),(22,12),(20,6),(9,5),(10,17),(8,11),(20,23),(33,4),(34,16),(32,10),(30,22)] (by decide +kernel) subG13048945k7
-theorem via31138514781 : SubRefute 0x74000075d 7 1 := Sym.reuse [(3,12),(4,6),(2,18),(30,5),(33,17),(34,11),(32,23),(9,16),(8,22)] (by decide +kernel) subG13048945k7
-theorem via30064887580 : SubRefute 0x70001c71c 7 1 := Sym.reuse [(8,0),(14,12),(2,6),(32,18),(9,5),(15,17),(3,11),(33,23),(10,4),(34,22)] (by decide +kernel) subG13048945k7
-theorem via13962105664 : SubRefute 0x34034d340 7 1 := Sym.reuse [(8,0),(14,12),(20,6),(32,18),(9,5),(15,17),(21,11),(33,23),(20,4),(14,16),(32,10),(30,22)] (by decide +kernel) subG13048945k7
-theorem via32220243870 : SubRefute 0x78079e79e 8 1 := Sym.reuse [(19,1),(20,2),(21,3),(10,6),(16,12),(22,0),(4,18),(34,30)] (by decide +kernel) subG16110121935k8
-theorem via31146235712 : SubRefute 0x74075d740 8 1 := Sym.reuse [(22,21),(18,23),(20,18),(34,9),(33,10),(30,11),(32,6),(33,15),(34,16),(32,17),(8,12),(34,3),(33,4),(8,5),(14,0)] (by decide +kernel) subG15179385k8
-theorem via31146233885 : SubRefute 0x74075d01d 8 1 := Sym.reuse [(14,21),(2,18),(32,23),(3,12),(33,17),(30,5),(16,9),(4,6),(22,8),(34,11)] (by decide +kernel) subG11983725k8
-theorem via31138633565 : SubRefute 0x74001d75d 8 1 := Sym.reuse [(0,21),(3,22),(4,23),(2,18),(30,9),(33,10),(34,11),(32,6),(32,15),(30,16),(33,17),(8,12),(8,3),(32,4),(30,5),(14,0)] (by decide +kernel) subG15179385k8
-theorem via31146116957 : SubRefute 0x74074075d 9 1 := Sym.reuse [(8,22),(32,23),(2,18),(6,4),(30,5),(34,11),(9,16),(33,17),(3,12),(21,14)] (by decide +kernel) subG14114165k9
-theorem via31146235741 : SubRefute 0x74075d75d 10 1 := Sym.reuse [(14,21),(8,22),(32,23),(2,18),(12,3),(6,4),(30,5),(16,9),(34,11),(33,17)] (by decide +kernel) subG16244605k10
-def job : Job := ⟨0x7c07df7df,0x440615309,0x3801ca4d6,0x3ffffffffffffffffffffffffffffffffffffff,0x820820820820820820820820,0x8e38e38a28a28a28a1861820,0xb,[(8255455,11),(0x74075d75d,11),(7722845,10),(0x74074075d,10),(0x7c07df01f,10),(0x74001d75d,9),(0x74075d01d,9),(0x74075d740,9),(0x3c03cf3cf,9),(0x5c05d75d7,9),(0x6c06db6db,9),(0x78079e79e,9),(0x34034d340,8),(0x70001c71c,8),(0x74000075d,8),(0x740740740,8)]⟩
-def w0 : W := ⟨0x1f,0xfffffff,0x7001c007001c007001c007001c007001c007,0xffe3ff8,0x7001c007001c007001c007001c007ffe3ff8,0x40001000000040000000000,0x0,0x40001000000040000000000⟩
-def w1 : W := ⟨0x7c0,0xfffffff0000000,0x3800e003800e003800e003800e003800e0038,0xff1ffc70000000,0x3800e003800e003800e0038ff1ffc700e0038,0x1001000000,0x0,0x1001000000⟩
-def w2 : W := ⟨0x1f000,0x3ffffffffff00000000000000,0xc003000c003000c003000c003000c003000c0,0x3f3ffcfff3f00000000000000,0xc003000c00303f3ffcfff3f03000c003000c0,0x41000000000000000040000,0x0,0x41000000000000000040000⟩
-def w3 : W := ⟨0x7c0000,0x3ffffffc000000000000000000000000,0x7001c007001c007001c007001c007001c00700,0x38ffe3fc000000000000000000000000,0x7001c038ffe3fc7001c007001c007001c00700,0x1040000000000040000000,0x0,0x1040000000000040000000⟩
-def w4 : W := ⟨0x7c0000000,0x3ffffffc0000000000000000000000000000000,0x3800e003800e003800e003800e003800e003800,0x7ff1ffc0000000000000000000000000000000,0x7ff1fff800e003800e003800e003800e003800,0x1001,0x0,0x1001⟩
-def w5 : W := ⟨0x40041041,0xfffc00000000000003fff00000000003fff,0x10804201080420108042010804201080420108,0xfbdc00000000000003ef700000000003ef7,0x108fbdc10804201080423ef704201080423ef7,0x40040000000000000000,0x0,0x40040000000000000000⟩
-def w6 : W := ⟨0x80082082,0x0,0xa512944a512944a512944a512944a512944a51,0x0,0xa512944a512944a512944a512944a512944a51,0x41041000000041040041040,0x0,0x41041000000041040041040⟩
-def w7 : W := ⟨0x100104104,0xfffc0000003fff0000000,0x140250094025009402500940250094025009402,0xaff40000002bfd0000000,0x140250094025009402aff5402500abfd5009402,0x1000000000000000,0x0,0x1000000000000000⟩
-def w8 : W := ⟨0x200208208,0xfffc0000000000fffc000fffc000,0x208082020808202080820208082020808202080,0x7dfc00000000007dfc0007dfc000,0x208082020807dfe08082020807dfe0807dfe080,0x40000000000000,0x0,0x40000000000000⟩
-def w9 : W := ⟨0x400410410,0x3fff0003fff0003fff000000000000000000000,0x2400900240090024009002400900240090024,0x3fdb0003fdb0003fdb000000000000000000000,0x3fdb0093fdb0093fdb009002400900240090024,0x1000001000000000000,0x0,0x1000001000000000000⟩
-def r0 : St := ⟨0,0x861861861861861860821820,[w0,w1,w2,w3,w5,w7,w8,w9]⟩
-set_option maxRecDepth 100000 in
-theorem recover : job.roots = [r0] := by rfl
-def B0 := kidsLB 0x7c07df7df 0x3ffffffffffffffffffffffffffffffffffffff 0x820820820820820820820820 10 r0
-def fB0 (s : St) := !noptF 0x7c07df7df 0x440615309 0x3801ca4d6 0x3ffffffffffffffffffffffffffffffffffffff 0x820820820820820820820820 10 1 s.ls s.pz s.ws
-def U0 := kidsLU 0x7c07df7df 0x3ffffffffffffffffffffffffffffffffffffff 0x820820820820820820820820 10 r0
-def fU0 (s : St) := !noptF 0x7c07df7df 0x440615309 0x3801ca4d6 0x3ffffffffffffffffffffffffffffffffffffff 0x820820820820820820820820 10 0 s.ls s.pz s.ws
-theorem cB0_0 : sliceOK B0 fB0 0 5 := by decide +kernel
-theorem cB0_5 : sliceOK B0 fB0 5 5 := by decide +kernel
-theorem cB0_10 : sliceOK B0 fB0 10 5 := by decide +kernel
-theorem cB0_15 : sliceOK B0 fB0 15 5 := by decide +kernel
-theorem cB0_20 : sliceOK B0 fB0 20 5 := by decide +kernel
-theorem cB0_25 : sliceOK B0 fB0 25 5 := by decide +kernel
-theorem cB0_30 : sliceOK B0 fB0 30 5 := by decide +kernel
-theorem cB0_35 : sliceOK B0 fB0 35 5 := by decide +kernel
-theorem cB0_40 : sliceOK B0 fB0 40 5 := by decide +kernel
-theorem hB0 : B0.all fB0 = true := by
-  change (B0.drop 0).all fB0 = true
-  apply joinSlice cB0_0
-  apply joinSlice cB0_5
-  apply joinSlice cB0_10
-  apply joinSlice cB0_15
-  apply joinSlice cB0_20
-  apply joinSlice cB0_25
-  apply joinSlice cB0_30
-  apply joinSlice cB0_35
-  apply joinSlice cB0_40
-  exact endSlices (by decide +kernel)
-theorem cU0_0 : sliceOK U0 fU0 0 3 := by decide +kernel
-theorem cU0_3 : sliceOK U0 fU0 3 3 := by decide +kernel
-theorem hU0 : U0.all fU0 = true := by
-  change (U0.drop 0).all fU0 = true
-  apply joinSlice cU0_0
-  apply joinSlice cU0_3
-  exact endSlices (by decide +kernel)
-set_option maxRecDepth 100000 in
-theorem h0 : job.reject r0 = true := by
-  have e := expand_refute 0x7c07df7df 0x440615309 0x3801ca4d6 0x3ffffffffffffffffffffffffffffffffffffff 0x820820820820820820820820 8 1 [r0] (by decide +kernel) (by simpa [B0,fB0] using hB0) (by simpa [U0,fU0] using hU0)
-  simpa only [Job.reject, job,Nat.reduceAdd,List.all_cons,List.all_nil,Bool.and_true] using e
-theorem clear : job.clear = true := by
-  change job.roots.all job.reject = true
-  rw [recover]
-  simp only [List.all_cons,List.all_nil,Bool.true_and,h0]
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x7c07df7df 11 1 := job.cert (by decide +kernel) (ball_cons subG8255455k10 (ball_cons via31146235741 (ball_cons subG7722845k9 (ball_cons via31146116957 (ball_cons subG33294250015k9 (ball_cons via31138633565 (ball_cons via31146233885 (ball_cons via31146235712 (ball_cons subG16110121935k8 (ball_cons subG24702186967k8 (ball_cons subG28998219483k8 (ball_cons via32220243870 (ball_cons via13962105664 (ball_cons via30064887580 (ball_cons via31138514781 (ball_cons via31146116928 ball_nil)))))))))))))))) clear
-end K33294251999x11
-theorem subG33294251999k11 : SubRefute 0x7c07df7df 11 1 := K33294251999x11.done
-namespace K65514495869x11
-theorem via31146235741 : SubRefute 0x74075d75d 10 1 := Sym.reuse [(14,21),(8,22),(32,23),(2,18),(12,3),(6,4),(30,5),(16,9),(34,11),(33,17)] (by decide +kernel) subG16244605k10
-def job : Job := ⟨0xf40f7df7d,0x440615b29,0xb00968454,0xfffffffffffffffffffffffffffffffffffffff,0x820,0x820,0xb,[(0x74075d75d,11),(0xd40d75d75,11)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0xf40f7df7d 11 1 := job.cert (by decide +kernel) (ball_cons via31146235741 (ball_cons subG56922430837k10 ball_nil)) clear
-end K65514495869x11
-theorem subG65514495869k11 : SubRefute 0xf40f7df7d 11 1 := K65514495869x11.done
-namespace K67662512127x12
-def job : Job := ⟨0xfc0ffffff,0x440615b29,0xb809ea4d6,0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffff,0x820,0x820,0xc,[(0x7c07df7df,12),(0xf40f7df7d,12)]⟩
-theorem clear : job.clear = true := by decide +kernel
-set_option maxRecDepth 100000 in
-theorem done : SubRefute 0xfc0ffffff 12 1 := job.cert (by decide +kernel) (ball_cons subG33294251999k11 (ball_cons subG65514495869k11 ball_nil)) clear
-end K67662512127x12
-theorem subG67662512127k12 : SubRefute 0xfc0ffffff 12 1 := K67662512127x12.done
-namespace K1073741823x12
-theorem via1073741760 : SubRefute 0x3fffffc0 9 1 := Sym.reuse [(26,24),(20,18),(9,3),(10,4),(8,0),(11,5),(6,2),(7,1),(14,12)] (by decide +kernel) subG1073737791k9
-theorem via971480697 : SubRefute 0x39e79e79 10 1 := Sym.reuse [(0,8),(12,14),(6,2),(18,20),(24,26),(5,11),(4,10),(3,9)] (by decide +kernel) subG1022611260k10
-theorem via788724719 : SubRefute 0x2f02fbef 9 1 := Sym.reuse [(27,21),(24,18),(26,20),(29,23),(25,19)] (by decide +kernel) subG12516335k9
-def job : Job := ⟨0x3fffffff,0x8615b29,0x379ea4d6,0xffffffffffffffffffffffffffffffffffffffffffffffffffffff,0x20820820820,0x228a2861862,0xc,[(0x2f02fbef,10),(8255455,11),(0x39e79e79,11),(0x3cf3cf3c,11),(14114165,10),(0x3ffff03f,10),(0x3fffffc0,10)]⟩
-theorem fromHot (b : Bool) : ((!decide (b = true)) = true) → ((!b) = true) := by
-  cases b <;> decide
-theorem oneRoot (p : Job) (s : St) (hr : p.roots = [s]) (hs : p.reject s = true) : p.clear = true := by
-  change p.roots.all p.reject = true
-  rw [hr,List.all_cons,hs]; rfl
 set_option maxHeartbeats 0 in
-theorem clear : job.clear = true := oneRoot job Hotspot.root Hotspot.exhaustiveStart (fromHot (noptF 1073741823 140598057 933143766 105312291668557186697918027683670432318895095400549111254310977535 2233928386592 12 1 Hotspot.root.ls Hotspot.root.pz Hotspot.root.ws) Hotspot.hotspotDone)
+private theorem n1 : BankLB1 52613352561 1091 7 :=
+  moveBank [(35,33),(30,34),(11,9),(6,10),(5,21),(0,22),(4,18)] (by decide +kernel) n0
+
 set_option maxRecDepth 100000 in
-theorem done : SubRefute 0x3fffffff 12 1 := job.cert (by decide +kernel) (ball_cons via788724719 (ball_cons subG8255455k10 (ball_cons via971480697 (ball_cons subG1022611260k10 (ball_cons subG14114165k9 (ball_cons subG1073737791k9 (ball_cons via1073741760 ball_nil))))))) clear
-end K1073741823x12
-theorem subG1073741823k12 : SubRefute 0x3fffffff 12 1 := K1073741823x12.done
-namespace K68719476735x13
-def job : Job := ⟨0xfffffffff,0x448615b29,0xbb79ea4d6,0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff,0x820,0x820,0xd,[(0x3fffffff,13),(0xfc0ffffff,13)]⟩
-theorem clear : job.clear = true := by decide +kernel
+set_option maxHeartbeats 0 in
+private theorem top2015 : RF1 68719476735 2015 13 2015 :=
+  cutExact1 (m:=68719476735) (n:=52613352561) (a:=2015) (b:=1091) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n1
+
+namespace B1
+abbrev f := reject1C 28998108891 0x7fffffffffffffff 0x0
+def l0 : List St := roots1C 28998108891 1611 9 0 0x7fffffffffffffff 0x0 0x0 []
+def w1 : W := copiedW 0x1b 0x3ffff 0xc06030180c0603 0x0 0x0
+def w2 : W := copiedW 0x6c0 0x7fc0000 0x70381c0e070381c 0x0 0x0
+def w3 : W := copiedW 0x6c0000 0x1ffff8000000 0x180c06030180c060 0x0 0x0
+def w4 : W := copiedW 0x40040041 0x3fe000000001ff 0x904824120904824 0x0 0x0
+def w5 : W := copiedW 0x200200208 0xffffffe00 0x4020100804020100 0x0 0x0
+def w6 : W := copiedW 0x400400410 0x7fc01ff000000000 0x482412090482412 0x0 0x0
+def s7 : St := ⟨0x0,0x0,[w1,w2,w3,w4,w5,w6]⟩
+def l8 : List St := kidsLB 28998108891 0x7fffffffffffffff 0x0 8 s7
+def l9 : List St := kidsLU 28998108891 0x7fffffffffffffff 0x0 8 s7
+def l10 : List St := l8.take 14
+def l11 : List St := l8.drop 14
+def l12 : List St := l10.take 3
+def l13 : List St := l10.drop 3
 set_option maxRecDepth 100000 in
-theorem done : SubRefute 0xfffffffff 13 1 := job.cert (by decide +kernel) (ball_cons subG1073741823k12 (ball_cons subG67662512127k12 ball_nil)) clear
-end K68719476735x13
-theorem subG68719476735k13 : SubRefute 0xfffffffff 13 1 := K68719476735x13.done
+set_option maxHeartbeats 0 in
+theorem h14 : l12.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h15 : l13.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h16 : l10.all (f 8 1) = true := splitGroup l10 3 h14 h15
+def l17 : List St := l11.take 9
+def l18 : List St := l11.drop 9
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h19 : l17.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h20 : l18.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h21 : l11.all (f 8 1) = true := splitGroup l11 9 h19 h20
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h22 : l8.all (f 8 1) = true := splitGroup l8 14 h16 h21
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h23 : l9.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h24 : l0.all (f 9 1) = true := singletonGroup (x:=s7) (by decide +kernel) (fromKids (m:=28998108891) (p:=0x7fffffffffffffff) (g:=0x0) (k:=6) (nu:=1) s7 l8 l9 (by decide +kernel) rfl rfl h22 h23)
+end B1
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n3 : BankLB1 28998108891 1611 9 :=
+  subRefute1From_of_rootFree1 (certifyRoots (m:=28998108891) (a:=1611) (k:=9) (r:=0) 0x7fffffffffffffff 0x0 0x0 [] B1.l0 (checkNodeA_mk (by decide +kernel)) rfl B1.h24 ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n4 : BankLB1 889412981 1351 9 :=
+  moveBank [(29,31),(24,1),(26,19),(28,7),(5,30),(2,18),(4,6),(11,34),(8,22),(17,33),(12,3),(14,21),(16,9)] (by decide +kernel) n3
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top2031 : RF1 68719476735 2031 13 2031 :=
+  cutExact1 (m:=68719476735) (n:=889412981) (a:=2031) (b:=1351) (q:=9) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n4
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n6 : RF1 15179328 582 8 0 :=
+  unavailable1 (i:=11) (j:=10) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n7 : RF1 15179328 1094 8 1024 :=
+  unavailable1 (i:=23) (j:=21) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n8 : RF1 15179328 1542 8 1536 :=
+  unavailable1 (i:=11) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n9 : RF1 15179328 1602 8 1600 :=
+  unavailable1 (i:=18) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n10 : RF1 15179328 1604 8 1604 :=
+  unavailable1 (i:=22) (j:=10) (by decide) (by decide) (by decide) (by decide +kernel)
+
+namespace B2
+abbrev f := reject1C 15179328 0xfffffffff 0x0
+def l0 : List St := roots1C 15179328 1606 8 1606 0xfffffffff 0x0 0x0 []
+def w1 : W := copiedW 0xe40 0xfff 0xc30c30c3 0x0 0x0
+def w2 : W := copiedW 0x39000 0xfff000 0x30c30c30c 0x0 0x0
+def w3 : W := copiedW 0x41040 0x3f000 0x451451451 0x0 0x0
+def w4 : W := copiedW 0x208200 0x3f00003f 0x104104104 0x0 0x0
+def w5 : W := copiedW 0x410400 0xfc0fc0000 0x82082082 0x0 0x0
+def s6 : St := ⟨0x0,0x0,[w1,w2,w3,w4,w5]⟩
+def l7 : List St := kidsLB 15179328 0xfffffffff 0x0 7 s6
+def l8 : List St := kidsLU 15179328 0xfffffffff 0x0 7 s6
+def l9 : List St := l7.take 10
+def l10 : List St := l7.drop 10
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h11 : l9.all (f 7 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h12 : l10.all (f 7 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h13 : l7.all (f 7 1) = true := splitGroup l7 10 h11 h12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h14 : l8.all (f 7 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h15 : l0.all (f 8 1) = true := singletonGroup (x:=s6) (by decide +kernel) (fromKids (m:=15179328) (p:=0xfffffffff) (g:=0x0) (k:=5) (nu:=1) s6 l7 l8 (by decide +kernel) rfl rfl h13 h14)
+end B2
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n11 : RF1 15179328 1606 8 1606 :=
+  certifyRoots (m:=15179328) (a:=1606) (k:=8) (r:=1606) 0xfffffffff 0x0 0x0 [] B2.l0 (checkNodeA_mk (by decide +kernel)) rfl B2.h15 ball_nil
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n12 : RF1 15179328 1606 8 1604 :=
+  rootFree1_split 4032 (A' := inpA1 1604) (by decide +kernel) n10 n11
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n13 : RF1 15179328 1606 8 1600 :=
+  rootFree1_split 258048 (A' := inpA1 1602) (by decide +kernel) n9 n12
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n14 : RF1 15179328 1606 8 1536 :=
+  rootFree1_split 1090785345 (A' := inpA1 1542) (by decide +kernel) n8 n13
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n15 : RF1 15179328 1606 8 1024 :=
+  rootFree1_split 8726282760 (A' := inpA1 1094) (by decide +kernel) n7 n14
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n16 : RF1 15179328 1606 8 0 :=
+  rootFree1_split 17452565520 (A' := inpA1 582) (by decide +kernel) n6 n15
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n17 : BankLB1 15179328 1606 8 :=
+  subRefute1From_of_rootFree1 n16
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top2039 : RF1 68719476735 2039 13 2039 :=
+  cutExact1 (m:=68719476735) (n:=15179328) (a:=2039) (b:=1606) (q:=8) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n17
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n19 : BankLB1 216372 1283 7 :=
+  moveBank [(17,33),(14,34),(16,30),(5,9),(2,10),(4,6),(11,21),(8,22),(2,18)] (by decide +kernel) n0
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top2043 : RF1 68719476735 2043 13 2043 :=
+  cutExact1 (m:=68719476735) (n:=216372) (a:=2043) (b:=1283) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n19
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n21 : BankLB1 54093 774 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=54093) (a:=774) (k:=7) (rq:=0) 0x3ffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n22 : BankLB1 153957 325 7 :=
+  moveBank [(11,0),(8,3),(6,2),(5,12),(6,15),(11,14),(17,6),(11,9),(5,8)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top2045 : RF1 68719476735 2045 13 2045 :=
+  cutExact1 (m:=68719476735) (n:=153957) (a:=2045) (b:=325) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n22
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n24 : BankLB1 153957 326 7 :=
+  moveBank [(5,0),(5,3),(11,12),(6,15),(8,14),(17,6),(11,9)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top2046 : RF1 68719476735 2046 13 2046 :=
+  cutExact1 (m:=68719476735) (n:=153957) (a:=2046) (b:=326) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n24
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n26 : BankLB1 13045809 3148 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=13045809) (a:=3148) (k:=6) (rq:=0) 0xfffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n27 : BankLB1 3461133 841 6 :=
+  moveBank [(14,5),(2,17),(20,23),(12,0),(15,4),(3,16),(21,22)] (by decide +kernel) n26
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n28 : BankLB1 3461952 842 6 :=
+  moveBank [(12,5),(6,17),(18,23),(14,0),(8,12),(20,18),(15,4),(9,16),(21,22)] (by decide +kernel) n26
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n29 : BankLB1 12582960 3073 3 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=12582960) (a:=3073) (k:=3) (rq:=0) 0xf 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n30 : BankLB1 37440 578 3 :=
+  moveBank [(12,22),(6,4),(15,23),(9,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n31 : BankLB1 49164 769 3 :=
+  moveBank [(14,22),(2,4),(15,23),(3,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n32 : BankLB1 3461965 843 8 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=3461965) (a:=843) (k:=8) (rq:=0) 0x7ffffffff 0x820820 0x924861 [(3461133,7),(3461952,7),(37440,4),(49164,4)] (by decide +kernel) (ball_cons (samePool1 (m:=3461133) (a:=inpA1 843) (b:=inpA1 841) (by decide +kernel) n27) (ball_cons (samePool1 (m:=3461952) (a:=inpA1 843) (b:=inpA1 842) (by decide +kernel) n28) (ball_cons (samePool1 (m:=37440) (a:=inpA1 843) (b:=inpA1 578) (by decide +kernel) n30) (ball_cons (samePool1 (m:=49164) (a:=inpA1 843) (b:=inpA1 769) (by decide +kernel) n31) ball_nil)))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n33 : BankLB1 120669 1351 8 :=
+  moveBank [(3,12),(2,6),(4,18),(9,14),(10,20),(16,21)] (by decide +kernel) n32
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n34 : BankLB1 128991 1479 9 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=128991) (a:=1479) (k:=9) (rq:=0) 0xffffffffffffff 0x20 0x20 [(120669,9)] (by decide +kernel) (ball_cons (samePool1 (m:=120669) (a:=inpA1 1479) (b:=inpA1 1351) (by decide +kernel) n33) ball_nil))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n35 : BankLB1 228855 1479 9 :=
+  moveBank [(5,3),(11,9),(17,15)] (by decide +kernel) n34
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top2047 : RF1 68719476735 2047 13 2047 :=
+  cutExact1 (m:=68719476735) (n:=228855) (a:=2047) (b:=1479) (q:=9) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n35
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n37 : BankLB1 26850099225 585 7 :=
+  moveBank [(34,0),(30,3),(33,2),(22,12),(18,15),(21,14),(4,6),(34,9),(30,8)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3039 : RF1 68719476735 3039 13 3039 :=
+  cutExact1 (m:=68719476735) (n:=26850099225) (a:=3039) (b:=585) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n37
+
+namespace B3
+abbrev f := reject1C 14176800781 0xfffffffff 0x0
+def l0 : List St := roots1C 14176800781 805 8 0 0xfffffffff 0x0 0x0 []
+def w1 : W := copiedW 0xd 0xfff 0x41041041 0x0 0x0
+def w2 : W := copiedW 0xd000 0xfff000 0x82082082 0x0 0x0
+def w3 : W := copiedW 0x340000000 0xfc0000000 0xc30c30c30 0x0 0x0
+def w4 : W := copiedW 0x104004004 0xfc0000 0x659659659 0x0 0x0
+def w5 : W := copiedW 0x208008008 0x3f000fc0 0x8a28a28a2 0x0 0x0
+def s6 : St := ⟨0x0,0x0,[w1,w2,w3,w4,w5]⟩
+def l7 : List St := kidsLB 14176800781 0xfffffffff 0x0 7 s6
+def l8 : List St := kidsLU 14176800781 0xfffffffff 0x0 7 s6
+def l9 : List St := l7.take 12
+def l10 : List St := l7.drop 12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h11 : l9.all (f 7 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h12 : l10.all (f 7 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h13 : l7.all (f 7 1) = true := splitGroup l7 12 h11 h12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h14 : l8.all (f 7 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h15 : l0.all (f 8 1) = true := singletonGroup (x:=s6) (by decide +kernel) (fromKids (m:=14176800781) (p:=0xfffffffff) (g:=0x0) (k:=5) (nu:=1) s6 l7 l8 (by decide +kernel) rfl rfl h13 h14)
+end B3
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n39 : BankLB1 14176800781 805 8 :=
+  subRefute1From_of_rootFree1 (certifyRoots (m:=14176800781) (a:=805) (k:=8) (r:=0) 0xfffffffff 0x0 0x0 [] B3.l0 (checkNodeA_mk (by decide +kernel)) rfl B3.h15 ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n40 : BankLB1 30541987840 812 8 :=
+  moveBank [(28,24),(16,12),(22,0),(34,30),(20,2),(21,3)] (by decide +kernel) n39
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3055 : RF1 68719476735 3055 13 3055 :=
+  cutExact1 (m:=68719476735) (n:=30541987840) (a:=3055) (b:=812) (q:=8) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n40
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n42 : BankLB1 26850099225 609 7 :=
+  moveBank [(22,0),(21,3),(18,2),(34,12),(33,15),(30,14),(4,6),(21,9),(22,8)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3063 : RF1 68719476735 3063 13 3063 :=
+  cutExact1 (m:=68719476735) (n:=26850099225) (a:=3063) (b:=609) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n42
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n44 : BankLB1 6656025 585 7 :=
+  moveBank [(16,0),(12,3),(15,2),(22,12),(18,15),(21,14),(4,6),(16,9),(22,8)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3067 : RF1 68719476735 3067 13 3067 :=
+  cutExact1 (m:=68719476735) (n:=6656025) (a:=3067) (b:=585) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n44
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n46 : BankLB1 5506389 1098 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=5506389) (a:=1098) (k:=7) (rq:=0) 0x3ffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n47 : BankLB1 5506389 329 7 :=
+  moveBank [(10,2),(8,0),(6,4),(22,8),(20,6),(18,10)] (by decide +kernel) n46
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3069 : RF1 68719476735 3069 13 3069 :=
+  cutExact1 (m:=68719476735) (n:=5506389) (a:=3069) (b:=329) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n47
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n49 : BankLB1 5506389 330 7 :=
+  moveBank [(4,2),(22,8),(18,6),(20,10)] (by decide +kernel) n46
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3070 : RF1 68719476735 3070 13 3070 :=
+  cutExact1 (m:=68719476735) (n:=5506389) (a:=3070) (b:=330) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n49
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n51 : BankLB1 13844532 3340 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=13844532) (a:=3340) (k:=6) (rq:=0) 0xfffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n52 : BankLB1 12848241 2123 6 :=
+  moveBank [(22,5),(23,17),(18,23),(10,2),(11,14),(6,20),(22,16),(0,22)] (by decide +kernel) n51
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n53 : BankLB1 13634868 2315 6 :=
+  moveBank [(22,5),(23,17),(20,23),(4,2),(22,14),(4,20),(10,4),(11,16),(8,22)] (by decide +kernel) n51
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n54 : BankLB1 4456465 73 3 :=
+  moveBank [(18,4),(18,23),(0,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n55 : BankLB1 5244160 266 3 :=
+  moveBank [(20,4),(10,23),(8,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n56 : BankLB1 13897077 2379 8 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=13897077) (a:=2379) (k:=8) (rq:=0) 0x7ffffffff 0x820820 0x924861 [(12848241,7),(13634868,7),(4456465,4),(5244160,4)] (by decide +kernel) (ball_cons (samePool1 (m:=12848241) (a:=inpA1 2379) (b:=inpA1 2123) (by decide +kernel) n52) (ball_cons (samePool1 (m:=13634868) (a:=inpA1 2379) (b:=inpA1 2315) (by decide +kernel) n53) (ball_cons (samePool1 (m:=4456465) (a:=inpA1 2379) (b:=inpA1 73) (by decide +kernel) n54) (ball_cons (samePool1 (m:=5244160) (a:=inpA1 2379) (b:=inpA1 266) (by decide +kernel) n55) ball_nil)))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n57 : BankLB1 14421495 2507 9 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=14421495) (a:=2507) (k:=9) (rq:=0) 0x3ffffffffffff 0x20 0x20 [(13897077,9)] (by decide +kernel) (ball_cons (samePool1 (m:=13897077) (a:=inpA1 2507) (b:=inpA1 2379) (by decide +kernel) n56) ball_nil))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3071 : RF1 68719476735 3071 13 3071 :=
+  cutExact1 (m:=68719476735) (n:=14421495) (a:=3071) (b:=2507) (q:=9) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n57
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3551 : RF1 68719476735 3551 13 3551 :=
+  cutExact1 (m:=68719476735) (n:=26850100800) (a:=3551) (b:=1098) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n0
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n60 : BankLB1 30534647808 1316 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=30534647808) (a:=1316) (k:=7) (rq:=0) 0xfffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3567 : RF1 68719476735 3567 13 3567 :=
+  cutExact1 (m:=68719476735) (n:=30534647808) (a:=3567) (b:=1316) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n60
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n62 : BankLB1 6656025 1093 7 :=
+  moveBank [(21,0),(22,3),(18,2),(22,12),(4,15),(21,14),(4,6),(16,9),(22,8)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3575 : RF1 68719476735 3575 13 3575 :=
+  cutExact1 (m:=68719476735) (n:=6656025) (a:=3575) (b:=1093) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n62
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n64 : BankLB1 116508 1283 7 :=
+  moveBank [(15,33),(14,34),(16,30),(3,9),(2,10),(4,6),(3,21),(8,22),(2,18)] (by decide +kernel) n0
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3579 : RF1 68719476735 3579 13 3579 :=
+  cutExact1 (m:=68719476735) (n:=116508) (a:=3579) (b:=1283) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n64
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n66 : BankLB1 54093 325 7 :=
+  moveBank [(9,0),(8,3),(6,2),(8,12),(6,15),(9,14)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3581 : RF1 68719476735 3581 13 3581 :=
+  cutExact1 (m:=68719476735) (n:=54093) (a:=3581) (b:=325) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n66
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n68 : BankLB1 6656025 1100 7 :=
+  moveBank [(3,0),(4,2),(21,12),(18,15),(22,14),(18,6),(21,9),(16,8)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3582 : RF1 68719476735 3582 13 3582 :=
+  cutExact1 (m:=68719476735) (n:=6656025) (a:=3582) (b:=1100) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n68
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3583 : RF1 68719476735 3583 13 3583 :=
+  cutExact1 (m:=68719476735) (n:=128991) (a:=3583) (b:=1479) (q:=9) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n34
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n71 : BankLB1 30064887580 1543 8 :=
+  moveBank [(32,23),(14,21),(8,22),(2,18),(34,11),(16,9),(4,6),(33,17),(3,12)] (by decide +kernel) n17
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3807 : RF1 68719476735 3807 13 3807 :=
+  cutExact1 (m:=68719476735) (n:=30064887580) (a:=3807) (b:=1543) (q:=8) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n71
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n73 : BankLB1 30534649600 1574 8 :=
+  moveBank [(26,23),(8,21),(14,22),(32,18),(27,11),(15,10),(33,6),(28,17),(34,12)] (by decide +kernel) n17
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3823 : RF1 68719476735 3823 13 3823 :=
+  cutExact1 (m:=68719476735) (n:=30534649600) (a:=3823) (b:=1574) (q:=8) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n73
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n75 : BankLB1 5506389 1091 7 :=
+  moveBank [(20,2),(22,0),(18,4),(10,6)] (by decide +kernel) n46
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3831 : RF1 68719476735 3831 13 3831 :=
+  cutExact1 (m:=68719476735) (n:=5506389) (a:=3831) (b:=1091) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n75
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n77 : BankLB1 54093 579 7 :=
+  moveBank [(14,0),(12,3),(15,2),(8,12),(6,15),(9,14)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3835 : RF1 68719476735 3835 13 3835 :=
+  cutExact1 (m:=68719476735) (n:=54093) (a:=3835) (b:=579) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n77
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n79 : BankLB1 54093 581 7 :=
+  moveBank [(8,0),(9,3),(6,2),(14,12)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3837 : RF1 68719476735 3837 13 3837 :=
+  cutExact1 (m:=68719476735) (n:=54093) (a:=3837) (b:=581) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n79
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3838 : RF1 68719476735 3838 13 3838 :=
+  cutExact1 (m:=68719476735) (n:=5506389) (a:=3838) (b:=1098) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n46
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n82 : BankLB1 22554084672 1130 6 :=
+  moveBank [(8,5),(10,17),(6,23),(20,2),(22,14),(18,20),(32,4),(34,16),(30,22)] (by decide +kernel) n51
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n83 : BankLB1 56908533813 3428 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=56908533813) (a:=3428) (k:=7) (rq:=0) 0x7ffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n84 : BankLB1 22548665685 1127 7 :=
+  moveBank [(14,0),(8,5),(32,4),(16,30),(10,35),(6,17)] (by decide +kernel) n83
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n85 : BankLB1 22554170709 1135 8 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=22554170709) (a:=1135) (k:=8) (rq:=0) 0xffffffffffffff 0x820 0x821 [(22554084672,7),(22548665685,8)] (by decide +kernel) (ball_cons (samePool1 (m:=22554084672) (a:=inpA1 1135) (b:=inpA1 1130) (by decide +kernel) n82) (ball_cons (samePool1 (m:=22548665685) (a:=inpA1 1135) (b:=inpA1 1127) (by decide +kernel) n84) ball_nil)))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n86 : BankLB1 3461965 839 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=3461965) (a:=839) (k:=7) (rq:=0) 0x7ffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n87 : BankLB1 4456465 1089 3 :=
+  moveBank [(18,23),(0,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n88 : BankLB1 5244160 1282 3 :=
+  moveBank [(10,4),(20,23),(8,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n89 : BankLB1 7722845 1863 8 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=7722845) (a:=1863) (k:=8) (rq:=0) 0x7fffffffffffffff 0x20820 0x24920 [(3461965,8),(4456465,4),(5244160,4)] (by decide +kernel) (ball_cons (samePool1 (m:=3461965) (a:=inpA1 1863) (b:=inpA1 839) (by decide +kernel) n86) (ball_cons (samePool1 (m:=4456465) (a:=inpA1 1863) (b:=inpA1 1089) (by decide +kernel) n87) (ball_cons (samePool1 (m:=5244160) (a:=inpA1 1863) (b:=inpA1 1282) (by decide +kernel) n88) ball_nil))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n90 : BankLB1 7722845 1615 8 :=
+  moveBank [(8,22),(9,16),(6,4),(2,18),(3,12),(21,14)] (by decide +kernel) n89
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n91 : BankLB1 7720989 1613 7 :=
+  moveBank [(2,18),(3,12),(4,6),(21,14),(22,8),(16,9)] (by decide +kernel) n86
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n92 : BankLB1 13048896 3142 5 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=13048896) (a:=3142) (k:=5) (rq:=0) 0xfffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n93 : BankLB1 13962104832 620 5 :=
+  moveBank [(32,18),(30,12),(33,6),(14,22),(30,16),(15,10),(20,23),(32,17),(21,11)] (by decide +kernel) n92
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n94 : BankLB1 30064885788 1573 5 :=
+  moveBank [(32,18),(34,12),(33,6),(14,22),(15,10),(2,23),(4,17),(3,11)] (by decide +kernel) n92
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n95 : BankLB1 31146233885 1645 8 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=31146233885) (a:=1645) (k:=8) (rq:=0) 0x7fffffffffffffff 0x20820 0x228a0 [(7720989,8),(13962104832,6),(30064885788,6)] (by decide +kernel) (ball_cons (samePool1 (m:=7720989) (a:=inpA1 1645) (b:=inpA1 1613) (by decide +kernel) n91) (ball_cons (samePool1 (m:=13962104832) (a:=inpA1 1645) (b:=inpA1 620) (by decide +kernel) n93) (ball_cons (samePool1 (m:=30064885788) (a:=inpA1 1645) (b:=inpA1 1573) (by decide +kernel) n94) ball_nil))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n96 : BankLB1 22548579669 1123 6 :=
+  moveBank [(8,5),(6,17),(10,23),(0,14),(4,20),(32,4),(30,16),(34,22)] (by decide +kernel) n51
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n97 : BankLB1 13962105664 622 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=13962105664) (a:=622) (k:=7) (rq:=0) 0xfffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n98 : BankLB1 30064887580 1575 7 :=
+  moveBank [(2,20),(3,21),(10,6),(16,12),(4,18),(34,30)] (by decide +kernel) n97
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n99 : BankLB1 325 67 3 :=
+  moveBank [(8,22),(6,4),(2,23),(0,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n100 : BankLB1 49164 517 3 :=
+  moveBank [(14,22),(15,4),(2,23),(3,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n101 : BankLB1 3194880 524 3 :=
+  moveBank [(14,22),(15,4),(20,23),(21,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n102 : BankLB1 5244160 1034 3 :=
+  moveBank [(8,22),(10,4),(20,23),(8,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n103 : BankLB1 5368709440 98 3 :=
+  moveBank [(8,22),(6,4),(32,23),(30,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n104 : BankLB1 21474837760 1058 3 :=
+  moveBank [(8,22),(10,4),(32,23),(34,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n105 : BankLB1 13962052416 618 5 :=
+  moveBank [(20,18),(21,12),(20,6),(8,22),(9,16),(20,10),(32,23),(33,17),(30,11)] (by decide +kernel) n92
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n106 : BankLB1 30064772892 1571 5 :=
+  moveBank [(2,18),(3,12),(4,6),(8,22),(9,16),(32,23),(33,17),(34,11)] (by decide +kernel) n92
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n107 : BankLB1 31146235741 1647 10 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=31146235741) (a:=1647) (k:=10) (rq:=0) 0x7ffffffffffffffffffffffff 0x20820820820820820820820 0x249269a69a69a28a38e1861 [(22554170709,9),(7722845,9),(31146233885,9),(22548579669,7),(22554084672,7),(13962105664,8),(30064887580,8),(325,4),(49164,4),(3194880,4),(5244160,4),(5368709440,4),(21474837760,4),(13962052416,6),(30064772892,6)] (by decide +kernel) (ball_cons (samePool1 (m:=22554170709) (a:=inpA1 1647) (b:=inpA1 1135) (by decide +kernel) n85) (ball_cons (samePool1 (m:=7722845) (a:=inpA1 1647) (b:=inpA1 1615) (by decide +kernel) n90) (ball_cons (samePool1 (m:=31146233885) (a:=inpA1 1647) (b:=inpA1 1645) (by decide +kernel) n95) (ball_cons (samePool1 (m:=22548579669) (a:=inpA1 1647) (b:=inpA1 1123) (by decide +kernel) n96) (ball_cons (samePool1 (m:=22554084672) (a:=inpA1 1647) (b:=inpA1 1130) (by decide +kernel) n82) (ball_cons (samePool1 (m:=13962105664) (a:=inpA1 1647) (b:=inpA1 622) (by decide +kernel) n97) (ball_cons (samePool1 (m:=30064887580) (a:=inpA1 1647) (b:=inpA1 1575) (by decide +kernel) n98) (ball_cons (samePool1 (m:=325) (a:=inpA1 1647) (b:=inpA1 67) (by decide +kernel) n99) (ball_cons (samePool1 (m:=49164) (a:=inpA1 1647) (b:=inpA1 517) (by decide +kernel) n100) (ball_cons (samePool1 (m:=3194880) (a:=inpA1 1647) (b:=inpA1 524) (by decide +kernel) n101) (ball_cons (samePool1 (m:=5244160) (a:=inpA1 1647) (b:=inpA1 1034) (by decide +kernel) n102) (ball_cons (samePool1 (m:=5368709440) (a:=inpA1 1647) (b:=inpA1 98) (by decide +kernel) n103) (ball_cons (samePool1 (m:=21474837760) (a:=inpA1 1647) (b:=inpA1 1058) (by decide +kernel) n104) (ball_cons (samePool1 (m:=13962052416) (a:=inpA1 1647) (b:=inpA1 618) (by decide +kernel) n105) (ball_cons (samePool1 (m:=30064772892) (a:=inpA1 1647) (b:=inpA1 1571) (by decide +kernel) n106) ball_nil))))))))))))))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n108 : BankLB1 33294251999 1775 11 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=33294251999) (a:=1775) (k:=11) (rq:=0) 0x3ffffffffffffffffffffffffffffffffffffff 0x20 0x20 [(31146235741,11)] (by decide +kernel) (ball_cons (samePool1 (m:=31146235741) (a:=inpA1 1775) (b:=inpA1 1647) (by decide +kernel) n107) ball_nil))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3839 : RF1 68719476735 3839 13 3839 :=
+  cutExact1 (m:=68719476735) (n:=33294251999) (a:=3839) (b:=1775) (q:=11) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n108
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3935 : RF1 68719476735 3935 13 3935 :=
+  cutExact1 (m:=68719476735) (n:=28998108891) (a:=3935) (b:=1611) (q:=9) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n3
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n111 : BankLB1 251719695 837 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=251719695) (a:=837) (k:=6) (rq:=0) 0x7ffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n112 : BankLB1 46892318763 2657 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=46892318763) (a:=2657) (k:=6) (rq:=0) 0x7ffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n113 : BankLB1 51254587439 2917 9 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=51254587439) (a:=2917) (k:=9) (rq:=0) 0x7ffffffffffffffffffffff 0x820 0x8a2 [(251719695,7),(46892318763,7)] (by decide +kernel) (ball_cons (samePool1 (m:=251719695) (a:=inpA1 2917) (b:=inpA1 837) (by decide +kernel) n111) (ball_cons (samePool1 (m:=46892318763) (a:=inpA1 2917) (b:=inpA1 2657) (by decide +kernel) n112) ball_nil)))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n114 : BankLB1 33806217247 1893 9 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=33806217247) (a:=1893) (k:=9) (rq:=0) 0xffffffffffffffffffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n115 : BankLB1 33814343680 1900 9 :=
+  moveBank [(28,24),(19,1),(21,3),(22,0),(18,4),(20,2),(34,30),(16,12)] (by decide +kernel) n114
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n116 : BankLB1 460173312 1612 6 :=
+  moveBank [(28,24),(28,26),(19,1),(21,3),(22,0),(18,2),(16,12),(16,14)] (by decide +kernel) n111
+
+namespace B4
+abbrev f := reject1C 528347167 0xffffffffffffffffffffffff 0x820
+def l0 : List St := roots1C 528347167 1869 9 0 0xffffffffffffffffffffffff 0x820 0x8a2 [(251719695,7),(460173312,7)]
+def w1 : W := copiedW 0x1f 0xffffff 0x7007007007007007007007 0x40 0x0
+def w2 : W := copiedW 0x1f000 0xfffffffff000000 0x18018018018018018018018 0x0 0x0
+def w3 : W := copiedW 0x7c0000 0xffffff000000000000000 0xe00e00e00e00e00e00e00e0 0x1 0x0
+def w4 : W := copiedW 0x1041001 0xfff000fff 0x120120120120120120120120 0x0 0x0
+def w5 : W := copiedW 0x4104004 0xfff000000000 0x482482482482482482482482 0x40 0x0
+def w6 : W := copiedW 0x8208008 0xfff000fff000000000fff000 0x10010010010010010010010 0x0 0x0
+def w7 : W := copiedW 0x10410010 0xfff000fff000000000000 0x804804804804804804804804 0x1 0x0
+def s8 : St := ⟨0x0,0x820,[w1,w2,w3,w4,w5,w6,w7]⟩
+def l9 : List St := kidsLB 528347167 0xffffffffffffffffffffffff 0x820 8 s8
+def l10 : List St := kidsLU 528347167 0xffffffffffffffffffffffff 0x820 8 s8
+def l11 : List St := l9.take 9
+def l12 : List St := l9.drop 9
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h13 : l11.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h14 : l12.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h15 : l9.all (f 8 1) = true := splitGroup l9 9 h13 h14
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h16 : l10.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h17 : l0.all (f 9 1) = true := singletonGroup (x:=s8) (by decide +kernel) (fromKids (m:=528347167) (p:=0xffffffffffffffffffffffff) (g:=0x820) (k:=6) (nu:=1) s8 l9 l10 (by decide +kernel) rfl rfl h15 h16)
+end B4
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n117 : BankLB1 528347167 1869 9 :=
+  subRefute1From_of_rootFree1 (certifyRoots (m:=528347167) (a:=1869) (k:=9) (r:=0) 0xffffffffffffffffffffffff 0x820 0x8a2 [(251719695,7),(460173312,7)] B4.l0 (checkNodeA_mk (by decide +kernel)) rfl B4.h17 (ball_cons (samePool1 (m:=251719695) (a:=inpA1 1869) (b:=inpA1 837) (by decide +kernel) n111) (ball_cons (samePool1 (m:=460173312) (a:=inpA1 1869) (b:=inpA1 1612) (by decide +kernel) n116) ball_nil)))
+
+namespace B5
+abbrev f := reject1C 64356089915 0xffffffffffffffffffffffff 0x0
+def l0 : List St := roots1C 64356089915 3689 9 0 0xffffffffffffffffffffffff 0x0 0x0 []
+def w1 : W := copiedW 0x3b 0xfffffffff 0x3003003003003003003003 0x0 0x0
+def w2 : W := copiedW 0xec0000 0xffffff000000000 0x1c01c01c01c01c01c01c01c 0x0 0x0
+def w3 : W := copiedW 0xec0000000 0xffffff000000000000000000 0xe00e00e00e00e00e00e00e00 0x0 0x0
+def w4 : W := copiedW 0x41040001 0xfff000000000000000fff 0x24024024024024024024024 0x0 0x0
+def w5 : W := copiedW 0x208200008 0xfff000fff000fff000 0x400400400400400400400400 0x0 0x0
+def w6 : W := copiedW 0x410400010 0xfff000000fff000000000000 0x82082082082082082082082 0x0 0x0
+def w7 : W := copiedW 0x820800020 0xfff000000 0x910910910910910910910910 0x0 0x0
+def s8 : St := ⟨0x0,0x0,[w1,w2,w3,w4,w5,w6,w7]⟩
+def l9 : List St := kidsLB 64356089915 0xffffffffffffffffffffffff 0x0 8 s8
+def l10 : List St := kidsLU 64356089915 0xffffffffffffffffffffffff 0x0 8 s8
+def l11 : List St := l9.take 14
+def l12 : List St := l9.drop 14
+def l13 : List St := l11.take 7
+def l14 : List St := l11.drop 7
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h15 : l13.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h16 : l14.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h17 : l11.all (f 8 1) = true := splitGroup l11 7 h15 h16
+def l18 : List St := l12.take 8
+def l19 : List St := l12.drop 8
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h20 : l18.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h21 : l19.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h22 : l12.all (f 8 1) = true := splitGroup l12 8 h20 h21
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h23 : l9.all (f 8 1) = true := splitGroup l9 14 h17 h22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h24 : l10.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h25 : l0.all (f 9 1) = true := singletonGroup (x:=s8) (by decide +kernel) (fromKids (m:=64356089915) (p:=0xffffffffffffffffffffffff) (g:=0x0) (k:=6) (nu:=1) s8 l9 l10 (by decide +kernel) rfl rfl h23 h24)
+end B5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n118 : BankLB1 64356089915 3689 9 :=
+  subRefute1From_of_rootFree1 (certifyRoots (m:=64356089915) (a:=3689) (k:=9) (r:=0) 0xffffffffffffffffffffffff 0x0 0x0 [] B5.l0 (checkNodeA_mk (by decide +kernel)) rfl B5.h25 ball_nil)
+
+namespace B6
+abbrev f := reject1C 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820
+def l0 : List St := roots1C 68719472703 3949 12 0 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 0x228a28a2 [(51254587439,10),(33806217247,10),(33814343680,10),(528347167,10),(64356089915,10)]
+def w1 : W := copiedW 0x3f 0x1ffffffffffffff 0x1c0003800070000e0001c0003800070000e0001c000380007 0x1000 0x0
+def w2 : W := copiedW 0x3f000 0x3fffffffffffffe00000000000000 0xe0001c0003800070000e0001c0003800070000e0001c00038 0x1000000 0x0
+def w3 : W := copiedW 0xfc0000 0xfffffffffc0000000000000000000000000000 0xf0001e0003c00078000f0001e0003c00078000f0001e0003c0 0x41 0x0
+def w4 : W := copiedW 0xfc0000000 0x1fffffffff8000000000000000000000000000000000000000000 0x1e0003c00078000f0001e0003c00078000f0001e0003c00078000 0x40000 0x0
+def w5 : W := copiedW 0x41041001 0x3ffff800000000000000000000000ffffe0000000007ffff 0x110002200044000880011000220004400088001100022000440 0x0 0x0
+def w6 : W := copiedW 0x104104004 0x7ffff0000000000000000000 0x4440888811110222204444088881111022220444408888111102 0x1000000 0x0
+def w7 : W := copiedW 0x208208008 0x7ffff00001ffffc0000000000000000003ffff80000 0x8004100082001040020800410008200104002080041000820010 0x0 0x0
+def w8 : W := copiedW 0x410410010 0x1ffffc000000000ffffe00003ffff800000000000000000000000 0x801010020200404008080101002020040400808010100202004 0x1 0x0
+def w9 : W := copiedW 0x820820020 0x1ffffc000000000 0x11088221104422088441108822110442208844110882211044220 0x41040 0x0
+def s10 : St := ⟨0x0,0x20820820,[w1,w2,w3,w4,w5,w6,w7,w8,w9]⟩
+def l11 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 11 s10
+def l12 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 11 s10
+def l13 : List St := l11.take 6
+def l14 : List St := l11.drop 6
+def l15 : List St := l13.take 3
+def l16 : List St := l13.drop 3
+def l17 : List St := l15.take 1
+def l18 : List St := l15.drop 1
+def w19 : W := copiedW 0x10410403f 0x7ffff00001ffffffffffffff 0x4441c8883911072220e4441c8883911072220e4441c888391107 0x0 0x0
+def s20 : St := ⟨0x10410403f,0x20820820,[w19,w2,w3,w4,w5,w7,w8,w9]⟩
+def l21 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s20
+def l22 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s20
+def l23 : List St := l21.take 9
+def l24 : List St := l21.drop 9
+def l25 : List St := l23.take 8
+def l26 : List St := l23.drop 8
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h27 : l25.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h28 : l26.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h29 : l23.all (f 10 1) = true := splitGroup l23 8 h27 h28
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h30 : l24.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h31 : l21.all (f 10 1) = true := splitGroup l21 9 h29 h30
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h32 : l22.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h33 : l17.all (f 11 1) = true := singletonGroup (x:=s20) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=8) (nu:=1) s20 l21 l22 (by decide +kernel) rfl rfl h31 h32)
+def l34 : List St := l18.take 1
+def l35 : List St := l18.drop 1
+def w36 : W := copiedW 0x20820803f 0x7ffff00001ffffc00000000000001ffffffffffffff 0x8005d000ba00174002e8005d000ba00174002e8005d000ba0017 0x0 0x0
+def s37 : St := ⟨0x20820803f,0x20820820,[w36,w7,w2,w3,w4,w5,w6,w8,w9]⟩
+def l38 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s37
+def l39 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s37
+def l40 : List St := l38.take 7
+def l41 : List St := l38.drop 7
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h42 : l40.all (f 10 1) = true := by decide +kernel
+def l43 : List St := l41.take 3
+def l44 : List St := l41.drop 3
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h45 : l43.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h46 : l44.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h47 : l41.all (f 10 1) = true := splitGroup l41 3 h45 h46
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h48 : l38.all (f 10 1) = true := splitGroup l38 7 h42 h47
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h49 : l39.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h50 : l34.all (f 11 1) = true := singletonGroup (x:=s37) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=8) (nu:=1) s37 l38 l39 (by decide +kernel) rfl rfl h48 h49)
+def w51 : W := copiedW 0x41041003f 0x1ffffc000000000ffffe00003ffff8000000001ffffffffffffff 0x801c1003820070400e0801c1003820070400e0801c100382007 0x0 0x0
+def s52 : St := ⟨0x41041003f,0x20820820,[w51,w2,w3,w4,w5,w6,w7,w9]⟩
+def l53 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s52
+def l54 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s52
+def l55 : List St := l53.take 6
+def l56 : List St := l53.drop 6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h57 : l55.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h58 : l56.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h59 : l53.all (f 10 1) = true := splitGroup l53 6 h57 h58
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h60 : l54.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h61 : l35.all (f 11 1) = true := singletonGroup (x:=s52) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=8) (nu:=1) s52 l53 l54 (by decide +kernel) rfl rfl h59 h60)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h62 : l18.all (f 11 1) = true := splitGroup l18 1 h50 h61
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h63 : l15.all (f 11 1) = true := splitGroup l15 1 h33 h62
+def l64 : List St := l16.take 2
+def l65 : List St := l16.drop 2
+def l66 : List St := l64.take 1
+def l67 : List St := l64.drop 1
+def w68 : W := copiedW 0x82083f020 0x3ffffffffffffffffffc000000000 0x1108e2211c4423888471108e2211c4423888471108e2211c44238 0x0 0x0
+def s69 : St := ⟨0x82083f020,0x20820820,[w68,w1,w3,w4,w5,w6,w7,w8]⟩
+def l70 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s69
+def l71 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s69
+def l72 : List St := l70.take 2
+def l73 : List St := l70.drop 2
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h74 : l72.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h75 : l73.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h76 : l70.all (f 10 1) = true := splitGroup l70 2 h74 h75
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h77 : l71.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h78 : l66.all (f 11 1) = true := singletonGroup (x:=s69) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=8) (nu:=1) s69 l70 l71 (by decide +kernel) rfl rfl h76 h77)
+def w79 : W := copiedW 0x41fc1001 0x3ffff80000fffffffffc000000000ffffe0000000007ffff 0x1f0003e0007c000f8001f0003e0007c000f8001f0003e0007c0 0x0 0x0
+def s80 : St := ⟨0x41fc1001,0x20820820,[w79,w1,w2,w4,w6,w7,w8,w9]⟩
+def l81 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s80
+def l82 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s80
+def l83 : List St := l81.take 6
+def l84 : List St := l81.drop 6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h85 : l83.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h86 : l84.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h87 : l81.all (f 10 1) = true := splitGroup l81 6 h85 h86
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h88 : l82.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h89 : l67.all (f 11 1) = true := singletonGroup (x:=s80) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=8) (nu:=1) s80 l81 l82 (by decide +kernel) rfl rfl h87 h88)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h90 : l64.all (f 11 1) = true := splitGroup l64 1 h78 h89
+def s91 : St := ⟨0x41fc1001,0x20820820,[w79,w5,w1,w2,w4,w6,w7,w8,w9]⟩
+def l92 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s91
+def l93 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s91
+def l94 : List St := l92.take 12
+def l95 : List St := l92.drop 12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h96 : l94.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h97 : l95.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h98 : l92.all (f 10 1) = true := splitGroup l92 12 h96 h97
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h99 : l93.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h100 : l65.all (f 11 1) = true := singletonGroup (x:=s91) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=8) (nu:=1) s91 l92 l93 (by decide +kernel) rfl rfl h98 h99)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h101 : l16.all (f 11 1) = true := splitGroup l16 2 h90 h100
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h102 : l13.all (f 11 1) = true := splitGroup l13 3 h63 h101
+def l103 : List St := l14.take 6
+def l104 : List St := l14.drop 6
+def l105 : List St := l103.take 2
+def l106 : List St := l103.drop 2
+def l107 : List St := l105.take 1
+def l108 : List St := l105.drop 1
+def w109 : W := copiedW 0x104fc4004 0xfffffffffc00007ffff0000000000000000000 0x44f0889e1113c22278444f0889e1113c22278444f0889e1113c2 0x0 0x0
+def s110 : St := ⟨0x104fc4004,0x20820820,[w109,w1,w2,w4,w5,w7,w8,w9]⟩
+def l111 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s110
+def l112 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s110
+def l113 : List St := l111.take 10
+def l114 : List St := l111.drop 10
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h115 : l113.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h116 : l114.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h117 : l111.all (f 10 1) = true := splitGroup l111 10 h115 h116
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h118 : l112.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h119 : l107.all (f 11 1) = true := singletonGroup (x:=s110) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=8) (nu:=1) s110 l111 l112 (by decide +kernel) rfl rfl h117 h118)
+def w120 : W := copiedW 0x208fc8008 0x7fffffffffffffc0000000000000000003ffff80000 0x80f4101e8203d0407a080f4101e8203d0407a080f4101e8203d0 0x0 0x0
+def s121 : St := ⟨0x208fc8008,0x20820820,[w120,w7,w1,w2,w4,w5,w6,w8,w9]⟩
+def l122 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s121
+def l123 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s121
+def l124 : List St := l122.take 10
+def l125 : List St := l122.drop 10
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h126 : l124.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h127 : l125.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h128 : l122.all (f 10 1) = true := splitGroup l122 10 h126 h127
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h129 : l123.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h130 : l108.all (f 11 1) = true := singletonGroup (x:=s121) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=8) (nu:=1) s121 l122 l123 (by decide +kernel) rfl rfl h128 h129)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h131 : l105.all (f 11 1) = true := splitGroup l105 1 h119 h130
+def l132 : List St := l106.take 3
+def l133 : List St := l106.drop 3
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h134 : l132.all (f 11 1) = true := by decide +kernel
+def w135 : W := copiedW 0x145145005 0x3ffff80000000000000000007ffffffffe0000000007ffff 0x455088aa11154222a84455088aa11154222a84455088aa111542 0x0 0x0
+def s136 : St := ⟨0x145145005,0x20820820,[w135,w5,w1,w2,w3,w4,w7,w8,w9]⟩
+def l137 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s136
+def l138 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s136
+def l139 : List St := l137.take 13
+def l140 : List St := l137.drop 13
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h141 : l139.all (f 10 1) = true := by decide +kernel
+def l142 : List St := l140.take 2
+def l143 : List St := l140.drop 2
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h144 : l142.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h145 : l143.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h146 : l140.all (f 10 1) = true := splitGroup l140 2 h144 h145
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h147 : l137.all (f 10 1) = true := splitGroup l137 13 h141 h146
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h148 : l138.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h149 : l133.all (f 11 1) = true := singletonGroup (x:=s136) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=8) (nu:=1) s136 l137 l138 (by decide +kernel) rfl rfl h147 h148)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h150 : l106.all (f 11 1) = true := splitGroup l106 3 h134 h149
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h151 : l103.all (f 11 1) = true := splitGroup l103 2 h131 h150
+def l152 : List St := l104.take 3
+def l153 : List St := l104.drop 3
+def l154 : List St := l152.take 1
+def l155 : List St := l152.drop 1
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h156 : l154.all (f 11 1) = true := by decide +kernel
+def l157 : List St := l155.take 1
+def l158 : List St := l155.drop 1
+def w159 : W := copiedW 0x249249009 0x3fffffffff00001ffffc000000000ffffe00003fffffffff 0x81141022820450408a081141022820450408a081141022820450 0x0 0x0
+def s160 : St := ⟨0x249249009,0x20820820,[w159,w7,w1,w2,w3,w4,w6,w8,w9]⟩
+def l161 : List St := kidsLB 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s160
+def l162 : List St := kidsLU 68719472703 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 10 s160
+def l163 : List St := l161.take 6
+def l164 : List St := l161.drop 6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h165 : l163.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h166 : l164.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h167 : l161.all (f 10 1) = true := splitGroup l161 6 h165 h166
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h168 : l162.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h169 : l157.all (f 11 1) = true := singletonGroup (x:=s160) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=8) (nu:=1) s160 l161 l162 (by decide +kernel) rfl rfl h167 h168)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h170 : l158.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h171 : l155.all (f 11 1) = true := splitGroup l155 1 h169 h170
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h172 : l152.all (f 11 1) = true := splitGroup l152 1 h156 h171
+def l173 : List St := l153.take 3
+def l174 : List St := l153.drop 3
+def l175 : List St := l173.take 2
+def l176 : List St := l173.drop 2
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h177 : l175.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h178 : l176.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h179 : l173.all (f 11 1) = true := splitGroup l173 2 h177 h178
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h180 : l174.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h181 : l153.all (f 11 1) = true := splitGroup l153 3 h179 h180
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h182 : l104.all (f 11 1) = true := splitGroup l104 3 h172 h181
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h183 : l14.all (f 11 1) = true := splitGroup l14 6 h151 h182
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h184 : l11.all (f 11 1) = true := splitGroup l11 6 h102 h183
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h185 : l12.all (f 11 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h186 : l0.all (f 12 1) = true := singletonGroup (x:=s10) (by decide +kernel) (fromKids (m:=68719472703) (p:=0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff) (g:=0x20820820) (k:=9) (nu:=1) s10 l11 l12 (by decide +kernel) rfl rfl h184 h185)
+end B6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n119 : BankLB1 68719472703 3949 12 :=
+  subRefute1From_of_rootFree1 (certifyRoots (m:=68719472703) (a:=3949) (k:=12) (r:=0) 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffff 0x20820820 0x228a28a2 [(51254587439,10),(33806217247,10),(33814343680,10),(528347167,10),(64356089915,10)] B6.l0 (checkNodeA_mk (by decide +kernel)) rfl B6.h186 (ball_cons (samePool1 (m:=51254587439) (a:=inpA1 3949) (b:=inpA1 2917) (by decide +kernel) n113) (ball_cons (samePool1 (m:=33806217247) (a:=inpA1 3949) (b:=inpA1 1893) (by decide +kernel) n114) (ball_cons (samePool1 (m:=33814343680) (a:=inpA1 3949) (b:=inpA1 1900) (by decide +kernel) n115) (ball_cons (samePool1 (m:=528347167) (a:=inpA1 3949) (b:=inpA1 1869) (by decide +kernel) n117) (ball_cons (samePool1 (m:=64356089915) (a:=inpA1 3949) (b:=inpA1 3689) (by decide +kernel) n118) ball_nil))))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3951 : RF1 68719476735 3951 13 3951 :=
+  cutExact1 (m:=68719476735) (n:=68719472703) (a:=3951) (b:=3949) (q:=12) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n119
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n121 : BankLB1 7188507 1605 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=7188507) (a:=1605) (k:=7) (rq:=0) 0xfffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n122 : BankLB1 7989120 1798 7 :=
+  moveBank [(20,18),(7,1),(9,3),(10,4),(8,0),(14,12)] (by decide +kernel) n121
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n123 : BankLB1 6125015 1351 8 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=6125015) (a:=1351) (k:=8) (rq:=0) 0xfffffffffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n124 : BankLB1 6030807 1347 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=6030807) (a:=1347) (k:=6) (rq:=0) 0x7ffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n125 : BankLB1 3993615 837 6 :=
+  moveBank [(19,25),(21,27),(18,24),(20,26)] (by decide +kernel) n111
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n126 : BankLB1 8255455 1863 10 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=8255455) (a:=1863) (k:=10) (rq:=0) 0x7ffffffffffffffffffffffff 0x20820820 0x238e18a2 [(7188507,8),(7989120,8),(6125015,9),(6030807,7),(3993615,7)] (by decide +kernel) (ball_cons (samePool1 (m:=7188507) (a:=inpA1 1863) (b:=inpA1 1605) (by decide +kernel) n121) (ball_cons (samePool1 (m:=7989120) (a:=inpA1 1863) (b:=inpA1 1798) (by decide +kernel) n122) (ball_cons (samePool1 (m:=6125015) (a:=inpA1 1863) (b:=inpA1 1351) (by decide +kernel) n123) (ball_cons (samePool1 (m:=6030807) (a:=inpA1 1863) (b:=inpA1 1347) (by decide +kernel) n124) (ball_cons (samePool1 (m:=3993615) (a:=inpA1 1863) (b:=inpA1 837) (by decide +kernel) n125) ball_nil))))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n127 : BankLB1 16777215 3911 11 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=16777215) (a:=3911) (k:=11) (rq:=0) 0x7fffffffffffffffffffffffffffffffffff 0x20 0x20 [(8255455,11)] (by decide +kernel) (ball_cons (samePool1 (m:=8255455) (a:=inpA1 3911) (b:=inpA1 1863) (by decide +kernel) n126) ball_nil))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3959 : RF1 68719476735 3959 13 3959 :=
+  cutExact1 (m:=68719476735) (n:=16777215) (a:=3959) (b:=3911) (q:=11) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n127
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n129 : BankLB1 7190235 1611 9 :=
+  moveBank [(13,31),(12,30),(16,34),(15,33)] (by decide +kernel) n3
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3963 : RF1 68719476735 3963 13 3963 :=
+  cutExact1 (m:=68719476735) (n:=7190235) (a:=3963) (b:=1611) (q:=9) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n129
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n131 : BankLB1 16106189775 869 9 :=
+  moveBank [(7,31),(13,19),(9,30),(3,0),(15,18),(33,6),(8,34),(2,4),(14,22),(32,10),(12,21)] (by decide +kernel) n3
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3965 : RF1 68719476735 3965 13 3965 :=
+  cutExact1 (m:=68719476735) (n:=16106189775) (a:=3965) (b:=869) (q:=9) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n131
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n133 : BankLB1 162279 2374 7 :=
+  moveBank [(1,19),(0,21),(5,22),(2,18),(13,1),(12,3),(17,4),(14,0),(7,13),(6,15),(11,16),(8,12)] (by decide +kernel) n121
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n134 : BankLB1 13578291 3148 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=13578291) (a:=3148) (k:=7) (rq:=0) 0x7ffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n135 : BankLB1 6125015 1358 8 :=
+  moveBank [(1,19),(7,1),(0,22),(12,16),(6,4),(18,10),(2,18),(14,12),(8,0),(20,6)] (by decide +kernel) n123
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n136 : BankLB1 14421495 3402 8 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=14421495) (a:=3402) (k:=8) (rq:=0) 0x3ffffffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n137 : BankLB1 14646775 3406 10 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=14646775) (a:=3406) (k:=10) (rq:=0) 0xffffffffffffffffffffffff 0x820820 0x8618a2 [(162279,8),(13578291,8),(6125015,9),(14421495,9)] (by decide +kernel) (ball_cons (samePool1 (m:=162279) (a:=inpA1 3406) (b:=inpA1 2374) (by decide +kernel) n133) (ball_cons (samePool1 (m:=13578291) (a:=inpA1 3406) (b:=inpA1 3148) (by decide +kernel) n134) (ball_cons (samePool1 (m:=6125015) (a:=inpA1 3406) (b:=inpA1 1358) (by decide +kernel) n135) (ball_cons (samePool1 (m:=14421495) (a:=inpA1 3406) (b:=inpA1 3402) (by decide +kernel) n136) ball_nil)))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n138 : BankLB1 16777215 3918 11 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=16777215) (a:=3918) (k:=11) (rq:=0) 0x7fffffffffffffffffffffffffffffffffff 0x20 0x20 [(14646775,11)] (by decide +kernel) (ball_cons (samePool1 (m:=14646775) (a:=inpA1 3918) (b:=inpA1 3406) (by decide +kernel) n137) ball_nil))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3966 : RF1 68719476735 3966 13 3966 :=
+  cutExact1 (m:=68719476735) (n:=16777215) (a:=3966) (b:=3918) (q:=11) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n138
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n140 : BankLB1 62415 839 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=62415) (a:=839) (k:=6) (rq:=0) 0xfffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n141 : BankLB1 7188507 1613 6 :=
+  moveBank [(1,13),(0,12),(3,14),(4,15),(4,2),(16,3),(19,7),(18,6),(21,8),(22,9)] (by decide +kernel) n140
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n142 : BankLB1 7989120 1806 6 :=
+  moveBank [(7,13),(8,12),(9,14),(10,15),(7,1),(9,0),(10,2),(16,3),(19,7),(20,6),(21,8),(22,9)] (by decide +kernel) n140
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n143 : BankLB1 3993615 845 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=3993615) (a:=845) (k:=6) (rq:=0) 0x7ffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n144 : BankLB1 112347 1607 6 :=
+  moveBank [(7,19),(9,21),(6,18),(10,20),(4,2),(16,14)] (by decide +kernel) n143
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n145 : BankLB1 124830 1799 6 :=
+  moveBank [(1,19),(3,21),(2,18),(4,20),(7,1),(9,3),(8,0),(10,2),(14,12),(16,14)] (by decide +kernel) n143
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n146 : BankLB1 3994560 846 6 :=
+  moveBank [(20,18),(7,1),(9,3),(8,0),(6,2),(14,12)] (by decide +kernel) n143
+
+namespace B7
+abbrev f := reject1C 8255455 0x7ffffffffffffffffffffffff 0x20820820820
+def l0 : List St := roots1C 8255455 1871 10 0 0x7ffffffffffffffffffffffff 0x20820820820 0x238e38e38e3 [(62415,7),(7188507,7),(7989120,7),(112347,7),(124830,7),(3993615,7),(3994560,7)]
+def l1 : List St := l0.take 4
+def l2 : List St := l0.drop 4
+def l3 : List St := l1.take 2
+def l4 : List St := l1.drop 2
+def l5 : List St := l3.take 1
+def l6 : List St := l3.drop 1
+def w7 : W := copiedW 0x1f 0x3fffff 0x700e01c0380700e01c03807 0x1000001000 0x0
+def w8 : W := copiedW 0x7c0 0xfffffc00000 0x380700e01c0380700e01c038 0x40000040 0x0
+def w9 : W := copiedW 0x1f000 0x1ffffffff00000000000 0xc0180300600c0180300600c0 0x0 0x0
+def w10 : W := copiedW 0x41041 0x7ff000000007ff 0x1082104208410821042084108 0x1001000 0x0
+def w11 : W := copiedW 0x104104 0x3ff800001ffc00000 0x40280500a0140280500a01402 0x40040 0x0
+def w12 : W := copiedW 0x208208 0xffe00000000ffe003ff800 0x801002004008010020040080 0x0 0x0
+def w13 : W := copiedW 0x410410 0x7ff001ffc0000000000000000 0x240480901202404809012024 0x1040000001 0x0
+def s14 : St := ⟨0x0,0x218628a1862,[w7,w8,w9,w10,w11,w12,w13]⟩
+def l15 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 9 s14
+def l16 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 9 s14
+def l17 : List St := l15.take 16
+def l18 : List St := l15.drop 16
+def l19 : List St := l17.take 7
+def l20 : List St := l17.drop 7
+def l21 : List St := l19.take 6
+def l22 : List St := l19.drop 6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h23 : l21.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h24 : l22.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h25 : l19.all (f 9 1) = true := splitGroup l19 6 h23 h24
+def l26 : List St := l20.take 4
+def l27 : List St := l20.drop 4
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h28 : l26.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h29 : l27.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h30 : l20.all (f 9 1) = true := splitGroup l20 4 h28 h29
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h31 : l17.all (f 9 1) = true := splitGroup l17 7 h25 h30
+def l32 : List St := l18.take 4
+def l33 : List St := l18.drop 4
+def l34 : List St := l32.take 1
+def l35 : List St := l32.drop 1
+def w36 : W := copiedW 0x417c1 0x7fffffffc007ff 0x1382704e09c1382704e09c138 0x0 0x0
+def s37 : St := ⟨0x417c1,0x218628a1862,[w36,w7,w9,w11,w12,w13]⟩
+def l38 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s37
+def l39 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s37
+def l40 : List St := l38.take 11
+def l41 : List St := l38.drop 11
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h42 : l40.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h43 : l41.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h44 : l38.all (f 8 1) = true := splitGroup l38 11 h42 h43
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h45 : l39.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h46 : l34.all (f 9 1) = true := singletonGroup (x:=s37) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=6) (nu:=1) s37 l38 l39 (by decide +kernel) rfl rfl h44 h45)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h47 : l35.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h48 : l32.all (f 9 1) = true := splitGroup l32 1 h46 h47
+def l49 : List St := l33.take 13
+def l50 : List St := l33.drop 13
+def l51 : List St := l49.take 6
+def l52 : List St := l49.drop 6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h53 : l51.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h54 : l52.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h55 : l49.all (f 9 1) = true := splitGroup l49 6 h53 h54
+def l56 : List St := l50.take 4
+def l57 : List St := l50.drop 4
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h58 : l56.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h59 : l57.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h60 : l50.all (f 9 1) = true := splitGroup l50 4 h58 h59
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h61 : l33.all (f 9 1) = true := splitGroup l33 13 h55 h60
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h62 : l18.all (f 9 1) = true := splitGroup l18 4 h48 h61
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h63 : l15.all (f 9 1) = true := splitGroup l15 16 h31 h62
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h64 : l16.all (f 9 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h65 : l5.all (f 10 1) = true := singletonGroup (x:=s14) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=7) (nu:=1) s14 l15 l16 (by decide +kernel) rfl rfl h63 h64)
+def w66 : W := copiedW 0x7c0000 0x7ffffe0000000000000000000 0x700e01c0380700e01c0380700 0x1040001 0x0
+def s67 : St := ⟨0x0,0x21861861861,[w7,w8,w66,w10,w11,w12,w13]⟩
+def l68 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 9 s67
+def l69 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 9 s67
+def l70 : List St := l68.take 16
+def l71 : List St := l68.drop 16
+def l72 : List St := l70.take 7
+def l73 : List St := l70.drop 7
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h74 : l72.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h75 : l73.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h76 : l70.all (f 9 1) = true := splitGroup l70 7 h74 h75
+def l77 : List St := l71.take 11
+def l78 : List St := l71.drop 11
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h79 : l77.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h80 : l78.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h81 : l71.all (f 9 1) = true := splitGroup l71 11 h79 h80
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h82 : l68.all (f 9 1) = true := splitGroup l68 16 h76 h81
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h83 : l69.all (f 9 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h84 : l6.all (f 10 1) = true := singletonGroup (x:=s67) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=7) (nu:=1) s67 l68 l69 (by decide +kernel) rfl rfl h82 h83)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h85 : l3.all (f 10 1) = true := splitGroup l3 1 h65 h84
+def l86 : List St := l4.take 1
+def l87 : List St := l4.drop 1
+def s88 : St := ⟨0x0,0x218a18618a1,[w7,w9,w66,w10,w11,w12,w13]⟩
+def l89 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 9 s88
+def l90 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 9 s88
+def l91 : List St := l89.take 20
+def l92 : List St := l89.drop 20
+def l93 : List St := l91.take 9
+def l94 : List St := l91.drop 9
+def l95 : List St := l93.take 6
+def l96 : List St := l93.drop 6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h97 : l95.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h98 : l96.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h99 : l93.all (f 9 1) = true := splitGroup l93 6 h97 h98
+def l100 : List St := l94.take 4
+def l101 : List St := l94.drop 4
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h102 : l100.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h103 : l101.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h104 : l94.all (f 9 1) = true := splitGroup l94 4 h102 h103
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h105 : l91.all (f 9 1) = true := splitGroup l91 9 h99 h104
+def l106 : List St := l92.take 13
+def l107 : List St := l92.drop 13
+def l108 : List St := l106.take 9
+def l109 : List St := l106.drop 9
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h110 : l108.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h111 : l109.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h112 : l106.all (f 9 1) = true := splitGroup l106 9 h110 h111
+def l113 : List St := l107.take 6
+def l114 : List St := l107.drop 6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h115 : l113.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h116 : l114.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h117 : l107.all (f 9 1) = true := splitGroup l107 6 h115 h116
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h118 : l92.all (f 9 1) = true := splitGroup l92 13 h112 h117
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h119 : l89.all (f 9 1) = true := splitGroup l89 20 h105 h118
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h120 : l90.all (f 9 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h121 : l86.all (f 10 1) = true := singletonGroup (x:=s88) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=7) (nu:=1) s88 l89 l90 (by decide +kernel) rfl rfl h119 h120)
+def s122 : St := ⟨0x0,0x22861862861,[w8,w9,w66,w10,w11,w12,w13]⟩
+def l123 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 9 s122
+def l124 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 9 s122
+def l125 : List St := l123.take 20
+def l126 : List St := l123.drop 20
+def l127 : List St := l125.take 9
+def l128 : List St := l125.drop 9
+def l129 : List St := l127.take 6
+def l130 : List St := l127.drop 6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h131 : l129.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h132 : l130.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h133 : l127.all (f 9 1) = true := splitGroup l127 6 h131 h132
+def l134 : List St := l128.take 4
+def l135 : List St := l128.drop 4
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h136 : l134.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h137 : l135.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h138 : l128.all (f 9 1) = true := splitGroup l128 4 h136 h137
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h139 : l125.all (f 9 1) = true := splitGroup l125 9 h133 h138
+def l140 : List St := l126.take 14
+def l141 : List St := l126.drop 14
+def l142 : List St := l140.take 10
+def l143 : List St := l140.drop 10
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h144 : l142.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h145 : l143.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h146 : l140.all (f 9 1) = true := splitGroup l140 10 h144 h145
+def l147 : List St := l141.take 6
+def l148 : List St := l141.drop 6
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h149 : l147.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h150 : l148.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h151 : l141.all (f 9 1) = true := splitGroup l141 6 h149 h150
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h152 : l126.all (f 9 1) = true := splitGroup l126 14 h146 h151
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h153 : l123.all (f 9 1) = true := splitGroup l123 20 h139 h152
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h154 : l124.all (f 9 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h155 : l87.all (f 10 1) = true := singletonGroup (x:=s122) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=7) (nu:=1) s122 l123 l124 (by decide +kernel) rfl rfl h153 h154)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h156 : l4.all (f 10 1) = true := splitGroup l4 1 h121 h155
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h157 : l1.all (f 10 1) = true := splitGroup l1 2 h85 h156
+def s158 : St := ⟨0x0,0x21861861861,[w7,w8,w9,w66,w10,w11,w12,w13]⟩
+def l159 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 9 s158
+def l160 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 9 s158
+def l161 : List St := l159.take 27
+def l162 : List St := l159.drop 27
+def l163 : List St := l161.take 18
+def l164 : List St := l161.drop 18
+def l165 : List St := l163.take 11
+def l166 : List St := l163.drop 11
+def l167 : List St := l165.take 10
+def l168 : List St := l165.drop 10
+def l169 : List St := l167.take 4
+def l170 : List St := l167.drop 4
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h171 : l169.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h172 : l170.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h173 : l167.all (f 9 1) = true := splitGroup l167 4 h171 h172
+def w174 : W := copiedW 0x10411f 0x3ff800001ffffffff 0x40780f01e03c0780f01e03c07 0x0 0x0
+def s175 : St := ⟨0x10411f,0x21861861861,[w174,w8,w9,w66,w10,w12,w13]⟩
+def l176 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s175
+def l177 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s175
+def l178 : List St := l176.take 27
+def l179 : List St := l176.drop 27
+def l180 : List St := l178.take 11
+def l181 : List St := l178.drop 11
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h182 : l180.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h183 : l181.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h184 : l178.all (f 8 1) = true := splitGroup l178 11 h182 h183
+def l185 : List St := l179.take 1
+def l186 : List St := l179.drop 1
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h187 : l185.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h188 : l186.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h189 : l179.all (f 8 1) = true := splitGroup l179 1 h187 h188
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h190 : l176.all (f 8 1) = true := splitGroup l176 27 h184 h189
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h191 : l177.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h192 : l168.all (f 9 1) = true := singletonGroup (x:=s175) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=6) (nu:=1) s175 l176 l177 (by decide +kernel) rfl rfl h190 h191)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h193 : l165.all (f 9 1) = true := splitGroup l165 10 h173 h192
+def l194 : List St := l166.take 2
+def l195 : List St := l166.drop 2
+def l196 : List St := l194.take 1
+def l197 : List St := l194.drop 1
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h198 : l196.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h199 : l197.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h200 : l194.all (f 9 1) = true := splitGroup l194 1 h198 h199
+def l201 : List St := l195.take 4
+def l202 : List St := l195.drop 4
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h203 : l201.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h204 : l202.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h205 : l195.all (f 9 1) = true := splitGroup l195 4 h203 h204
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h206 : l166.all (f 9 1) = true := splitGroup l166 2 h200 h205
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h207 : l163.all (f 9 1) = true := splitGroup l163 11 h193 h206
+def l208 : List St := l164.take 8
+def l209 : List St := l164.drop 8
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h210 : l208.all (f 9 1) = true := by decide +kernel
+def s211 : St := ⟨0x417c1,0x21861861861,[w36,w7,w9,w66,w11,w12,w13]⟩
+def l212 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s211
+def l213 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s211
+def l214 : List St := l212.take 21
+def l215 : List St := l212.drop 21
+def l216 : List St := l214.take 20
+def l217 : List St := l214.drop 20
+def l218 : List St := l216.take 5
+def l219 : List St := l216.drop 5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h220 : l218.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h221 : l219.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h222 : l216.all (f 8 1) = true := splitGroup l216 5 h220 h221
+def s223 : St := ⟨0x10411f,0x21861861861,[w174,w36,w9,w66,w12,w13]⟩
+def l224 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 7 s223
+def l225 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 7 s223
+def l226 : List St := l224.take 25
+def l227 : List St := l224.drop 25
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h228 : l226.all (f 7 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h229 : l227.all (f 7 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h230 : l224.all (f 7 1) = true := splitGroup l224 25 h228 h229
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h231 : l225.all (f 7 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h232 : l217.all (f 8 1) = true := singletonGroup (x:=s223) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=5) (nu:=1) s223 l224 l225 (by decide +kernel) rfl rfl h230 h231)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h233 : l214.all (f 8 1) = true := splitGroup l214 20 h222 h232
+def l234 : List St := l215.take 12
+def l235 : List St := l215.drop 12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h236 : l234.all (f 8 1) = true := by decide +kernel
+def l237 : List St := l235.take 1
+def l238 : List St := l235.drop 1
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h239 : l237.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h240 : l238.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h241 : l235.all (f 8 1) = true := splitGroup l235 1 h239 h240
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h242 : l215.all (f 8 1) = true := splitGroup l215 12 h236 h241
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h243 : l212.all (f 8 1) = true := splitGroup l212 21 h233 h242
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h244 : l213.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h245 : l209.all (f 9 1) = true := singletonGroup (x:=s211) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=6) (nu:=1) s211 l212 l213 (by decide +kernel) rfl rfl h243 h244)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h246 : l164.all (f 9 1) = true := splitGroup l164 8 h210 h245
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h247 : l161.all (f 9 1) = true := splitGroup l161 18 h207 h246
+def l248 : List St := l162.take 19
+def l249 : List St := l162.drop 19
+def l250 : List St := l248.take 4
+def l251 : List St := l248.drop 4
+def l252 : List St := l250.take 1
+def l253 : List St := l250.drop 1
+def s254 : St := ⟨0x417c1,0x21821861821,[w36,w8,w7,w9,w66,w11,w12,w13]⟩
+def l255 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s254
+def l256 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s254
+def l257 : List St := l255.take 17
+def l258 : List St := l255.drop 17
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h259 : l257.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h260 : l258.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h261 : l255.all (f 8 1) = true := splitGroup l255 17 h259 h260
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h262 : l256.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h263 : l252.all (f 9 1) = true := singletonGroup (x:=s254) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=6) (nu:=1) s254 l255 l256 (by decide +kernel) rfl rfl h261 h262)
+def l264 : List St := l253.take 1
+def l265 : List St := l253.drop 1
+def s266 : St := ⟨0x417c1,0x21860860861,[w36,w10,w7,w9,w66,w11,w12,w13]⟩
+def l267 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s266
+def l268 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s266
+def l269 : List St := l267.take 16
+def l270 : List St := l267.drop 16
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h271 : l269.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h272 : l270.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h273 : l267.all (f 8 1) = true := splitGroup l267 16 h271 h272
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h274 : l268.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h275 : l264.all (f 9 1) = true := singletonGroup (x:=s266) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=6) (nu:=1) s266 l267 l268 (by decide +kernel) rfl rfl h273 h274)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h276 : l265.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h277 : l253.all (f 9 1) = true := splitGroup l253 1 h275 h276
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h278 : l250.all (f 9 1) = true := splitGroup l250 1 h263 h277
+def l279 : List St := l251.take 5
+def l280 : List St := l251.drop 5
+def l281 : List St := l279.take 3
+def l282 : List St := l279.drop 3
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h283 : l281.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h284 : l282.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h285 : l279.all (f 9 1) = true := splitGroup l279 3 h283 h284
+def l286 : List St := l280.take 7
+def l287 : List St := l280.drop 7
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h288 : l286.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h289 : l287.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h290 : l280.all (f 9 1) = true := splitGroup l280 7 h288 h289
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h291 : l251.all (f 9 1) = true := splitGroup l251 5 h285 h290
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h292 : l248.all (f 9 1) = true := splitGroup l248 4 h278 h291
+def l293 : List St := l249.take 2
+def l294 : List St := l249.drop 2
+def l295 : List St := l293.take 1
+def l296 : List St := l293.drop 1
+def w297 : W := copiedW 0x21f208 0xfffffffffffffe003ff800 0xc0180300600c0180300600c0 0x0 0x0
+def s298 : St := ⟨0x21f208,0x21861861861,[w297,w7,w8,w66,w10,w11,w13]⟩
+def l299 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s298
+def l300 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s298
+def l301 : List St := l299.take 18
+def l302 : List St := l299.drop 18
+def l303 : List St := l301.take 15
+def l304 : List St := l301.drop 15
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h305 : l303.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h306 : l304.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h307 : l301.all (f 8 1) = true := splitGroup l301 15 h305 h306
+def l308 : List St := l302.take 5
+def l309 : List St := l302.drop 5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h310 : l308.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h311 : l309.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h312 : l302.all (f 8 1) = true := splitGroup l302 5 h310 h311
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h313 : l299.all (f 8 1) = true := splitGroup l299 18 h307 h312
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h314 : l300.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h315 : l295.all (f 9 1) = true := singletonGroup (x:=s298) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=6) (nu:=1) s298 l299 l300 (by decide +kernel) rfl rfl h313 h314)
+def s316 : St := ⟨0x21f208,0x21861861861,[w297,w9,w7,w8,w66,w10,w11,w13]⟩
+def l317 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s316
+def l318 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s316
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h319 : l317.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h320 : l318.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h321 : l296.all (f 9 1) = true := singletonGroup (x:=s316) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=6) (nu:=1) s316 l317 l318 (by decide +kernel) rfl rfl h319 h320)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h322 : l293.all (f 9 1) = true := splitGroup l293 1 h315 h321
+def l323 : List St := l294.take 5
+def l324 : List St := l294.drop 5
+def l325 : List St := l323.take 1
+def l326 : List St := l323.drop 1
+def s327 : St := ⟨0x21f208,0x21861861861,[w297,w12,w7,w8,w66,w10,w11,w13]⟩
+def l328 : List St := kidsLB 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s327
+def l329 : List St := kidsLU 8255455 0x7ffffffffffffffffffffffff 0x20820820820 8 s327
+def l330 : List St := l328.take 20
+def l331 : List St := l328.drop 20
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h332 : l330.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h333 : l331.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h334 : l328.all (f 8 1) = true := splitGroup l328 20 h332 h333
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h335 : l329.all (f 8 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h336 : l325.all (f 9 1) = true := singletonGroup (x:=s327) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=6) (nu:=1) s327 l328 l329 (by decide +kernel) rfl rfl h334 h335)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h337 : l326.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h338 : l323.all (f 9 1) = true := splitGroup l323 1 h336 h337
+def l339 : List St := l324.take 12
+def l340 : List St := l324.drop 12
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h341 : l339.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h342 : l340.all (f 9 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h343 : l324.all (f 9 1) = true := splitGroup l324 12 h341 h342
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h344 : l294.all (f 9 1) = true := splitGroup l294 5 h338 h343
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h345 : l249.all (f 9 1) = true := splitGroup l249 2 h322 h344
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h346 : l162.all (f 9 1) = true := splitGroup l162 19 h292 h345
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h347 : l159.all (f 9 1) = true := splitGroup l159 27 h247 h346
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h348 : l160.all (f 9 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h349 : l2.all (f 10 1) = true := singletonGroup (x:=s158) (by decide +kernel) (fromKids (m:=8255455) (p:=0x7ffffffffffffffffffffffff) (g:=0x20820820820) (k:=7) (nu:=1) s158 l159 l160 (by decide +kernel) rfl rfl h347 h348)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h350 : l0.all (f 10 1) = true := splitGroup l0 4 h157 h349
+end B7
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n147 : BankLB1 8255455 1871 10 :=
+  subRefute1From_of_rootFree1 (certifyRoots (m:=8255455) (a:=1871) (k:=10) (r:=0) 0x7ffffffffffffffffffffffff 0x20820820820 0x238e38e38e3 [(62415,7),(7188507,7),(7989120,7),(112347,7),(124830,7),(3993615,7),(3994560,7)] B7.l0 (checkNodeA_mk (by decide +kernel)) rfl B7.h350 (ball_cons (samePool1 (m:=62415) (a:=inpA1 1871) (b:=inpA1 839) (by decide +kernel) n140) (ball_cons (samePool1 (m:=7188507) (a:=inpA1 1871) (b:=inpA1 1613) (by decide +kernel) n141) (ball_cons (samePool1 (m:=7989120) (a:=inpA1 1871) (b:=inpA1 1806) (by decide +kernel) n142) (ball_cons (samePool1 (m:=112347) (a:=inpA1 1871) (b:=inpA1 1607) (by decide +kernel) n144) (ball_cons (samePool1 (m:=124830) (a:=inpA1 1871) (b:=inpA1 1799) (by decide +kernel) n145) (ball_cons (samePool1 (m:=3993615) (a:=inpA1 1871) (b:=inpA1 845) (by decide +kernel) n143) (ball_cons (samePool1 (m:=3994560) (a:=inpA1 1871) (b:=inpA1 846) (by decide +kernel) n146) ball_nil))))))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3967 : RF1 68719476735 3967 13 3967 :=
+  cutExact1 (m:=68719476735) (n:=8255455) (a:=3967) (b:=1871) (q:=10) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n147
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n149 : BankLB1 26850099225 1545 7 :=
+  moveBank [(30,0),(34,3),(33,2),(30,12),(4,15),(34,14),(18,6),(22,9),(21,8)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top3999 : RF1 68719476735 3999 13 3999 :=
+  cutExact1 (m:=68719476735) (n:=26850099225) (a:=3999) (b:=1545) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n149
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4015 : RF1 68719476735 4015 13 4015 :=
+  cutExact1 (m:=68719476735) (n:=14176800781) (a:=4015) (b:=805) (q:=8) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n39
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n152 : BankLB1 5506389 1283 7 :=
+  moveBank [(18,2),(22,0),(20,4),(22,8),(20,6),(18,10)] (by decide +kernel) n46
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4023 : RF1 68719476735 4023 13 4023 :=
+  cutExact1 (m:=68719476735) (n:=5506389) (a:=4023) (b:=1283) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n152
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n154 : BankLB1 54093 771 7 :=
+  moveBank [(12,0),(14,3),(15,2),(8,9)] (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4027 : RF1 68719476735 4027 13 4027 :=
+  cutExact1 (m:=68719476735) (n:=54093) (a:=4027) (b:=771) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n154
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n156 : BankLB1 5506389 1289 7 :=
+  moveBank [(6,2),(8,0),(10,4),(18,20)] (by decide +kernel) n46
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4029 : RF1 68719476735 4029 13 4029 :=
+  cutExact1 (m:=68719476735) (n:=5506389) (a:=4029) (b:=1289) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n156
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4030 : RF1 68719476735 4030 13 4030 :=
+  cutExact1 (m:=68719476735) (n:=54093) (a:=4030) (b:=774) (q:=7) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n21
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n159 : BankLB1 10918464 2574 6 :=
+  moveBank [(12,5),(15,17),(15,23),(18,2),(21,14),(15,20),(6,4),(9,16),(11,22)] (by decide +kernel) n51
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n160 : BankLB1 13958697792 806 6 :=
+  moveBank [(30,5),(32,17),(33,23),(12,0),(14,12),(15,18),(6,4),(8,16),(9,22)] (by decide +kernel) n26
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n161 : BankLB1 13962052416 810 6 :=
+  moveBank [(30,5),(33,17),(32,23),(18,2),(21,14),(6,4),(9,16),(8,22)] (by decide +kernel) n51
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n162 : BankLB1 39728601408 2342 6 :=
+  moveBank [(30,5),(32,17),(35,23),(12,0),(14,12),(32,18),(6,4),(8,16),(11,22)] (by decide +kernel) n26
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n163 : BankLB1 44034165312 2602 6 :=
+  moveBank [(30,5),(33,17),(35,23),(18,2),(21,14),(35,20),(6,4),(9,16),(11,22)] (by decide +kernel) n51
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n164 : BankLB1 48330365760 2862 9 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=48330365760) (a:=2862) (k:=9) (rq:=0) 0x7fffffffffffffff 0x20820820 0x228a28a2 [(10918464,7),(13958697792,7),(13962052416,7),(39728601408,7),(44034165312,7)] (by decide +kernel) (ball_cons (samePool1 (m:=10918464) (a:=inpA1 2862) (b:=inpA1 2574) (by decide +kernel) n159) (ball_cons (samePool1 (m:=13958697792) (a:=inpA1 2862) (b:=inpA1 806) (by decide +kernel) n160) (ball_cons (samePool1 (m:=13962052416) (a:=inpA1 2862) (b:=inpA1 810) (by decide +kernel) n161) (ball_cons (samePool1 (m:=39728601408) (a:=inpA1 2862) (b:=inpA1 2342) (by decide +kernel) n162) (ball_cons (samePool1 (m:=44034165312) (a:=inpA1 2862) (b:=inpA1 2602) (by decide +kernel) n163) ball_nil))))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n165 : BankLB1 39738149221 2347 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=39738149221) (a:=2347) (k:=7) (rq:=0) 0x7ffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n166 : BankLB1 56922210357 3432 7 :=
+  moveBank [(5,30),(4,6),(2,18),(23,32),(22,8),(34,11)] (by decide +kernel) n165
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n167 : BankLB1 147492 2308 3 :=
+  moveBank [(5,22),(17,4),(2,23),(14,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n168 : BankLB1 196656 3076 3 :=
+  moveBank [(5,22),(17,4),(17,23),(16,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n169 : BankLB1 4456465 1096 3 :=
+  moveBank [(0,22),(18,4),(18,23),(0,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n170 : BankLB1 56922427445 3436 9 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=56922427445) (a:=3436) (k:=9) (rq:=0) 0xffffffffffffffff 0x20820820820 0x259658618a2 [(13045809,7),(13844532,7),(56908533813,8),(56922210357,8),(147492,4),(196656,4),(4456465,4)] (by decide +kernel) (ball_cons (samePool1 (m:=13045809) (a:=inpA1 3436) (b:=inpA1 3148) (by decide +kernel) n26) (ball_cons (samePool1 (m:=13844532) (a:=inpA1 3436) (b:=inpA1 3340) (by decide +kernel) n51) (ball_cons (samePool1 (m:=56908533813) (a:=inpA1 3436) (b:=inpA1 3428) (by decide +kernel) n83) (ball_cons (samePool1 (m:=56922210357) (a:=inpA1 3436) (b:=inpA1 3432) (by decide +kernel) n166) (ball_cons (samePool1 (m:=147492) (a:=inpA1 3436) (b:=inpA1 2308) (by decide +kernel) n167) (ball_cons (samePool1 (m:=196656) (a:=inpA1 3436) (b:=inpA1 3076) (by decide +kernel) n168) (ball_cons (samePool1 (m:=4456465) (a:=inpA1 3436) (b:=inpA1 1096) (by decide +kernel) n169) ball_nil))))))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n171 : BankLB1 48330181485 2859 9 :=
+  moveBank [(30,5),(33,17),(32,23),(18,2),(21,14),(3,12),(6,4),(9,16),(11,34),(8,22)] (by decide +kernel) n170
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n172 : BankLB1 48330365805 2863 10 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=48330365805) (a:=2863) (k:=10) (rq:=0) 0xfffffffffffffffffffffffff 0x820 0x820 [(48330365760,10),(48330181485,10)] (by decide +kernel) (ball_cons (samePool1 (m:=48330365760) (a:=inpA1 2863) (b:=inpA1 2862) (by decide +kernel) n164) (ball_cons (samePool1 (m:=48330181485) (a:=inpA1 2863) (b:=inpA1 2859) (by decide +kernel) n171) ball_nil)))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4031 : RF1 68719476735 4031 13 4031 :=
+  cutExact1 (m:=68719476735) (n:=48330365805) (a:=4031) (b:=2863) (q:=10) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n172
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n174 : BankLB1 221565773 859 9 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=221565773) (a:=859) (k:=9) (rq:=0) 0xffffffffffffff 0x20 0x20 [(3461965,9)] (by decide +kernel) (ball_cons (samePool1 (m:=3461965) (a:=inpA1 859) (b:=inpA1 843) (by decide +kernel) n32) ball_nil))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n175 : BankLB1 27269531225 1627 9 :=
+  moveBank [(30,12),(18,6),(34,14),(4,2),(22,8),(10,20),(28,26),(33,15),(21,9)] (by decide +kernel) n174
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4063 : RF1 68719476735 4063 13 4063 :=
+  cutExact1 (m:=68719476735) (n:=27269531225) (a:=4063) (b:=1627) (q:=9) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n175
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n177 : BankLB1 14176800768 868 6 :=
+  moveBank [(27,5),(15,17),(33,23),(26,2),(32,20),(24,4),(12,16),(30,22)] (by decide +kernel) n51
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n178 : BankLB1 30534647808 1828 6 :=
+  moveBank [(27,5),(15,17),(33,23),(26,2),(32,20),(28,4),(34,22)] (by decide +kernel) n51
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n179 : BankLB1 426086425 1613 7 :=
+  moveBank [(24,18),(24,6),(28,20),(16,14),(4,2),(22,8),(27,21),(27,9)] (by decide +kernel) n86
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n180 : BankLB1 477218560 1806 7 :=
+  moveBank [(26,18),(14,12),(8,0),(20,6),(28,20),(16,14),(10,2),(22,8),(27,21),(9,3),(27,9)] (by decide +kernel) n86
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n181 : BankLB1 9814671360 608 3 :=
+  moveBank [(27,22),(33,4),(24,23),(30,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n182 : BankLB1 26172456960 1568 3 :=
+  moveBank [(27,22),(33,4),(28,23),(34,5)] (by decide +kernel) n29
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n183 : BankLB1 14176748352 866 5 :=
+  moveBank [(26,18),(8,12),(32,6),(27,22),(9,16),(33,10),(24,23),(32,17),(30,11)] (by decide +kernel) n92
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n184 : BankLB1 31625054045 1891 8 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=31625054045) (a:=1891) (k:=8) (rq:=0) 0x7fffffffffffffff 0x20820 0x22924 [(9814671360,4),(26172456960,4),(14176748352,6)] (by decide +kernel) (ball_cons (samePool1 (m:=9814671360) (a:=inpA1 1891) (b:=inpA1 608) (by decide +kernel) n181) (ball_cons (samePool1 (m:=26172456960) (a:=inpA1 1891) (b:=inpA1 1568) (by decide +kernel) n182) (ball_cons (samePool1 (m:=14176748352) (a:=inpA1 1891) (b:=inpA1 866) (by decide +kernel) n183) ball_nil))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n185 : BankLB1 402751488 1540 3 :=
+  moveBank [(27,22),(15,4),(28,23),(16,5)] (by decide +kernel) n29
+
+namespace B8
+abbrev f := reject1C 31632775005 0xffffffffffffffffffffffffffffffffffff 0x20820820820
+def l0 : List St := roots1C 31632775005 1903 11 0 0xffffffffffffffffffffffffffffffffffff 0x20820820820 0x279e28e3924 [(14176800768,7),(30534647808,7),(426086425,8),(477218560,8),(31625054045,9),(402751488,4),(9814671360,4)]
+def l1 : List St := l0.take 3
+def l2 : List St := l0.drop 3
+def l3 : List St := l1.take 1
+def l4 : List St := l1.drop 1
+def w5 : W := copiedW 0x1d 0xffffff 0x3003003003003003003003003003003003 0x1040040041 0x0
+def w6 : W := copiedW 0x740 0xffffff000000 0xc00c00c00c00c00c00c00c00c00c00c00c 0x1040001041 0x0
+def w7 : W := copiedW 0x1d000 0xfffffffff000000000000 0x10010010010010010010010010010010010 0x1001000000 0x0
+def w8 : W := copiedW 0x740000 0xffffff000000000000000000000 0x60060060060060060060060060060060060 0x1041000041 0x0
+def w9 : W := copiedW 0x740000000 0xffffff000000000000000000000000000000 0xc00c00c00c00c00c00c00c00c00c00c00c00 0x40041000 0x0
+def w10 : W := copiedW 0x41041041 0xfff000000000000000fff000000000fff 0xa40a40a40a40a40a40a40a40a40a40a40a4 0x40040040 0x0
+def w11 : W := copiedW 0x104104104 0xfff000000fff000000 0x541541541541541541541541541541541541 0x1040001000 0x0
+def w12 : W := copiedW 0x208208208 0xfff000fff000000000fff000fff000 0x810810810810810810810810810810810810 0x0 0x0
+def s13 : St := ⟨0x0,0x22860820821,[w5,w6,w7,w8,w9,w10,w11,w12]⟩
+def l14 : List St := kidsLB 31632775005 0xffffffffffffffffffffffffffffffffffff 0x20820820820 10 s13
+def l15 : List St := kidsLU 31632775005 0xffffffffffffffffffffffffffffffffffff 0x20820820820 10 s13
+def l16 : List St := l14.take 2
+def l17 : List St := l14.drop 2
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h18 : l16.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h19 : l17.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h20 : l14.all (f 10 1) = true := splitGroup l14 2 h18 h19
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h21 : l15.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h22 : l3.all (f 11 1) = true := singletonGroup (x:=s13) (by decide +kernel) (fromKids (m:=31632775005) (p:=0xffffffffffffffffffffffffffffffffffff) (g:=0x20820820820) (k:=8) (nu:=1) s13 l14 l15 (by decide +kernel) rfl rfl h20 h21)
+def l23 : List St := l4.take 1
+def l24 : List St := l4.drop 1
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h25 : l23.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h26 : l24.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h27 : l4.all (f 11 1) = true := splitGroup l4 1 h25 h26
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h28 : l1.all (f 11 1) = true := splitGroup l1 1 h22 h27
+def l29 : List St := l2.take 1
+def l30 : List St := l2.drop 1
+def w31 : W := copiedW 0x410410410 0xfff000000fff000fff000000000000000000 0x20a20a20a20a20a20a20a20a20a20a20a20a 0x1000000001 0x0
+def s32 : St := ⟨0x0,0x218a0860860,[w5,w6,w7,w8,w9,w11,w12,w31]⟩
+def l33 : List St := kidsLB 31632775005 0xffffffffffffffffffffffffffffffffffff 0x20820820820 10 s32
+def l34 : List St := kidsLU 31632775005 0xffffffffffffffffffffffffffffffffffff 0x20820820820 10 s32
+def l35 : List St := l33.take 4
+def l36 : List St := l33.drop 4
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h37 : l35.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h38 : l36.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h39 : l33.all (f 10 1) = true := splitGroup l33 4 h37 h38
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h40 : l34.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h41 : l29.all (f 11 1) = true := singletonGroup (x:=s32) (by decide +kernel) (fromKids (m:=31632775005) (p:=0xffffffffffffffffffffffffffffffffffff) (g:=0x20820820820) (k:=8) (nu:=1) s32 l33 l34 (by decide +kernel) rfl rfl h39 h40)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h42 : l30.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h43 : l2.all (f 11 1) = true := splitGroup l2 1 h41 h42
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h44 : l0.all (f 11 1) = true := splitGroup l0 3 h28 h43
+end B8
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n186 : BankLB1 31632775005 1903 11 :=
+  subRefute1From_of_rootFree1 (certifyRoots (m:=31632775005) (a:=1903) (k:=11) (r:=0) 0xffffffffffffffffffffffffffffffffffff 0x20820820820 0x279e28e3924 [(14176800768,7),(30534647808,7),(426086425,8),(477218560,8),(31625054045,9),(402751488,4),(9814671360,4)] B8.l0 (checkNodeA_mk (by decide +kernel)) rfl B8.h44 (ball_cons (samePool1 (m:=14176800768) (a:=inpA1 1903) (b:=inpA1 868) (by decide +kernel) n177) (ball_cons (samePool1 (m:=30534647808) (a:=inpA1 1903) (b:=inpA1 1828) (by decide +kernel) n178) (ball_cons (samePool1 (m:=426086425) (a:=inpA1 1903) (b:=inpA1 1613) (by decide +kernel) n179) (ball_cons (samePool1 (m:=477218560) (a:=inpA1 1903) (b:=inpA1 1806) (by decide +kernel) n180) (ball_cons (samePool1 (m:=31625054045) (a:=inpA1 1903) (b:=inpA1 1891) (by decide +kernel) n184) (ball_cons (samePool1 (m:=402751488) (a:=inpA1 1903) (b:=inpA1 1540) (by decide +kernel) n185) (ball_cons (samePool1 (m:=9814671360) (a:=inpA1 1903) (b:=inpA1 608) (by decide +kernel) n181) ball_nil))))))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4079 : RF1 68719476735 4079 13 4079 :=
+  cutExact1 (m:=68719476735) (n:=31632775005) (a:=4079) (b:=1903) (q:=11) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n186
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n188 : BankLB1 16244605 3911 10 :=
+  moveBank [(21,14),(22,8),(23,32),(18,2),(3,12),(4,6),(5,30),(9,16),(11,34),(17,33)] (by decide +kernel) n107
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n189 : BankLB1 1039654781 3927 11 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=1039654781) (a:=3927) (k:=11) (rq:=0) 0xfffffffffffffffffffffffffffffffffffffff 0x20 0x20 [(16244605,11)] (by decide +kernel) (ball_cons (samePool1 (m:=16244605) (a:=inpA1 3927) (b:=inpA1 3911) (by decide +kernel) n188) ball_nil))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4087 : RF1 68719476735 4087 13 4087 :=
+  cutExact1 (m:=68719476735) (n:=1039654781) (a:=4087) (b:=3927) (q:=11) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n189
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4091 : RF1 68719476735 4091 13 4091 :=
+  cutExact1 (m:=68719476735) (n:=221565773) (a:=4091) (b:=859) (q:=9) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n174
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n192 : BankLB1 13958697805 869 8 :=
+  moveBank [(9,12),(3,0),(15,6),(33,18),(8,14),(32,20),(30,21)] (by decide +kernel) n32
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n193 : BankLB1 13962105677 877 9 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=13962105677) (a:=877) (k:=9) (rq:=0) 0xffffffffffffff 0x20 0x20 [(13958697805,9)] (by decide +kernel) (ball_cons (samePool1 (m:=13958697805) (a:=inpA1 877) (b:=inpA1 869) (by decide +kernel) n192) ball_nil))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4093 : RF1 68719476735 4093 13 4093 :=
+  cutExact1 (m:=68719476735) (n:=13962105677) (a:=4093) (b:=877) (q:=9) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n193
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n195 : BankLB1 56922430837 3438 10 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=56922430837) (a:=3438) (k:=10) (rq:=0) 0xfffffffffffffffffffffffff 0x20 0x20 [(56922427445,10)] (by decide +kernel) (ball_cons (samePool1 (m:=56922427445) (a:=inpA1 3438) (b:=inpA1 3436) (by decide +kernel) n170) ball_nil))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4094 : RF1 68719476735 4094 13 4094 :=
+  cutExact1 (m:=68719476735) (n:=56922430837) (a:=4094) (b:=3438) (q:=10) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n195
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n197 : BankLB1 116508 1799 5 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=116508) (a:=1799) (k:=5) (rq:=0) 0xfffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n198 : BankLB1 218157069 853 5 :=
+  moveBank [(27,3),(24,2),(26,4),(27,9),(0,8),(24,10),(12,14),(12,16)] (by decide +kernel) n197
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n199 : BankLB1 218157888 854 5 :=
+  moveBank [(27,3),(26,2),(24,4),(6,10),(12,16)] (by decide +kernel) n197
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n200 : BankLB1 14176748352 882 5 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=14176748352) (a:=882) (k:=5) (rq:=0) 0xfffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n201 : BankLB1 688036416 2646 5 :=
+  moveBank [(29,26),(15,33),(12,30),(17,32),(11,8)] (by decide +kernel) n200
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n202 : BankLB1 738377772 2837 5 :=
+  moveBank [(26,24),(29,26),(15,33),(14,30),(17,32),(3,9),(2,6),(5,8)] (by decide +kernel) n200
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n203 : BankLB1 153957 2375 5 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=153957) (a:=2375) (k:=5) (rq:=0) 0x3ffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n204 : BankLB1 54093 839 5 :=
+  moveBank [(15,17),(3,5),(9,11)] (by decide +kernel) n203
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n205 : BankLB1 620910949 2391 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=620910949) (a:=2391) (k:=6) (rq:=0) 0xfffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+namespace B9
+abbrev f := reject1C 755161965 0x7fffffffffffffff 0x20820820820
+def l0 : List St := roots1C 755161965 2903 8 0 0x7fffffffffffffff 0x20820820820 0x218a28a28a2 [(218157069,6),(218157888,6),(688036416,6),(738377772,6),(54093,6),(153957,6),(620910949,7)]
+def l1 : List St := l0.take 13
+def l2 : List St := l0.drop 13
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h3 : l1.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h4 : l2.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h5 : l0.all (f 8 1) = true := splitGroup l0 13 h3 h4
+end B9
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n206 : BankLB1 755161965 2903 8 :=
+  subRefute1From_of_rootFree1 (certifyRoots (m:=755161965) (a:=2903) (k:=8) (r:=0) 0x7fffffffffffffff 0x20820820820 0x218a28a28a2 [(218157069,6),(218157888,6),(688036416,6),(738377772,6),(54093,6),(153957,6),(620910949,7)] B9.l0 (checkNodeA_mk (by decide +kernel)) rfl B9.h5 (ball_cons (samePool1 (m:=218157069) (a:=inpA1 2903) (b:=inpA1 853) (by decide +kernel) n198) (ball_cons (samePool1 (m:=218157888) (a:=inpA1 2903) (b:=inpA1 854) (by decide +kernel) n199) (ball_cons (samePool1 (m:=688036416) (a:=inpA1 2903) (b:=inpA1 2646) (by decide +kernel) n201) (ball_cons (samePool1 (m:=738377772) (a:=inpA1 2903) (b:=inpA1 2837) (by decide +kernel) n202) (ball_cons (samePool1 (m:=54093) (a:=inpA1 2903) (b:=inpA1 839) (by decide +kernel) n204) (ball_cons (samePool1 (m:=153957) (a:=inpA1 2903) (b:=inpA1 2375) (by decide +kernel) n203) (ball_cons (samePool1 (m:=620910949) (a:=inpA1 2903) (b:=inpA1 2391) (by decide +kernel) n205) ball_nil))))))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n207 : BankLB1 13958644557 867 5 :=
+  moveBank [(30,3),(33,2),(32,4),(0,9),(30,8),(33,10),(6,15),(0,14),(30,16)] (by decide +kernel) n197
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n208 : BankLB1 22548579669 1379 5 :=
+  moveBank [(0,27),(2,24),(4,26),(6,33),(8,30),(10,32),(8,9),(10,6),(34,8)] (by decide +kernel) n200
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n209 : BankLB1 26843547225 1635 5 :=
+  moveBank [(9,3),(6,2),(10,4),(0,8),(33,15),(30,14),(34,16)] (by decide +kernel) n197
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n210 : BankLB1 31138514781 1891 7 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=31138514781) (a:=1891) (k:=7) (rq:=0) 0xfffffffff 0x20820 0x21861 [(13958644557,6),(22548579669,6),(26843547225,6)] (by decide +kernel) (ball_cons (samePool1 (m:=13958644557) (a:=inpA1 1891) (b:=inpA1 867) (by decide +kernel) n207) (ball_cons (samePool1 (m:=22548579669) (a:=inpA1 1891) (b:=inpA1 1379) (by decide +kernel) n208) (ball_cons (samePool1 (m:=26843547225) (a:=inpA1 1891) (b:=inpA1 1635) (by decide +kernel) n209) ball_nil))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n211 : BankLB1 30064887580 1831 7 :=
+  moveBank [(8,0),(14,3),(2,4),(32,2),(9,30),(15,33),(14,34),(15,32),(10,6),(16,9),(15,10),(14,8)] (by decide +kernel) n210
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n212 : BankLB1 31138633565 1895 8 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=31138633565) (a:=1895) (k:=8) (rq:=0) 0x7fffffffffffffff 0x820 0x820 [(31138514781,8),(30064887580,8)] (by decide +kernel) (ball_cons (samePool1 (m:=31138514781) (a:=inpA1 1895) (b:=inpA1 1891) (by decide +kernel) n210) (ball_cons (samePool1 (m:=30064887580) (a:=inpA1 1895) (b:=inpA1 1831) (by decide +kernel) n211) ball_nil)))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n213 : BankLB1 56908537205 3431 8 :=
+  moveBank [(5,3),(35,33),(11,9),(17,15)] (by decide +kernel) n212
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n214 : BankLB1 27262976025 1649 5 :=
+  moveBank [(27,3),(24,2),(28,4),(27,9),(0,8),(28,10),(33,15),(30,14),(34,16)] (by decide +kernel) n197
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n215 : BankLB1 31625054045 1907 8 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=31625054045) (a:=1907) (k:=8) (rq:=0) 0x7fffffffffffffff 0x20820 0x228a0 [(31138514781,8),(14176748352,6),(27262976025,6)] (by decide +kernel) (ball_cons (samePool1 (m:=31138514781) (a:=inpA1 1907) (b:=inpA1 1891) (by decide +kernel) n210) (ball_cons (samePool1 (m:=14176748352) (a:=inpA1 1907) (b:=inpA1 882) (by decide +kernel) n200) (ball_cons (samePool1 (m:=27262976025) (a:=inpA1 1907) (b:=inpA1 1649) (by decide +kernel) n214) ball_nil))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n216 : BankLB1 49073544000 2934 8 :=
+  moveBank [(30,34),(33,10),(32,4),(35,28),(24,32),(27,8),(26,2),(29,26),(12,30),(15,6),(14,0),(17,24),(15,33),(27,3),(11,27)] (by decide +kernel) n215
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n217 : BankLB1 65431392000 3894 8 :=
+  moveBank [(33,10),(32,4),(35,28),(35,32),(27,8),(26,2),(29,26),(16,30),(15,6),(14,0),(17,24),(27,3),(11,27)] (by decide +kernel) n215
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n218 : BankLB1 44711283264 2674 5 :=
+  moveBank [(29,26),(35,32),(11,8)] (by decide +kernel) n200
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n219 : BankLB1 61069066296 3633 5 :=
+  moveBank [(28,24),(29,26),(34,30),(35,32),(3,9),(4,6),(5,8)] (by decide +kernel) n200
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n220 : BankLB1 61069069824 3634 5 :=
+  moveBank [(28,24),(29,26),(34,30),(35,32),(10,6),(11,8)] (by decide +kernel) n200
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n221 : BankLB1 31138631709 1893 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=31138631709) (a:=1893) (k:=6) (rq:=0) 0x7ffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n222 : BankLB1 44711283305 2675 6 :=
+  moveBank [(5,30),(11,34),(35,33),(29,32),(6,4),(5,3),(24,2),(5,12),(9,16),(35,15),(27,14)] (by decide +kernel) n221
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n223 : BankLB1 31625052189 1905 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=31625052189) (a:=1905) (k:=6) (rq:=0) 0x7ffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n224 : BankLB1 53435436145 3187 6 :=
+  moveBank [(34,27),(4,24),(10,28),(10,26),(30,3),(6,4),(6,2),(35,33),(5,30),(11,34),(29,32)] (by decide +kernel) n223
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n225 : BankLB1 249660 3847 6 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=249660) (a:=3847) (k:=6) (rq:=0) 0x7ffffffff 0x0 0x0 [] (by decide +kernel) ball_nil)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n226 : BankLB1 61203287673 3683 6 :=
+  moveBank [(9,3),(11,5),(6,2),(10,4),(0,8),(33,15),(35,17),(30,14),(34,16)] (by decide +kernel) n225
+
+namespace B10
+abbrev f := reject1C 62159588985 0xffffffffffffffff 0x820820820820
+def l0 : List St := roots1C 62159588985 3699 8 0 0xffffffffffffffff 0x820820820820 0x8618628a28a2 [(26843547225,6),(27262976025,6),(44711283264,6),(61069066296,6),(61069069824,6),(44711283305,7),(53435436145,7),(61203287673,7)]
+def l1 : List St := l0.take 18
+def l2 : List St := l0.drop 18
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h3 : l1.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h4 : l2.all (f 8 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h5 : l0.all (f 8 1) = true := splitGroup l0 18 h3 h4
+end B10
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n227 : BankLB1 62159588985 3699 8 :=
+  subRefute1From_of_rootFree1 (certifyRoots (m:=62159588985) (a:=3699) (k:=8) (r:=0) 0xffffffffffffffff 0x820820820820 0x8618628a28a2 [(26843547225,6),(27262976025,6),(44711283264,6),(61069066296,6),(61069069824,6),(44711283305,7),(53435436145,7),(61203287673,7)] B10.l0 (checkNodeA_mk (by decide +kernel)) rfl B10.h5 (ball_cons (samePool1 (m:=26843547225) (a:=inpA1 3699) (b:=inpA1 1635) (by decide +kernel) n209) (ball_cons (samePool1 (m:=27262976025) (a:=inpA1 3699) (b:=inpA1 1649) (by decide +kernel) n214) (ball_cons (samePool1 (m:=44711283264) (a:=inpA1 3699) (b:=inpA1 2674) (by decide +kernel) n218) (ball_cons (samePool1 (m:=61069066296) (a:=inpA1 3699) (b:=inpA1 3633) (by decide +kernel) n219) (ball_cons (samePool1 (m:=61069069824) (a:=inpA1 3699) (b:=inpA1 3634) (by decide +kernel) n220) (ball_cons (samePool1 (m:=44711283305) (a:=inpA1 3699) (b:=inpA1 2675) (by decide +kernel) n222) (ball_cons (samePool1 (m:=53435436145) (a:=inpA1 3699) (b:=inpA1 3187) (by decide +kernel) n224) (ball_cons (samePool1 (m:=61203287673) (a:=inpA1 3699) (b:=inpA1 3683) (by decide +kernel) n226) ball_nil)))))))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n228 : BankLB1 1006882620 3863 8 :=
+  moveBank [(16,34),(10,4),(14,30),(8,0),(2,6),(26,24),(17,35),(11,5),(15,33),(9,3)] (by decide +kernel) n227
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n229 : BankLB1 31625170973 1909 8 :=
+  moveBank [(27,34),(24,4),(28,10),(26,28),(3,30),(24,6),(2,24),(33,35),(3,5),(27,11),(32,29),(15,33),(12,3),(16,9),(14,27)] (by decide +kernel) n227
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n230 : BankLB1 939753528 3605 5 :=
+  moveBank [(28,24),(29,26),(15,33),(16,30),(17,32),(3,9),(4,6),(5,8)] (by decide +kernel) n200
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n231 : BankLB1 55834787892 3365 5 :=
+  moveBank [(34,27),(35,24),(32,26),(4,33),(5,30),(2,32),(16,9),(17,6),(14,8)] (by decide +kernel) n200
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n232 : BankLB1 66521911357 3957 9 :=
+  subRefute1From_of_rootFree1 (quickCert (m:=66521911357) (a:=3957) (k:=9) (rq:=0) 0x7ffffffffffffffffffffffff 0x820820 0x8e38e0 [(31625170973,9),(738377772,6),(939753528,6),(55834787892,6)] (by decide +kernel) (ball_cons (samePool1 (m:=31625170973) (a:=inpA1 3957) (b:=inpA1 1909) (by decide +kernel) n229) (ball_cons (samePool1 (m:=738377772) (a:=inpA1 3957) (b:=inpA1 2837) (by decide +kernel) n202) (ball_cons (samePool1 (m:=939753528) (a:=inpA1 3957) (b:=inpA1 3605) (by decide +kernel) n230) (ball_cons (samePool1 (m:=55834787892) (a:=inpA1 3957) (b:=inpA1 3365) (by decide +kernel) n231) ball_nil)))))
+
+namespace B11
+abbrev f := reject1C 66521915261 0xfffffffffffffffffffffffffffffffffffffff 0x20820820820820
+def l0 : List St := roots1C 66521915261 3959 11 0 0xfffffffffffffffffffffffffffffffffffffff 0x20820820820820 0x218a28a28a28a2 [(755161965,9),(31138633565,9),(56908537205,9),(31625054045,9),(49073544000,9),(65431392000,9),(62159588985,9),(1006882620,9),(66521911357,10)]
+def l1 : List St := l0.take 24
+def l2 : List St := l0.drop 24
+def l3 : List St := l1.take 7
+def l4 : List St := l1.drop 7
+def l5 : List St := l3.take 3
+def l6 : List St := l3.drop 3
+def l7 : List St := l5.take 1
+def l8 : List St := l5.drop 1
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h9 : l7.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h10 : l8.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h11 : l5.all (f 11 1) = true := splitGroup l5 1 h9 h10
+def l12 : List St := l6.take 2
+def l13 : List St := l6.drop 2
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h14 : l12.all (f 11 1) = true := by decide +kernel
+def l15 : List St := l13.take 1
+def l16 : List St := l13.drop 1
+def w17 : W := copiedW 0x3d 0x7fffffffff 0x1800c006003001800c006003001800c006003 0x41000000 0x0
+def w18 : W := copiedW 0xf40 0x3fffffffff8000000000 0x6003001800c006003001800c006003001800c 0x1000000000000 0x0
+def w19 : W := copiedW 0x3d000 0x1fffffffffc0000000000000000000 0x1800c006003001800c006003001800c0060030 0x1000040000 0x0
+def w20 : W := copiedW 0x3d000000 0x3ffe00000000000000000000000000000 0x1e00f007803c01e00f007803c01e00f007803c0 0x1040 0x0
+def w21 : W := copiedW 0xf40000000 0xffffffc00000000000000000000000000000000 0xe007003801c00e007003801c00e007003801c00 0x40000000001 0x0
+def w22 : W := copiedW 0x41001041 0x7ffc0000000007ffc0000000000000001fff 0x22011008804402201100880440220110088044 0x40040000000 0x0
+def w23 : W := copiedW 0x104004104 0xfff8000000000fff8000000000 0x240920490248124092049024812409204902481 0x1000000000 0x0
+def w24 : W := copiedW 0x208008208 0x3ffe0000000000001fff0000003ffe000 0x408204102081040820410208104082041020810 0x1000 0x0
+def w25 : W := copiedW 0x410010410 0xfff8000001fff00000000000000000000000000 0x85042821410a085042821410a085042821410a 0x1000001 0x0
+def s26 : St := ⟨0x0,0x20820820860860,[w17,w18,w19,w20,w21,w22,w23,w24,w25]⟩
+def l27 : List St := kidsLB 66521915261 0xfffffffffffffffffffffffffffffffffffffff 0x20820820820820 10 s26
+def l28 : List St := kidsLU 66521915261 0xfffffffffffffffffffffffffffffffffffffff 0x20820820820820 10 s26
+def l29 : List St := l27.take 5
+def l30 : List St := l27.drop 5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h31 : l29.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h32 : l30.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h33 : l27.all (f 10 1) = true := splitGroup l27 5 h31 h32
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h34 : l28.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h35 : l15.all (f 11 1) = true := singletonGroup (x:=s26) (by decide +kernel) (fromKids (m:=66521915261) (p:=0xfffffffffffffffffffffffffffffffffffffff) (g:=0x20820820820820) (k:=8) (nu:=1) s26 l27 l28 (by decide +kernel) rfl rfl h33 h34)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h36 : l16.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h37 : l13.all (f 11 1) = true := splitGroup l13 1 h35 h36
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h38 : l6.all (f 11 1) = true := splitGroup l6 2 h14 h37
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h39 : l3.all (f 11 1) = true := splitGroup l3 3 h11 h38
+def l40 : List St := l4.take 10
+def l41 : List St := l4.drop 10
+def l42 : List St := l40.take 1
+def l43 : List St := l40.drop 1
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h44 : l42.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h45 : l43.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h46 : l40.all (f 11 1) = true := splitGroup l40 1 h44 h45
+def l47 : List St := l41.take 5
+def l48 : List St := l41.drop 5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h49 : l47.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h50 : l48.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h51 : l41.all (f 11 1) = true := splitGroup l41 5 h49 h50
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h52 : l4.all (f 11 1) = true := splitGroup l4 10 h46 h51
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h53 : l1.all (f 11 1) = true := splitGroup l1 7 h39 h52
+def l54 : List St := l2.take 9
+def l55 : List St := l2.drop 9
+def l56 : List St := l54.take 7
+def l57 : List St := l54.drop 7
+def l58 : List St := l56.take 5
+def l59 : List St := l56.drop 5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h60 : l58.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h61 : l59.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h62 : l56.all (f 11 1) = true := splitGroup l56 5 h60 h61
+def l63 : List St := l57.take 1
+def l64 : List St := l57.drop 1
+def w65 : W := copiedW 0x820020820 0x3ffe0000007ffc000000 0x910488244122091048824412209104882441220 0x40040 0x0
+def s66 : St := ⟨0x0,0x20820820821860,[w17,w18,w19,w21,w22,w23,w24,w25,w65]⟩
+def l67 : List St := kidsLB 66521915261 0xfffffffffffffffffffffffffffffffffffffff 0x20820820820820 10 s66
+def l68 : List St := kidsLU 66521915261 0xfffffffffffffffffffffffffffffffffffffff 0x20820820820820 10 s66
+def l69 : List St := l67.take 5
+def l70 : List St := l67.drop 5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h71 : l69.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h72 : l70.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h73 : l67.all (f 10 1) = true := splitGroup l67 5 h71 h72
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h74 : l68.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h75 : l63.all (f 11 1) = true := singletonGroup (x:=s66) (by decide +kernel) (fromKids (m:=66521915261) (p:=0xfffffffffffffffffffffffffffffffffffffff) (g:=0x20820820820820) (k:=8) (nu:=1) s66 l67 l68 (by decide +kernel) rfl rfl h73 h74)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h76 : l64.all (f 11 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h77 : l57.all (f 11 1) = true := splitGroup l57 1 h75 h76
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h78 : l54.all (f 11 1) = true := splitGroup l54 7 h62 h77
+def l79 : List St := l55.take 2
+def l80 : List St := l55.drop 2
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h81 : l79.all (f 11 1) = true := by decide +kernel
+def s82 : St := ⟨0x0,0x20820820820820,[w17,w18,w19,w20,w21,w22,w23,w24,w25,w65]⟩
+def l83 : List St := kidsLB 66521915261 0xfffffffffffffffffffffffffffffffffffffff 0x20820820820820 10 s82
+def l84 : List St := kidsLU 66521915261 0xfffffffffffffffffffffffffffffffffffffff 0x20820820820820 10 s82
+def l85 : List St := l83.take 8
+def l86 : List St := l83.drop 8
+def l87 : List St := l85.take 5
+def l88 : List St := l85.drop 5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h89 : l87.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h90 : l88.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h91 : l85.all (f 10 1) = true := splitGroup l85 5 h89 h90
+def l92 : List St := l86.take 5
+def l93 : List St := l86.drop 5
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h94 : l92.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h95 : l93.all (f 10 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h96 : l86.all (f 10 1) = true := splitGroup l86 5 h94 h95
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h97 : l83.all (f 10 1) = true := splitGroup l83 8 h91 h96
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h98 : l84.all (f 10 0) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h99 : l80.all (f 11 1) = true := singletonGroup (x:=s82) (by decide +kernel) (fromKids (m:=66521915261) (p:=0xfffffffffffffffffffffffffffffffffffffff) (g:=0x20820820820820) (k:=8) (nu:=1) s82 l83 l84 (by decide +kernel) rfl rfl h97 h98)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h100 : l55.all (f 11 1) = true := splitGroup l55 2 h81 h99
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h101 : l2.all (f 11 1) = true := splitGroup l2 9 h78 h100
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem h102 : l0.all (f 11 1) = true := splitGroup l0 24 h53 h101
+end B11
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n233 : BankLB1 66521915261 3959 11 :=
+  subRefute1From_of_rootFree1 (certifyRoots (m:=66521915261) (a:=3959) (k:=11) (r:=0) 0xfffffffffffffffffffffffffffffffffffffff 0x20820820820820 0x218a28a28a28a2 [(755161965,9),(31138633565,9),(56908537205,9),(31625054045,9),(49073544000,9),(65431392000,9),(62159588985,9),(1006882620,9),(66521911357,10)] B11.l0 (checkNodeA_mk (by decide +kernel)) rfl B11.h102 (ball_cons (samePool1 (m:=755161965) (a:=inpA1 3959) (b:=inpA1 2903) (by decide +kernel) n206) (ball_cons (samePool1 (m:=31138633565) (a:=inpA1 3959) (b:=inpA1 1895) (by decide +kernel) n212) (ball_cons (samePool1 (m:=56908537205) (a:=inpA1 3959) (b:=inpA1 3431) (by decide +kernel) n213) (ball_cons (samePool1 (m:=31625054045) (a:=inpA1 3959) (b:=inpA1 1907) (by decide +kernel) n215) (ball_cons (samePool1 (m:=49073544000) (a:=inpA1 3959) (b:=inpA1 2934) (by decide +kernel) n216) (ball_cons (samePool1 (m:=65431392000) (a:=inpA1 3959) (b:=inpA1 3894) (by decide +kernel) n217) (ball_cons (samePool1 (m:=62159588985) (a:=inpA1 3959) (b:=inpA1 3699) (by decide +kernel) n227) (ball_cons (samePool1 (m:=1006882620) (a:=inpA1 3959) (b:=inpA1 3863) (by decide +kernel) n228) (ball_cons (samePool1 (m:=66521911357) (a:=inpA1 3959) (b:=inpA1 3957) (by decide +kernel) n232) ball_nil))))))))))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem top4095 : RF1 68719476735 4095 13 4095 :=
+  cutExact1 (m:=68719476735) (n:=66521915261) (a:=4095) (b:=3959) (q:=11) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) n233
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n235 : RF1 68719476735 1023 13 0 :=
+  unavailable1 (i:=5) (j:=4) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n236 : RF1 68719476735 1535 13 1024 :=
+  unavailable1 (i:=23) (j:=21) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n237 : RF1 68719476735 1791 13 1536 :=
+  unavailable1 (i:=5) (j:=2) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n238 : RF1 68719476735 1919 13 1792 :=
+  unavailable1 (i:=5) (j:=1) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n239 : RF1 68719476735 1983 13 1920 :=
+  unavailable1 (i:=11) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n240 : RF1 68719476735 1999 13 1984 :=
+  unavailable1 (i:=30) (j:=24) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n241 : RF1 68719476735 2007 13 2000 :=
+  unavailable1 (i:=30) (j:=18) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n242 : RF1 68719476735 2011 13 2008 :=
+  unavailable1 (i:=32) (j:=14) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n243 : RF1 68719476735 2013 13 2012 :=
+  unavailable1 (i:=30) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n244 : RF1 68719476735 2014 13 2014 :=
+  unavailable1 (i:=33) (j:=3) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n245 : RF1 68719476735 2015 13 2014 :=
+  rootFree1_split 63 (A' := inpA1 2014) (by decide +kernel) n244 top2015
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n246 : RF1 68719476735 2015 13 2012 :=
+  rootFree1_split 4032 (A' := inpA1 2013) (by decide +kernel) n243 n245
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n247 : RF1 68719476735 2015 13 2008 :=
+  rootFree1_split 258048 (A' := inpA1 2011) (by decide +kernel) n242 n246
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n248 : RF1 68719476735 2015 13 2000 :=
+  rootFree1_split 16515072 (A' := inpA1 2007) (by decide +kernel) n241 n247
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n249 : RF1 68719476735 2015 13 1984 :=
+  rootFree1_split 1056964608 (A' := inpA1 1999) (by decide +kernel) n240 n248
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n250 : RF1 68719476735 2023 13 2016 :=
+  unavailable1 (i:=28) (j:=22) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n251 : RF1 68719476735 2027 13 2024 :=
+  unavailable1 (i:=24) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n252 : RF1 68719476735 2029 13 2028 :=
+  unavailable1 (i:=26) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n253 : RF1 68719476735 2030 13 2030 :=
+  unavailable1 (i:=24) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n254 : RF1 68719476735 2031 13 2030 :=
+  rootFree1_split 63 (A' := inpA1 2030) (by decide +kernel) n253 top2031
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n255 : RF1 68719476735 2031 13 2028 :=
+  rootFree1_split 4032 (A' := inpA1 2029) (by decide +kernel) n252 n254
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n256 : RF1 68719476735 2031 13 2024 :=
+  rootFree1_split 258048 (A' := inpA1 2027) (by decide +kernel) n251 n255
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n257 : RF1 68719476735 2031 13 2016 :=
+  rootFree1_split 16515072 (A' := inpA1 2023) (by decide +kernel) n250 n256
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n258 : RF1 68719476735 2035 13 2032 :=
+  unavailable1 (i:=18) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n259 : RF1 68719476735 2037 13 2036 :=
+  unavailable1 (i:=20) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n260 : RF1 68719476735 2038 13 2038 :=
+  unavailable1 (i:=18) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n261 : RF1 68719476735 2039 13 2038 :=
+  rootFree1_split 63 (A' := inpA1 2038) (by decide +kernel) n260 top2039
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n262 : RF1 68719476735 2039 13 2036 :=
+  rootFree1_split 4032 (A' := inpA1 2037) (by decide +kernel) n259 n261
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n263 : RF1 68719476735 2039 13 2032 :=
+  rootFree1_split 258048 (A' := inpA1 2035) (by decide +kernel) n258 n262
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n264 : RF1 68719476735 2041 13 2040 :=
+  unavailable1 (i:=12) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n265 : RF1 68719476735 2042 13 2042 :=
+  unavailable1 (i:=14) (j:=2) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n266 : RF1 68719476735 2043 13 2042 :=
+  rootFree1_split 63 (A' := inpA1 2042) (by decide +kernel) n265 top2043
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n267 : RF1 68719476735 2043 13 2040 :=
+  rootFree1_split 4032 (A' := inpA1 2041) (by decide +kernel) n264 n266
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n268 : RF1 68719476735 2044 13 2044 :=
+  unavailable1 (i:=6) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n269 : RF1 68719476735 2045 13 2044 :=
+  rootFree1_split 63 (A' := inpA1 2044) (by decide +kernel) n268 top2045
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n270 : RF1 68719476735 2047 13 2046 :=
+  rootFree1_split 63 (A' := inpA1 2046) (by decide +kernel) top2046 top2047
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n271 : RF1 68719476735 2047 13 2044 :=
+  rootFree1_split 4032 (A' := inpA1 2045) (by decide +kernel) n269 n270
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n272 : RF1 68719476735 2047 13 2040 :=
+  rootFree1_split 258048 (A' := inpA1 2043) (by decide +kernel) n267 n271
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n273 : RF1 68719476735 2047 13 2032 :=
+  rootFree1_split 16515072 (A' := inpA1 2039) (by decide +kernel) n263 n272
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n274 : RF1 68719476735 2047 13 2016 :=
+  rootFree1_split 1056964608 (A' := inpA1 2031) (by decide +kernel) n257 n273
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n275 : RF1 68719476735 2047 13 1984 :=
+  rootFree1_split 67645734912 (A' := inpA1 2015) (by decide +kernel) n249 n274
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n276 : RF1 68719476735 2047 13 1920 :=
+  rootFree1_split 1090785345 (A' := inpA1 1983) (by decide +kernel) n239 n275
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n277 : RF1 68719476735 2047 13 1792 :=
+  rootFree1_split 2181570690 (A' := inpA1 1919) (by decide +kernel) n238 n276
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n278 : RF1 68719476735 2047 13 1536 :=
+  rootFree1_split 4363141380 (A' := inpA1 1791) (by decide +kernel) n237 n277
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n279 : RF1 68719476735 2047 13 1024 :=
+  rootFree1_split 8726282760 (A' := inpA1 1535) (by decide +kernel) n236 n278
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n280 : RF1 68719476735 2047 13 0 :=
+  rootFree1_split 17452565520 (A' := inpA1 1023) (by decide +kernel) n235 n279
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n281 : RF1 68719476735 2559 13 2048 :=
+  unavailable1 (i:=4) (j:=3) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n282 : RF1 68719476735 2815 13 2560 :=
+  unavailable1 (i:=10) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n283 : RF1 68719476735 2943 13 2816 :=
+  unavailable1 (i:=16) (j:=13) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n284 : RF1 68719476735 3007 13 2944 :=
+  unavailable1 (i:=4) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n285 : RF1 68719476735 3023 13 3008 :=
+  unavailable1 (i:=30) (j:=24) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n286 : RF1 68719476735 3031 13 3024 :=
+  unavailable1 (i:=30) (j:=18) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n287 : RF1 68719476735 3035 13 3032 :=
+  unavailable1 (i:=32) (j:=14) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n288 : RF1 68719476735 3037 13 3036 :=
+  unavailable1 (i:=30) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n289 : RF1 68719476735 3038 13 3038 :=
+  unavailable1 (i:=33) (j:=3) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n290 : RF1 68719476735 3039 13 3038 :=
+  rootFree1_split 63 (A' := inpA1 3038) (by decide +kernel) n289 top3039
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n291 : RF1 68719476735 3039 13 3036 :=
+  rootFree1_split 4032 (A' := inpA1 3037) (by decide +kernel) n288 n290
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n292 : RF1 68719476735 3039 13 3032 :=
+  rootFree1_split 258048 (A' := inpA1 3035) (by decide +kernel) n287 n291
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n293 : RF1 68719476735 3039 13 3024 :=
+  rootFree1_split 16515072 (A' := inpA1 3031) (by decide +kernel) n286 n292
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n294 : RF1 68719476735 3039 13 3008 :=
+  rootFree1_split 1056964608 (A' := inpA1 3023) (by decide +kernel) n285 n293
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n295 : RF1 68719476735 3047 13 3040 :=
+  unavailable1 (i:=28) (j:=22) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n296 : RF1 68719476735 3051 13 3048 :=
+  unavailable1 (i:=24) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n297 : RF1 68719476735 3053 13 3052 :=
+  unavailable1 (i:=26) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n298 : RF1 68719476735 3054 13 3054 :=
+  unavailable1 (i:=24) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n299 : RF1 68719476735 3055 13 3054 :=
+  rootFree1_split 63 (A' := inpA1 3054) (by decide +kernel) n298 top3055
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n300 : RF1 68719476735 3055 13 3052 :=
+  rootFree1_split 4032 (A' := inpA1 3053) (by decide +kernel) n297 n299
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n301 : RF1 68719476735 3055 13 3048 :=
+  rootFree1_split 258048 (A' := inpA1 3051) (by decide +kernel) n296 n300
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n302 : RF1 68719476735 3055 13 3040 :=
+  rootFree1_split 16515072 (A' := inpA1 3047) (by decide +kernel) n295 n301
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n303 : RF1 68719476735 3059 13 3056 :=
+  unavailable1 (i:=18) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n304 : RF1 68719476735 3061 13 3060 :=
+  unavailable1 (i:=20) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n305 : RF1 68719476735 3062 13 3062 :=
+  unavailable1 (i:=18) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n306 : RF1 68719476735 3063 13 3062 :=
+  rootFree1_split 63 (A' := inpA1 3062) (by decide +kernel) n305 top3063
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n307 : RF1 68719476735 3063 13 3060 :=
+  rootFree1_split 4032 (A' := inpA1 3061) (by decide +kernel) n304 n306
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n308 : RF1 68719476735 3063 13 3056 :=
+  rootFree1_split 258048 (A' := inpA1 3059) (by decide +kernel) n303 n307
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n309 : RF1 68719476735 3065 13 3064 :=
+  unavailable1 (i:=12) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n310 : RF1 68719476735 3066 13 3066 :=
+  unavailable1 (i:=14) (j:=2) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n311 : RF1 68719476735 3067 13 3066 :=
+  rootFree1_split 63 (A' := inpA1 3066) (by decide +kernel) n310 top3067
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n312 : RF1 68719476735 3067 13 3064 :=
+  rootFree1_split 4032 (A' := inpA1 3065) (by decide +kernel) n309 n311
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n313 : RF1 68719476735 3068 13 3068 :=
+  unavailable1 (i:=6) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n314 : RF1 68719476735 3069 13 3068 :=
+  rootFree1_split 63 (A' := inpA1 3068) (by decide +kernel) n313 top3069
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n315 : RF1 68719476735 3071 13 3070 :=
+  rootFree1_split 63 (A' := inpA1 3070) (by decide +kernel) top3070 top3071
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n316 : RF1 68719476735 3071 13 3068 :=
+  rootFree1_split 4032 (A' := inpA1 3069) (by decide +kernel) n314 n315
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n317 : RF1 68719476735 3071 13 3064 :=
+  rootFree1_split 258048 (A' := inpA1 3067) (by decide +kernel) n312 n316
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n318 : RF1 68719476735 3071 13 3056 :=
+  rootFree1_split 16515072 (A' := inpA1 3063) (by decide +kernel) n308 n317
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n319 : RF1 68719476735 3071 13 3040 :=
+  rootFree1_split 1056964608 (A' := inpA1 3055) (by decide +kernel) n302 n318
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n320 : RF1 68719476735 3071 13 3008 :=
+  rootFree1_split 67645734912 (A' := inpA1 3039) (by decide +kernel) n294 n319
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n321 : RF1 68719476735 3071 13 2944 :=
+  rootFree1_split 1090785345 (A' := inpA1 3007) (by decide +kernel) n284 n320
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n322 : RF1 68719476735 3071 13 2816 :=
+  rootFree1_split 2181570690 (A' := inpA1 2943) (by decide +kernel) n283 n321
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n323 : RF1 68719476735 3071 13 2560 :=
+  rootFree1_split 4363141380 (A' := inpA1 2815) (by decide +kernel) n282 n322
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n324 : RF1 68719476735 3071 13 2048 :=
+  rootFree1_split 8726282760 (A' := inpA1 2559) (by decide +kernel) n281 n323
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n325 : RF1 68719476735 3327 13 3072 :=
+  unavailable1 (i:=3) (j:=2) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n326 : RF1 68719476735 3455 13 3328 :=
+  unavailable1 (i:=3) (j:=1) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n327 : RF1 68719476735 3519 13 3456 :=
+  unavailable1 (i:=9) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n328 : RF1 68719476735 3535 13 3520 :=
+  unavailable1 (i:=30) (j:=24) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n329 : RF1 68719476735 3543 13 3536 :=
+  unavailable1 (i:=30) (j:=18) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n330 : RF1 68719476735 3547 13 3544 :=
+  unavailable1 (i:=32) (j:=14) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n331 : RF1 68719476735 3549 13 3548 :=
+  unavailable1 (i:=30) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n332 : RF1 68719476735 3550 13 3550 :=
+  unavailable1 (i:=33) (j:=3) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n333 : RF1 68719476735 3551 13 3550 :=
+  rootFree1_split 63 (A' := inpA1 3550) (by decide +kernel) n332 top3551
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n334 : RF1 68719476735 3551 13 3548 :=
+  rootFree1_split 4032 (A' := inpA1 3549) (by decide +kernel) n331 n333
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n335 : RF1 68719476735 3551 13 3544 :=
+  rootFree1_split 258048 (A' := inpA1 3547) (by decide +kernel) n330 n334
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n336 : RF1 68719476735 3551 13 3536 :=
+  rootFree1_split 16515072 (A' := inpA1 3543) (by decide +kernel) n329 n335
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n337 : RF1 68719476735 3551 13 3520 :=
+  rootFree1_split 1056964608 (A' := inpA1 3535) (by decide +kernel) n328 n336
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n338 : RF1 68719476735 3559 13 3552 :=
+  unavailable1 (i:=28) (j:=22) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n339 : RF1 68719476735 3563 13 3560 :=
+  unavailable1 (i:=24) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n340 : RF1 68719476735 3565 13 3564 :=
+  unavailable1 (i:=26) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n341 : RF1 68719476735 3566 13 3566 :=
+  unavailable1 (i:=24) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n342 : RF1 68719476735 3567 13 3566 :=
+  rootFree1_split 63 (A' := inpA1 3566) (by decide +kernel) n341 top3567
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n343 : RF1 68719476735 3567 13 3564 :=
+  rootFree1_split 4032 (A' := inpA1 3565) (by decide +kernel) n340 n342
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n344 : RF1 68719476735 3567 13 3560 :=
+  rootFree1_split 258048 (A' := inpA1 3563) (by decide +kernel) n339 n343
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n345 : RF1 68719476735 3567 13 3552 :=
+  rootFree1_split 16515072 (A' := inpA1 3559) (by decide +kernel) n338 n344
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n346 : RF1 68719476735 3571 13 3568 :=
+  unavailable1 (i:=18) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n347 : RF1 68719476735 3573 13 3572 :=
+  unavailable1 (i:=20) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n348 : RF1 68719476735 3574 13 3574 :=
+  unavailable1 (i:=18) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n349 : RF1 68719476735 3575 13 3574 :=
+  rootFree1_split 63 (A' := inpA1 3574) (by decide +kernel) n348 top3575
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n350 : RF1 68719476735 3575 13 3572 :=
+  rootFree1_split 4032 (A' := inpA1 3573) (by decide +kernel) n347 n349
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n351 : RF1 68719476735 3575 13 3568 :=
+  rootFree1_split 258048 (A' := inpA1 3571) (by decide +kernel) n346 n350
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n352 : RF1 68719476735 3577 13 3576 :=
+  unavailable1 (i:=12) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n353 : RF1 68719476735 3578 13 3578 :=
+  unavailable1 (i:=14) (j:=2) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n354 : RF1 68719476735 3579 13 3578 :=
+  rootFree1_split 63 (A' := inpA1 3578) (by decide +kernel) n353 top3579
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n355 : RF1 68719476735 3579 13 3576 :=
+  rootFree1_split 4032 (A' := inpA1 3577) (by decide +kernel) n352 n354
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n356 : RF1 68719476735 3580 13 3580 :=
+  unavailable1 (i:=6) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n357 : RF1 68719476735 3581 13 3580 :=
+  rootFree1_split 63 (A' := inpA1 3580) (by decide +kernel) n356 top3581
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n358 : RF1 68719476735 3583 13 3582 :=
+  rootFree1_split 63 (A' := inpA1 3582) (by decide +kernel) top3582 top3583
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n359 : RF1 68719476735 3583 13 3580 :=
+  rootFree1_split 4032 (A' := inpA1 3581) (by decide +kernel) n357 n358
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n360 : RF1 68719476735 3583 13 3576 :=
+  rootFree1_split 258048 (A' := inpA1 3579) (by decide +kernel) n355 n359
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n361 : RF1 68719476735 3583 13 3568 :=
+  rootFree1_split 16515072 (A' := inpA1 3575) (by decide +kernel) n351 n360
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n362 : RF1 68719476735 3583 13 3552 :=
+  rootFree1_split 1056964608 (A' := inpA1 3567) (by decide +kernel) n345 n361
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n363 : RF1 68719476735 3583 13 3520 :=
+  rootFree1_split 67645734912 (A' := inpA1 3551) (by decide +kernel) n337 n362
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n364 : RF1 68719476735 3583 13 3456 :=
+  rootFree1_split 1090785345 (A' := inpA1 3519) (by decide +kernel) n327 n363
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n365 : RF1 68719476735 3583 13 3328 :=
+  rootFree1_split 2181570690 (A' := inpA1 3455) (by decide +kernel) n326 n364
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n366 : RF1 68719476735 3583 13 3072 :=
+  rootFree1_split 4363141380 (A' := inpA1 3327) (by decide +kernel) n325 n365
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n367 : RF1 68719476735 3711 13 3584 :=
+  unavailable1 (i:=8) (j:=7) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n368 : RF1 68719476735 3775 13 3712 :=
+  unavailable1 (i:=2) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n369 : RF1 68719476735 3791 13 3776 :=
+  unavailable1 (i:=30) (j:=24) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n370 : RF1 68719476735 3799 13 3792 :=
+  unavailable1 (i:=30) (j:=18) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n371 : RF1 68719476735 3803 13 3800 :=
+  unavailable1 (i:=32) (j:=14) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n372 : RF1 68719476735 3805 13 3804 :=
+  unavailable1 (i:=30) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n373 : RF1 68719476735 3806 13 3806 :=
+  unavailable1 (i:=33) (j:=3) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n374 : RF1 68719476735 3807 13 3806 :=
+  rootFree1_split 63 (A' := inpA1 3806) (by decide +kernel) n373 top3807
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n375 : RF1 68719476735 3807 13 3804 :=
+  rootFree1_split 4032 (A' := inpA1 3805) (by decide +kernel) n372 n374
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n376 : RF1 68719476735 3807 13 3800 :=
+  rootFree1_split 258048 (A' := inpA1 3803) (by decide +kernel) n371 n375
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n377 : RF1 68719476735 3807 13 3792 :=
+  rootFree1_split 16515072 (A' := inpA1 3799) (by decide +kernel) n370 n376
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n378 : RF1 68719476735 3807 13 3776 :=
+  rootFree1_split 1056964608 (A' := inpA1 3791) (by decide +kernel) n369 n377
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n379 : RF1 68719476735 3815 13 3808 :=
+  unavailable1 (i:=28) (j:=22) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n380 : RF1 68719476735 3819 13 3816 :=
+  unavailable1 (i:=24) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n381 : RF1 68719476735 3821 13 3820 :=
+  unavailable1 (i:=26) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n382 : RF1 68719476735 3822 13 3822 :=
+  unavailable1 (i:=24) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n383 : RF1 68719476735 3823 13 3822 :=
+  rootFree1_split 63 (A' := inpA1 3822) (by decide +kernel) n382 top3823
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n384 : RF1 68719476735 3823 13 3820 :=
+  rootFree1_split 4032 (A' := inpA1 3821) (by decide +kernel) n381 n383
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n385 : RF1 68719476735 3823 13 3816 :=
+  rootFree1_split 258048 (A' := inpA1 3819) (by decide +kernel) n380 n384
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n386 : RF1 68719476735 3823 13 3808 :=
+  rootFree1_split 16515072 (A' := inpA1 3815) (by decide +kernel) n379 n385
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n387 : RF1 68719476735 3827 13 3824 :=
+  unavailable1 (i:=18) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n388 : RF1 68719476735 3829 13 3828 :=
+  unavailable1 (i:=20) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n389 : RF1 68719476735 3830 13 3830 :=
+  unavailable1 (i:=18) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n390 : RF1 68719476735 3831 13 3830 :=
+  rootFree1_split 63 (A' := inpA1 3830) (by decide +kernel) n389 top3831
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n391 : RF1 68719476735 3831 13 3828 :=
+  rootFree1_split 4032 (A' := inpA1 3829) (by decide +kernel) n388 n390
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n392 : RF1 68719476735 3831 13 3824 :=
+  rootFree1_split 258048 (A' := inpA1 3827) (by decide +kernel) n387 n391
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n393 : RF1 68719476735 3833 13 3832 :=
+  unavailable1 (i:=12) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n394 : RF1 68719476735 3834 13 3834 :=
+  unavailable1 (i:=14) (j:=2) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n395 : RF1 68719476735 3835 13 3834 :=
+  rootFree1_split 63 (A' := inpA1 3834) (by decide +kernel) n394 top3835
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n396 : RF1 68719476735 3835 13 3832 :=
+  rootFree1_split 4032 (A' := inpA1 3833) (by decide +kernel) n393 n395
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n397 : RF1 68719476735 3836 13 3836 :=
+  unavailable1 (i:=6) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n398 : RF1 68719476735 3837 13 3836 :=
+  rootFree1_split 63 (A' := inpA1 3836) (by decide +kernel) n397 top3837
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n399 : RF1 68719476735 3839 13 3838 :=
+  rootFree1_split 63 (A' := inpA1 3838) (by decide +kernel) top3838 top3839
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n400 : RF1 68719476735 3839 13 3836 :=
+  rootFree1_split 4032 (A' := inpA1 3837) (by decide +kernel) n398 n399
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n401 : RF1 68719476735 3839 13 3832 :=
+  rootFree1_split 258048 (A' := inpA1 3835) (by decide +kernel) n396 n400
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n402 : RF1 68719476735 3839 13 3824 :=
+  rootFree1_split 16515072 (A' := inpA1 3831) (by decide +kernel) n392 n401
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n403 : RF1 68719476735 3839 13 3808 :=
+  rootFree1_split 1056964608 (A' := inpA1 3823) (by decide +kernel) n386 n402
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n404 : RF1 68719476735 3839 13 3776 :=
+  rootFree1_split 67645734912 (A' := inpA1 3807) (by decide +kernel) n378 n403
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n405 : RF1 68719476735 3839 13 3712 :=
+  rootFree1_split 1090785345 (A' := inpA1 3775) (by decide +kernel) n368 n404
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n406 : RF1 68719476735 3839 13 3584 :=
+  rootFree1_split 2181570690 (A' := inpA1 3711) (by decide +kernel) n367 n405
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n407 : RF1 68719476735 3903 13 3840 :=
+  unavailable1 (i:=1) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n408 : RF1 68719476735 3919 13 3904 :=
+  unavailable1 (i:=30) (j:=24) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n409 : RF1 68719476735 3927 13 3920 :=
+  unavailable1 (i:=30) (j:=18) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n410 : RF1 68719476735 3931 13 3928 :=
+  unavailable1 (i:=32) (j:=14) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n411 : RF1 68719476735 3933 13 3932 :=
+  unavailable1 (i:=30) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n412 : RF1 68719476735 3934 13 3934 :=
+  unavailable1 (i:=33) (j:=3) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n413 : RF1 68719476735 3935 13 3934 :=
+  rootFree1_split 63 (A' := inpA1 3934) (by decide +kernel) n412 top3935
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n414 : RF1 68719476735 3935 13 3932 :=
+  rootFree1_split 4032 (A' := inpA1 3933) (by decide +kernel) n411 n413
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n415 : RF1 68719476735 3935 13 3928 :=
+  rootFree1_split 258048 (A' := inpA1 3931) (by decide +kernel) n410 n414
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n416 : RF1 68719476735 3935 13 3920 :=
+  rootFree1_split 16515072 (A' := inpA1 3927) (by decide +kernel) n409 n415
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n417 : RF1 68719476735 3935 13 3904 :=
+  rootFree1_split 1056964608 (A' := inpA1 3919) (by decide +kernel) n408 n416
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n418 : RF1 68719476735 3943 13 3936 :=
+  unavailable1 (i:=28) (j:=22) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n419 : RF1 68719476735 3947 13 3944 :=
+  unavailable1 (i:=24) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n420 : RF1 68719476735 3949 13 3948 :=
+  unavailable1 (i:=26) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n421 : RF1 68719476735 3950 13 3950 :=
+  unavailable1 (i:=24) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n422 : RF1 68719476735 3951 13 3950 :=
+  rootFree1_split 63 (A' := inpA1 3950) (by decide +kernel) n421 top3951
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n423 : RF1 68719476735 3951 13 3948 :=
+  rootFree1_split 4032 (A' := inpA1 3949) (by decide +kernel) n420 n422
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n424 : RF1 68719476735 3951 13 3944 :=
+  rootFree1_split 258048 (A' := inpA1 3947) (by decide +kernel) n419 n423
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n425 : RF1 68719476735 3951 13 3936 :=
+  rootFree1_split 16515072 (A' := inpA1 3943) (by decide +kernel) n418 n424
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n426 : RF1 68719476735 3955 13 3952 :=
+  unavailable1 (i:=18) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n427 : RF1 68719476735 3957 13 3956 :=
+  unavailable1 (i:=20) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n428 : RF1 68719476735 3958 13 3958 :=
+  unavailable1 (i:=18) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n429 : RF1 68719476735 3959 13 3958 :=
+  rootFree1_split 63 (A' := inpA1 3958) (by decide +kernel) n428 top3959
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n430 : RF1 68719476735 3959 13 3956 :=
+  rootFree1_split 4032 (A' := inpA1 3957) (by decide +kernel) n427 n429
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n431 : RF1 68719476735 3959 13 3952 :=
+  rootFree1_split 258048 (A' := inpA1 3955) (by decide +kernel) n426 n430
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n432 : RF1 68719476735 3961 13 3960 :=
+  unavailable1 (i:=12) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n433 : RF1 68719476735 3962 13 3962 :=
+  unavailable1 (i:=14) (j:=2) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n434 : RF1 68719476735 3963 13 3962 :=
+  rootFree1_split 63 (A' := inpA1 3962) (by decide +kernel) n433 top3963
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n435 : RF1 68719476735 3963 13 3960 :=
+  rootFree1_split 4032 (A' := inpA1 3961) (by decide +kernel) n432 n434
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n436 : RF1 68719476735 3964 13 3964 :=
+  unavailable1 (i:=6) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n437 : RF1 68719476735 3965 13 3964 :=
+  rootFree1_split 63 (A' := inpA1 3964) (by decide +kernel) n436 top3965
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n438 : RF1 68719476735 3967 13 3966 :=
+  rootFree1_split 63 (A' := inpA1 3966) (by decide +kernel) top3966 top3967
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n439 : RF1 68719476735 3967 13 3964 :=
+  rootFree1_split 4032 (A' := inpA1 3965) (by decide +kernel) n437 n438
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n440 : RF1 68719476735 3967 13 3960 :=
+  rootFree1_split 258048 (A' := inpA1 3963) (by decide +kernel) n435 n439
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n441 : RF1 68719476735 3967 13 3952 :=
+  rootFree1_split 16515072 (A' := inpA1 3959) (by decide +kernel) n431 n440
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n442 : RF1 68719476735 3967 13 3936 :=
+  rootFree1_split 1056964608 (A' := inpA1 3951) (by decide +kernel) n425 n441
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n443 : RF1 68719476735 3967 13 3904 :=
+  rootFree1_split 67645734912 (A' := inpA1 3935) (by decide +kernel) n417 n442
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n444 : RF1 68719476735 3967 13 3840 :=
+  rootFree1_split 1090785345 (A' := inpA1 3903) (by decide +kernel) n407 n443
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n445 : RF1 68719476735 3983 13 3968 :=
+  unavailable1 (i:=30) (j:=24) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n446 : RF1 68719476735 3991 13 3984 :=
+  unavailable1 (i:=30) (j:=18) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n447 : RF1 68719476735 3995 13 3992 :=
+  unavailable1 (i:=32) (j:=14) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n448 : RF1 68719476735 3997 13 3996 :=
+  unavailable1 (i:=30) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n449 : RF1 68719476735 3998 13 3998 :=
+  unavailable1 (i:=33) (j:=3) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n450 : RF1 68719476735 3999 13 3998 :=
+  rootFree1_split 63 (A' := inpA1 3998) (by decide +kernel) n449 top3999
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n451 : RF1 68719476735 3999 13 3996 :=
+  rootFree1_split 4032 (A' := inpA1 3997) (by decide +kernel) n448 n450
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n452 : RF1 68719476735 3999 13 3992 :=
+  rootFree1_split 258048 (A' := inpA1 3995) (by decide +kernel) n447 n451
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n453 : RF1 68719476735 3999 13 3984 :=
+  rootFree1_split 16515072 (A' := inpA1 3991) (by decide +kernel) n446 n452
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n454 : RF1 68719476735 3999 13 3968 :=
+  rootFree1_split 1056964608 (A' := inpA1 3983) (by decide +kernel) n445 n453
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n455 : RF1 68719476735 4007 13 4000 :=
+  unavailable1 (i:=28) (j:=22) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n456 : RF1 68719476735 4011 13 4008 :=
+  unavailable1 (i:=24) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n457 : RF1 68719476735 4013 13 4012 :=
+  unavailable1 (i:=26) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n458 : RF1 68719476735 4014 13 4014 :=
+  unavailable1 (i:=24) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n459 : RF1 68719476735 4015 13 4014 :=
+  rootFree1_split 63 (A' := inpA1 4014) (by decide +kernel) n458 top4015
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n460 : RF1 68719476735 4015 13 4012 :=
+  rootFree1_split 4032 (A' := inpA1 4013) (by decide +kernel) n457 n459
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n461 : RF1 68719476735 4015 13 4008 :=
+  rootFree1_split 258048 (A' := inpA1 4011) (by decide +kernel) n456 n460
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n462 : RF1 68719476735 4015 13 4000 :=
+  rootFree1_split 16515072 (A' := inpA1 4007) (by decide +kernel) n455 n461
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n463 : RF1 68719476735 4019 13 4016 :=
+  unavailable1 (i:=18) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n464 : RF1 68719476735 4021 13 4020 :=
+  unavailable1 (i:=20) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n465 : RF1 68719476735 4022 13 4022 :=
+  unavailable1 (i:=18) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n466 : RF1 68719476735 4023 13 4022 :=
+  rootFree1_split 63 (A' := inpA1 4022) (by decide +kernel) n465 top4023
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n467 : RF1 68719476735 4023 13 4020 :=
+  rootFree1_split 4032 (A' := inpA1 4021) (by decide +kernel) n464 n466
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n468 : RF1 68719476735 4023 13 4016 :=
+  rootFree1_split 258048 (A' := inpA1 4019) (by decide +kernel) n463 n467
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n469 : RF1 68719476735 4025 13 4024 :=
+  unavailable1 (i:=12) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n470 : RF1 68719476735 4026 13 4026 :=
+  unavailable1 (i:=14) (j:=2) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n471 : RF1 68719476735 4027 13 4026 :=
+  rootFree1_split 63 (A' := inpA1 4026) (by decide +kernel) n470 top4027
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n472 : RF1 68719476735 4027 13 4024 :=
+  rootFree1_split 4032 (A' := inpA1 4025) (by decide +kernel) n469 n471
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n473 : RF1 68719476735 4028 13 4028 :=
+  unavailable1 (i:=6) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n474 : RF1 68719476735 4029 13 4028 :=
+  rootFree1_split 63 (A' := inpA1 4028) (by decide +kernel) n473 top4029
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n475 : RF1 68719476735 4031 13 4030 :=
+  rootFree1_split 63 (A' := inpA1 4030) (by decide +kernel) top4030 top4031
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n476 : RF1 68719476735 4031 13 4028 :=
+  rootFree1_split 4032 (A' := inpA1 4029) (by decide +kernel) n474 n475
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n477 : RF1 68719476735 4031 13 4024 :=
+  rootFree1_split 258048 (A' := inpA1 4027) (by decide +kernel) n472 n476
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n478 : RF1 68719476735 4031 13 4016 :=
+  rootFree1_split 16515072 (A' := inpA1 4023) (by decide +kernel) n468 n477
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n479 : RF1 68719476735 4031 13 4000 :=
+  rootFree1_split 1056964608 (A' := inpA1 4015) (by decide +kernel) n462 n478
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n480 : RF1 68719476735 4031 13 3968 :=
+  rootFree1_split 67645734912 (A' := inpA1 3999) (by decide +kernel) n454 n479
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n481 : RF1 68719476735 4047 13 4032 :=
+  unavailable1 (i:=30) (j:=24) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n482 : RF1 68719476735 4055 13 4048 :=
+  unavailable1 (i:=30) (j:=18) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n483 : RF1 68719476735 4059 13 4056 :=
+  unavailable1 (i:=32) (j:=14) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n484 : RF1 68719476735 4061 13 4060 :=
+  unavailable1 (i:=30) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n485 : RF1 68719476735 4062 13 4062 :=
+  unavailable1 (i:=33) (j:=3) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n486 : RF1 68719476735 4063 13 4062 :=
+  rootFree1_split 63 (A' := inpA1 4062) (by decide +kernel) n485 top4063
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n487 : RF1 68719476735 4063 13 4060 :=
+  rootFree1_split 4032 (A' := inpA1 4061) (by decide +kernel) n484 n486
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n488 : RF1 68719476735 4063 13 4056 :=
+  rootFree1_split 258048 (A' := inpA1 4059) (by decide +kernel) n483 n487
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n489 : RF1 68719476735 4063 13 4048 :=
+  rootFree1_split 16515072 (A' := inpA1 4055) (by decide +kernel) n482 n488
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n490 : RF1 68719476735 4063 13 4032 :=
+  rootFree1_split 1056964608 (A' := inpA1 4047) (by decide +kernel) n481 n489
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n491 : RF1 68719476735 4071 13 4064 :=
+  unavailable1 (i:=28) (j:=22) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n492 : RF1 68719476735 4075 13 4072 :=
+  unavailable1 (i:=24) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n493 : RF1 68719476735 4077 13 4076 :=
+  unavailable1 (i:=26) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n494 : RF1 68719476735 4078 13 4078 :=
+  unavailable1 (i:=24) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n495 : RF1 68719476735 4079 13 4078 :=
+  rootFree1_split 63 (A' := inpA1 4078) (by decide +kernel) n494 top4079
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n496 : RF1 68719476735 4079 13 4076 :=
+  rootFree1_split 4032 (A' := inpA1 4077) (by decide +kernel) n493 n495
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n497 : RF1 68719476735 4079 13 4072 :=
+  rootFree1_split 258048 (A' := inpA1 4075) (by decide +kernel) n492 n496
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n498 : RF1 68719476735 4079 13 4064 :=
+  rootFree1_split 16515072 (A' := inpA1 4071) (by decide +kernel) n491 n497
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n499 : RF1 68719476735 4083 13 4080 :=
+  unavailable1 (i:=18) (j:=12) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n500 : RF1 68719476735 4085 13 4084 :=
+  unavailable1 (i:=20) (j:=8) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n501 : RF1 68719476735 4086 13 4086 :=
+  unavailable1 (i:=18) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n502 : RF1 68719476735 4087 13 4086 :=
+  rootFree1_split 63 (A' := inpA1 4086) (by decide +kernel) n501 top4087
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n503 : RF1 68719476735 4087 13 4084 :=
+  rootFree1_split 4032 (A' := inpA1 4085) (by decide +kernel) n500 n502
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n504 : RF1 68719476735 4087 13 4080 :=
+  rootFree1_split 258048 (A' := inpA1 4083) (by decide +kernel) n499 n503
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n505 : RF1 68719476735 4089 13 4088 :=
+  unavailable1 (i:=12) (j:=6) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n506 : RF1 68719476735 4090 13 4090 :=
+  unavailable1 (i:=14) (j:=2) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n507 : RF1 68719476735 4091 13 4090 :=
+  rootFree1_split 63 (A' := inpA1 4090) (by decide +kernel) n506 top4091
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n508 : RF1 68719476735 4091 13 4088 :=
+  rootFree1_split 4032 (A' := inpA1 4089) (by decide +kernel) n505 n507
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n509 : RF1 68719476735 4092 13 4092 :=
+  unavailable1 (i:=6) (j:=0) (by decide) (by decide) (by decide) (by decide +kernel)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n510 : RF1 68719476735 4093 13 4092 :=
+  rootFree1_split 63 (A' := inpA1 4092) (by decide +kernel) n509 top4093
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n511 : RF1 68719476735 4095 13 4094 :=
+  rootFree1_split 63 (A' := inpA1 4094) (by decide +kernel) top4094 top4095
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n512 : RF1 68719476735 4095 13 4092 :=
+  rootFree1_split 4032 (A' := inpA1 4093) (by decide +kernel) n510 n511
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n513 : RF1 68719476735 4095 13 4088 :=
+  rootFree1_split 258048 (A' := inpA1 4091) (by decide +kernel) n508 n512
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n514 : RF1 68719476735 4095 13 4080 :=
+  rootFree1_split 16515072 (A' := inpA1 4087) (by decide +kernel) n504 n513
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n515 : RF1 68719476735 4095 13 4064 :=
+  rootFree1_split 1056964608 (A' := inpA1 4079) (by decide +kernel) n498 n514
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n516 : RF1 68719476735 4095 13 4032 :=
+  rootFree1_split 67645734912 (A' := inpA1 4063) (by decide +kernel) n490 n515
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n517 : RF1 68719476735 4095 13 3968 :=
+  rootFree1_split 1090785345 (A' := inpA1 4031) (by decide +kernel) n480 n516
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n518 : RF1 68719476735 4095 13 3840 :=
+  rootFree1_split 2181570690 (A' := inpA1 3967) (by decide +kernel) n444 n517
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n519 : RF1 68719476735 4095 13 3584 :=
+  rootFree1_split 4363141380 (A' := inpA1 3839) (by decide +kernel) n406 n518
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n520 : RF1 68719476735 4095 13 3072 :=
+  rootFree1_split 8726282760 (A' := inpA1 3583) (by decide +kernel) n366 n519
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n521 : RF1 68719476735 4095 13 2048 :=
+  rootFree1_split 17452565520 (A' := inpA1 3071) (by decide +kernel) n324 n520
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem n522 : RF1 68719476735 4095 13 0 :=
+  rootFree1_split 34905131040 (A' := inpA1 2047) (by decide +kernel) n280 n521
+
+theorem repairedFull : SubRefute 68719476735 13 1 := subRefute_of_from_all (subRefute1From_of_rootFree1 n522)
+end PEqualNP.Outside.V_meta_124955__k14.Search
+
+namespace PEqualNP.Outside.V_meta_124955__k14.Search
 section CircP
 open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
 theorem refute_core (C : Circuit) (hF : ∀ g ∈ C.gates, okGateN g) (hs : C.size ≤ 13) (hnot : uCount C.gates ≤ 1)
@@ -8447,7 +9631,7 @@ theorem refute_core (C : Circuit) (hF : ∀ g ∈ C.gates, okGateN g) (hs : C.si
     apply List.map_congr_left; intro p _; exact hrep p.1 p.2
   have hb := build_mono_u (build_mono (to_buildM C.gates hF hTARGET_proper.1 hTARGET_proper.2.1 12 X_FULL (avM CELL_FULL) hX_wlen hX_len hinv C.output hfin) hs) hnot
   rw [← hTARGET_proper.2.2] at hb
-  exact subG68719476735k13 hb
+  exact repairedFull hb
 
 end CircP
 end PEqualNP.Outside.V_meta_124955__k14.Search
