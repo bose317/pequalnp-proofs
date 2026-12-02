@@ -1628,6 +1628,98 @@ def stepF0 (cell target m60 guard : ℕ) (nk : ℕ) (nextB : ℕ → ℕ → Lis
         (Bool.rec (motive := fun _ => Bool) false (bOuter cell m60 guard false maxNext sz ls pz nextB ws ws [] 0)
           (Nat.beq (ncuts false ws) m60))
 
+
+namespace ReadOnce605
+structure Witness where
+  a : Nat
+  b : Nat
+  p : Nat
+  n : Nat
+  m1 : Nat
+  q1 : Nat
+  m2 : Nat
+  q2 : Nat
+
+def onlyWire (ws : List W) (a p n : Nat) : Bool :=
+  ws.all fun w => Nat.beq w.tt a || !(w.tt.testBit p && !w.tt.testBit n)
+
+def validate (t : Nat) (ws : List W) (w : Witness) : Bool :=
+  !(Nat.beq w.a w.b) && t.testBit w.p && !t.testBit w.n &&
+  !t.testBit w.m1 && t.testBit w.q1 && !t.testBit w.m2 && t.testBit w.q2 &&
+  onlyWire ws w.a w.p w.m1 && onlyWire ws w.a w.q1 w.n &&
+  onlyWire ws w.b w.p w.m2 && onlyWire ws w.b w.q2 w.n
+
+structure Layout where
+  width : Nat
+  low : Nat
+  high : Nat
+  col : Nat
+  rowLut : Nat
+  colLut : Nat
+  height : Nat
+
+def atlas (m : Nat) : Layout := if Nat.beq m 11451115 then ⟨6,0x3f,0x820820820820820,0x41041041041041,0x5d344d30b183040,0x5523c91c5,10⟩ else if Nat.beq m 784001966 then ⟨9,0x1ff,0x4020100804020100804020100,0x40201008040201008040201,0x1b6974d138d2c80c1,0x1d65550f247142,11⟩ else if Nat.beq m 50175937454 then ⟨12,0xfff,0x800800800800800800800800,0x1001001001001001001001,0x6da5d32c80c1,0x8e181f759554247142,8⟩ else if Nat.beq m 50176125824 then ⟨11,0x7ff,0x4008010020040080100200400,0x10020040080100200400801,0x1b6974d138d2c8,0x238607dd65550f247,9⟩ else if Nat.beq m 46182349547 then ⟨10,0x3ff,0x8020080200802008020080200,0x40100401004010040100401,0x5d344d30b183040,0x8e17de5523c91c5,10⟩ else if Nat.beq m 51254397935 then ⟨11,0x7ff,0x4008010020040080100200400,0x10020040080100200400801,0x1b6982c8183040,0x238607de759247142,9⟩ else if Nat.beq m 65447120700 then ⟨15,0x7fff,0x4000800100020004000800100020004000,0x1000200040008001000200040008001,0x1b69745038b203,0x238a181d7165543ca245102,9⟩ else if Nat.beq m 67628691328 then ⟨15,0x7fff,0x20004000800100020004000800100020004000,0x8001000200040008001000200040008001,0x6da5d345038d2c8,0x238a181f75c6565543ca247,10⟩ else if Nat.beq m 67628687422 then ⟨15,0x7fff,0x20004000800100020004000800100020004000,0x8001000200040008001000200040008001,0x6da5d345038d0c1,0x238a181f75c6565543c5102,10⟩ else if Nat.beq m 67628691390 then ⟨18,0x3ffff,0x800020000800020000800020000800020000800020000800020000,0x40001000040001000040001000040001000040001000040001,0x6da5d345038d2c80c1,0x8e28607dd71959550f2891c5102,12⟩ else ⟨0,0,0,0,0,0,0⟩
+
+structure Mark where
+  tt : Nat
+  mask : Nat
+  rows : Nat
+  cols : Nat
+
+def rowCol (c : Layout) (q : Nat) : Nat :=
+  stT (Nat.lor q (q >>> c.width)) fun a =>
+  stT (Nat.lor a (a >>> (2*c.width))) fun b =>
+  stT (Nat.lor b (b >>> (4*c.width))) fun d =>
+  Nat.land (if Nat.ble c.height 8 then d else Nat.lor d (d >>> (8*c.width))) c.low
+
+def cellAt (lut i : Nat) : Nat := (lut >>> (6*i)) &&& 63
+
+def witnessBetween (c : Layout) (a b : Mark) : Option Witness :=
+  stT (Nat.land a.rows b.rows) fun r =>
+  if r == 0 then none else
+    stT (Nat.land a.cols b.cols) fun col =>
+    if col == 0 then none else
+      stT (r.log2 / c.width) fun i =>
+      stT col.log2 fun j =>
+      stT (c.col <<< j) fun lone =>
+      let cm := c.low
+      let fromP := fun m => cellAt c.colLut (((m >>> (i*c.width)) &&& cm).log2)
+      let fromN := fun m => cellAt c.rowLut (((m &&& lone).log2) / c.width)
+      some ⟨a.tt,b.tt,cellAt c.rowLut i,cellAt c.colLut j,fromP a.mask,fromN a.mask,fromP b.mask,fromN b.mask⟩
+
+def clashes (c : Layout) (a : Mark) : List Mark → Option Witness
+  | [] => none
+  | b::rest => match witnessBetween c a b with
+    | some v => some v
+    | none => clashes c a rest
+
+def scan (c : Layout) (once : Nat) : List W → List Mark → Option Witness
+  | [], _ => none
+  | w::ws, seen =>
+    stT (Nat.land w.s0 once) fun v =>
+    if v == 0 then scan c once ws seen else
+      let low := c.high-c.col
+      stT (Nat.land c.high (Nat.lor v (Nat.add (Nat.land v low) low))) fun rows =>
+      stT (rowCol c v) fun cs =>
+      let a : Mark := ⟨w.tt,v,rows,cs⟩
+      match clashes c a seen with
+      | some hit => some hit
+      | none => scan c once ws (a::seen)
+
+def singles (ws : List W) : Nat → Nat → Nat :=
+  List.rec (motive := fun _ => Nat → Nat → Nat) (fun a both => Nat.xor a both)
+    (fun w _ k a both => stT (Nat.lor a w.s0) fun u => stT (Nat.lor both (Nat.land a w.s0)) fun d => k u d) ws
+
+def hint (m : Nat) (ws : List W) : Option Witness :=
+  let c := atlas m
+  if c.width == 0 then none else stT (singles ws 0 0) fun one => scan c one ws []
+
+def block (m t k : Nat) (ws : List W) : Bool :=
+  Nat.ble 5 k && Nat.beq (lenW ws) (Nat.succ k) &&
+    (match hint m ws with | none => false | some v => validate t ws v)
+
+
+end ReadOnce605
 def noptF (cell target ngoal m60 guard : ℕ) : ℕ → ℕ → ℕ → ℕ → List W → Bool :=
   Nat.rec (motive := fun _ => ℕ → ℕ → ℕ → List W → Bool)
     (fun _ _ _ ws => isGoalW target ws)
@@ -1638,12 +1730,20 @@ def noptF (cell target ngoal m60 guard : ℕ) : ℕ → ℕ → ℕ → ℕ → 
           Nat.rec (motive := fun _ => ℕ → ℕ → ℕ → List W → Bool)
             (fun nu _ _ ws => reach2W (!Nat.beq nu 0) cell target ngoal ws)
             (fun k2 _ nu ls pz ws =>
-              Bool.rec (motive := fun _ => Bool)
+              if ReadOnce605.block cell target (k2 + 3) ws then false else Bool.rec (motive := fun _ => Bool)
                 (stepF cell target m60 guard (Nat.succ (Nat.succ k2)) (ih nu) (ih (Nat.sub nu 1)) ls pz ws)
                 (stepF0 cell target m60 guard (Nat.succ (Nat.succ k2)) (ih 0) ls pz ws)
                 (Nat.beq nu 0))
             k1)
         k)
+
+theorem quad_step (cell target ngoal m60 guard k nu ls pz : Nat) (ws : List W) :
+  noptF cell target ngoal m60 guard (k + 3) nu ls pz ws =
+    (if ReadOnce605.block cell target (k + 3) ws then false else
+      Bool.rec (motive := fun _ => Bool)
+        (stepF cell target m60 guard (k + 2) (noptF cell target ngoal m60 guard (k + 2) nu) (noptF cell target ngoal m60 guard (k + 2) (Nat.sub nu 1)) ls pz ws)
+        (stepF0 cell target m60 guard (k + 2) (noptF cell target ngoal m60 guard (k + 2) 0) ls pz ws)
+        (Nat.beq nu 0)) := rfl
 
 def rOfW (pre mid post : List W) : List W := pre.reverse ++ (mid.reverse ++ post)
 
@@ -1880,12 +1980,12 @@ theorem expand_refute (cell target ngoal m60 guard k nu : ℕ) (L : List St)
     L.all (fun s => !noptF cell target ngoal m60 guard (k + 3) nu s.ls s.pz s.ws) = true := by
   rw [List.all_eq_true]; intro s hs
   have hng : isGoalW target s.ws = false := by simpa using List.all_eq_true.mp h1 s hs
+  rw [quad_step]
+  by_cases hcut : ReadOnce605.block cell target (k + 3) s.ws = true
+  · simp [hcut]
+  rw [if_neg hcut]
   cases hnu : Nat.beq nu 0
-  · change Bool.not (Bool.rec (motive := fun _ => Bool)
-      (stepF cell target m60 guard (k + 2) (noptF cell target ngoal m60 guard (k + 2) nu) (noptF cell target ngoal m60 guard (k + 2) (Nat.sub nu 1)) s.ls s.pz s.ws)
-      (stepF0 cell target m60 guard (k + 2) (noptF cell target ngoal m60 guard (k + 2) 0) s.ls s.pz s.ws)
-      (Nat.beq nu 0)) = true
-    rw [hnu]; simp only [Bool.not_eq_true']
+  · simp only [Bool.not_eq_true']
     rw [stepF_eq, hng, Bool.false_or]
     cases hb : (kidsLB cell m60 guard (k + 2) s).any (fun c => noptF cell target ngoal m60 guard (k + 2) nu c.ls c.pz c.ws)
     · cases hu : (kidsLU cell m60 guard (k + 2) s).any (fun c => noptF cell target ngoal m60 guard (k + 2) (Nat.sub nu 1) c.ls c.pz c.ws)
@@ -1904,11 +2004,7 @@ theorem expand_refute (cell target ngoal m60 guard k nu : ℕ) (L : List St)
       have hm : c ∈ L.flatMap (kidsLB cell m60 guard (k + 2)) := List.mem_flatMap.mpr ⟨s, hs, hc⟩
       have := List.all_eq_true.mp hB c hm
       simp [hnc] at this
-  · change Bool.not (Bool.rec (motive := fun _ => Bool)
-      (stepF cell target m60 guard (k + 2) (noptF cell target ngoal m60 guard (k + 2) nu) (noptF cell target ngoal m60 guard (k + 2) (Nat.sub nu 1)) s.ls s.pz s.ws)
-      (stepF0 cell target m60 guard (k + 2) (noptF cell target ngoal m60 guard (k + 2) 0) s.ls s.pz s.ws)
-      (Nat.beq nu 0)) = true
-    rw [hnu]; simp only [Bool.not_eq_true']
+  · simp only [Bool.not_eq_true']
     rw [stepF0_eq, hng, Bool.false_or]
     cases h : (kidsL0 cell m60 guard (k + 2) s).any (fun c => noptF cell target ngoal m60 guard (k + 2) 0 c.ls c.pz c.ws)
     · rfl
@@ -3811,6 +3907,144 @@ lemma step_kidsL {M target : ℕ} {avM_fn : ℕ → Finset ℕ} {pairs : List (�
       simp only [hnu_pos, Bool.false_eq_true, ↓reduceIte]
       exact ⟨true, nu', ⟨z, cpz, cws⟩, hmem_lu, by simp at hnu_eq; exact hnu_eq, zs', hle', hnd_c, hwfc, hstep_inv, hfc ▸ htl_por'⟩
 
+
+namespace ReadOnce605
+abbrev Pos (t : Nat) := {p : Nat // t.testBit p = true}
+abbrev Neg (t : Nat) := {n : Nat // t.testBit n = false}
+structure Coloring (t : Nat) (s : Finset Nat) where
+  f : Pos t → Neg t → Nat
+  inside : ∀ p n, f p n ∈ s
+  pos : ∀ p n, (f p n).testBit p.val = true
+  neg : ∀ p n, (f p n).testBit n.val = false
+  rect : ∀ p n q m, f p n = f q m → f p m = f p n
+
+theorem splitColor {s : Finset Nat} {t a b z : Nat} {rest : Finset Nat}
+    (hs : s = insert a (insert b rest)) (ha : a ∉ rest) (hb : b ∉ rest)
+    (c : Coloring t (insert z rest))
+    (κ : Pos t → Neg t → Nat) (choice : ∀ p n, κ p n = a ∨ κ p n = b)
+    (rectangle : ∀ p n q m, κ p n = κ q m → κ p m = κ p n)
+    (bits : ∀ p n, c.f p n = z → (κ p n).testBit p.val = true ∧ (κ p n).testBit n.val = false) :
+    Nonempty (Coloring t s) := by
+  let g (p : Pos t) (n : Neg t) := if c.f p n = z then κ p n else c.f p n
+  have hg (p : Pos t) (n : Neg t) (hz : c.f p n ≠ z) : c.f p n ∈ rest :=
+    (Finset.mem_insert.mp (c.inside p n)).resolve_left hz
+  have hnot (p : Pos t) (n : Neg t) : κ p n ∉ rest := by
+    rcases choice p n with h | h <;> simpa only [h] using (by first | exact ha | exact hb)
+  refine ⟨⟨g, ?_, ?_, ?_, ?_⟩⟩
+  · intro p n; rw [hs]; dsimp [g]; split_ifs with h
+    · rcases choice p n with v | v <;> simp [v]
+    · exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (hg p n h))
+  · intro p n; dsimp [g]; split_ifs with h
+    · exact (bits p n h).1
+    · exact c.pos p n
+  · intro p n; dsimp [g]; split_ifs with h
+    · exact (bits p n h).2
+    · exact c.neg p n
+  · intro p n q m eq
+    by_cases u : c.f p n = z <;> by_cases v : c.f q m = z
+    · have same := c.rect p n q m (u.trans v.symm)
+      simpa only [g, u, same, ite_true] using rectangle p n q m (by simpa only [g,u,v,ite_true] using eq)
+    · have h : κ p n = c.f q m := by simpa only [g,u,v,ite_true,ite_false] using eq
+      exact False.elim (hnot p n (h ▸ hg q m v))
+    · have h : c.f p n = κ q m := by simpa only [g,u,v,ite_true,ite_false] using eq
+      exact False.elim (hnot q m (h ▸ hg p n u))
+    · have h : c.f p n = c.f q m := by simpa only [g,u,v,ite_false] using eq
+      have cross := c.rect p n q m h
+      simp only [g, cross, u, ite_false]
+
+theorem tightColor {M t nu : Nat} {zs : List Nat} {s : Finset Nat}
+    (h : liveTrace (bopM M) (uopM M) t nu zs s) (hc : s.card = zs.length+1) :
+    Nonempty (Coloring t s) := by
+  induction zs generalizing nu s with
+  | nil =>
+    change s = {t} at h
+    exact ⟨⟨fun _ _ => t, fun _ _ => by simp [h], fun p _ => p.property, fun _ n => n.property, fun _ _ _ _ _ => rfl⟩⟩
+  | cons z zs ih =>
+    rcases h with ⟨_, isU, ⟨A, rest, hok, hout, hs, rfl⟩, tail⟩
+    have hz : z ∉ rest := fun h => hout (hs ▸ Finset.mem_union_right _ h)
+    have hu := Finset.card_union_le A rest
+    cases isU
+    · simp only [stepOk, Bool.false_eq_true, ↓reduceIte] at hok
+      rcases hok with ⟨a,b,hab,rfl,op⟩
+      have ht := liveTrace_card tail; rw [Finset.card_insert_of_notMem hz] at ht
+      have hs' : s = insert a (insert b rest) := by rw [hs]; ext x; simp
+      have hup := Finset.card_insert_le a ({b} : Finset Nat)
+      simp only [Finset.card_singleton] at hup
+      have hc' : (insert z rest).card = zs.length+1 := by
+        rw [Finset.card_insert_of_notMem hz]; rw [hs] at hc; simp only [List.length_cons] at hc; omega
+      have hsize : s.card = rest.card+2 := by rw [Finset.card_insert_of_notMem hz] at hc'; simp only [List.length_cons] at hc; omega
+      have ha : a ∉ rest := by
+        intro hh; have h : a ∈ insert b rest := Finset.mem_insert_of_mem hh
+        rw [hs',Finset.insert_eq_of_mem h] at hsize
+        have := Finset.card_insert_le b rest; omega
+      have hb : b ∉ rest := by
+        intro hh; rw [hs',Finset.insert_eq_of_mem hh] at hsize
+        have := Finset.card_insert_le a rest; omega
+      obtain ⟨c⟩ := ih tail hc'
+      have hop := (Finset.mem_filter.mp op).1
+      rcases Finset.mem_insert.mp hop with e | e
+      · subst z
+        apply splitColor hs' ha hb c (fun _ n => if a.testBit n.val then b else a)
+        · intro p n; cases a.testBit n.val <;> simp
+        · intro p n q m e; exact e.symm
+        · intro p n e
+          have hp := c.pos p n; have hn := c.neg p n
+          rw [e,Nat.testBit_and] at hp hn
+          cases ap : a.testBit p.val <;> cases an : a.testBit n.val <;> simp_all
+      · have ee := Finset.mem_singleton.mp e; subst z
+        apply splitColor hs' ha hb c (fun p _ => if a.testBit p.val then a else b)
+        · intro p n; cases a.testBit p.val <;> simp
+        · intro p n q m e; rfl
+        · intro p n e
+          have hp := c.pos p n; have hn := c.neg p n
+          rw [e,Nat.testBit_or] at hp hn
+          cases ap : a.testBit p.val <;> cases an : a.testBit n.val <;> simp_all
+    · simp only [stepOk, ↓reduceIte] at hok
+      rcases hok with ⟨a,rfl,_⟩
+      rcases tail with ⟨_,_,tail'⟩
+      have ht := liveTrace_card tail'; rw [Finset.card_insert_of_notMem hz] at ht
+      rw [hs] at hc; simp only [Finset.card_singleton, List.length_cons] at hu hc; omega
+theorem noWitness {t : Nat} {ws : List W} {v : Witness} (h : validate t ws v = true)
+    (c : Coloring t (ws.map W.tt).toFinset) : False := by
+  simp only [validate, Bool.and_eq_true, Bool.not_eq_true'] at h
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hab,hp⟩,hn⟩,hm1⟩,hq1⟩,hm2⟩,hq2⟩,u1⟩,u2⟩,v1⟩,v2⟩ := h
+  have owner {a : Nat} (p : Pos t) (n : Neg t) (one : onlyWire ws a p.val n.val = true) : c.f p n = a := by
+    obtain ⟨w,hw,hh⟩ := List.mem_map.mp (List.mem_toFinset.mp (c.inside p n))
+    have hv := List.all_eq_true.mp one w hw
+    rw [hh] at hv
+    simpa only [c.pos, c.neg, Bool.not_false, Bool.true_and, Bool.not_true, Bool.or_false, Nat.beq_eq] using hv
+  let p : Pos t := ⟨v.p,hp⟩
+  let n : Neg t := ⟨v.n,hn⟩
+  let m1 : Neg t := ⟨v.m1,hm1⟩
+  let q1 : Pos t := ⟨v.q1,hq1⟩
+  let m2 : Neg t := ⟨v.m2,hm2⟩
+  let q2 : Pos t := ⟨v.q2,hq2⟩
+  have A := (c.rect p m1 q1 n ((owner p m1 u1).trans (owner q1 n u2).symm)).trans (owner p m1 u1)
+  have B := (c.rect p m2 q2 n ((owner p m2 v1).trans (owner q2 n v2).symm)).trans (owner p m2 v1)
+  have ne : v.a ≠ v.b := by intro e; simp [e] at hab
+  exact ne (A.symm.trans B)
+
+
+theorem block_sound {M t k nu ls : Nat} {ws : List W} {zs : List Nat}
+    (hn : (ws.map W.tt).Nodup) (hl : zs.length ≤ k)
+    (tr : livePor (bopM M) (uopM M) t nu ls zs (ws.map W.tt).toFinset) :
+    ¬ block M t k ws = true := by
+  intro h
+  simp only [block,Bool.and_eq_true] at h
+  obtain ⟨⟨_,hsize⟩,hbad⟩ := h
+  have hcard : (ws.map W.tt).toFinset.card = k+1 := by
+    rw [List.toFinset_card_of_nodup hn,List.length_map]
+    simpa only [lenW_eq,Nat.beq_eq] using hsize
+  have trace := livePor_to_trace tr
+  have hc := liveTrace_card trace
+  have hlen : (ws.map W.tt).toFinset.card = zs.length+1 := by omega
+  obtain ⟨c⟩ := tightColor trace hlen
+  cases e : hint M ws with
+  | none => simp [e] at hbad
+  | some v => exact noWitness (by simpa [e] using hbad) c
+
+end ReadOnce605
+
 theorem noptF_complete {M target : ℕ} {avM_fn : ℕ → Finset ℕ} {pairs : List (ℕ × ℕ)} {lanes : List (ℕ × ℕ)}
     {nuL : ℕ}
     (ht0 : target ≠ 0) (ht1 : target ≠ M)
@@ -3843,6 +4077,7 @@ theorem noptF_complete {M target : ℕ} {avM_fn : ℕ → Finset ℕ} {pairs : L
         exact reach2W_complete hnd (fun w hw => (hwf w hw).sub) ht0 ht1 (livePor_to_trace hpor) hle
       | succ k =>
         intro nu ls pz zs ws hnd hwf hinv hpor hle
+        rw [quad_step, if_neg (ReadOnce605.block_sound hnd hle hpor)]
         change Bool.rec (motive := fun _ => Bool)
           (stepF M target (2 ^ pairs.length - 1) (packedGuard lanes.length) (k + 2)
             (noptF M target (M ^^^ target) (2 ^ pairs.length - 1) (packedGuard lanes.length) (k + 2) nu)
@@ -5351,11 +5586,89 @@ def U3 := ([s3] : List St).flatMap (kidsLU 50175937454 7922816251426433759354395
 set_option maxRecDepth 100000 in
 def fU3 (s : St) := !noptF 50175937454 210241802 49965695652 79228162514264337593543950335 9150170671482912 9 0 s.ls s.pz s.ws
 set_option maxRecDepth 100000 in
-def B4 := ([s4] : List St).flatMap (kidsLB 50175937454 79228162514264337593543950335 9150170671482912 9)
+def v9 : W := ⟨0xbae,0xffffffffffff,0xf00f00f00f00f00f00f00f,0xff0ff0ff0ff0,0xf00f00f00fff0ff0ff0ff0,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v10 : W := ⟨0xb8002e,0xffffff000000ffffff,0x33033033033033033033033,0xfccfcc000000fccfcc,0x33033fccfcc033033fccfcc,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v11 : W := ⟨0x2e00002e,0xffffff000000000000ffffff,0xc30c30c30c30c30c30c30c3,0xf3cf3c000000000000f3cf3c,0xf3cf3c0c30c30c30c3f3cf3c,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v12 : W := ⟨0x820800ae,0xfff000000ffffff,0x147147147147147147147147,0xeb8000000eb8eb8,0x147147147eb8147147eb8eb8,0x1000000000000,0x0,0x1000000000000⟩
+set_option maxRecDepth 100000 in
+def v13 : W := ⟨0x10410012e,0xfff000000000fffffffff,0x213213213213213213213213,0xdec000000000decdecdec,0x213dec213213213decdecdec,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v14 : W := ⟨0x20820022e,0xfff000000000000000ffffff,0x42b42b42b42b42b42b42b42b,0xbd4000000000000000bd4bd4,0xbd442b42b42b42b42bbd4bd4,0x1000000,0x0,0x1000000⟩
+set_option maxRecDepth 100000 in
+def v15 : W := ⟨0x82080082e,0xfff000fff000ffffff,0x883883883883883883883883,0x77c00077c00077c77c,0x88388377c88377c88377c77c,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v16 : W := ⟨0xb80b80,0xffffffffffff000000,0x3c03c03c03c03c03c03c03c,0xfc3fc3fc3fc3000000,0x3c03cfc3fc3fc3fc303c03c,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v17 : W := ⟨0x2e000b80,0xffffff000000ffffff000000,0xcc0cc0cc0cc0cc0cc0cc0cc,0xf33f33000000f33f33000000,0xf33f330cc0ccf33f330cc0cc,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v18 : W := ⟨0x82080b82,0xfffffffff000fff,0x14c14c14c14c14c14c14c14c,0xeb3eb3eb3000eb3,0x14c14c14ceb3eb3eb314ceb3,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v19 : W := ⟨0x104100b84,0xfff000000ffffff000000,0x21d21d21d21d21d21d21d21d,0xde2000000de2de2000000,0x21dde221d21dde2de221d21d,0x1000000000,0x0,0x1000000000⟩
+set_option maxRecDepth 100000 in
+def v20 : W := ⟨0x208200b88,0xfff000000000fffffffff000,0x42c42c42c42c42c42c42c42c,0xbd3000000000bd3bd3bd3000,0xbd342c42c42cbd3bd3bd342c,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v21 : W := ⟨0x820800ba0,0xfff000ffffff000000,0x88e88e88e88e88e88e88e88e,0x771000771771000000,0x88e88e77188e77177188e88e,0x1000,0x0,0x1000⟩
+set_option maxRecDepth 100000 in
+def v22 : W := ⟨0x2eb80000,0xffffffffffff000000000000,0xf00f00f00f00f00f00f00f0,0xf0ff0ff0ff0f000000000000,0xf0ff0ff0ff0f0f00f00f00f0,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v23 : W := ⟨0x82b80082,0xffffff000000000fff,0x174174174174174174174174,0xe8be8b000000000e8b,0x174174e8be8b174174174e8b,0x40000000000,0x0,0x40000000000⟩
+set_option maxRecDepth 100000 in
+def v24 : W := ⟨0x104b80104,0xfffffffff000fff000000,0x231231231231231231231231,0xdcedcedce000dce000000,0x231dcedcedce231dce231231,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v25 : W := ⟨0x208b80208,0xfff000ffffff000000fff000,0x438438438438438438438438,0xbc7000bc7bc7000000bc7000,0xbc7438bc7bc7438438bc7438,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v26 : W := ⟨0x820b80820,0xfffffffff000000000,0x8b28b28b28b28b28b28b28b2,0x74d74d74d000000000,0x8b28b274d74d74d8b28b28b2,0x40,0x0,0x40⟩
+set_option maxRecDepth 100000 in
+def v27 : W := ⟨0xae080082,0xffffff000fff000000000fff,0x1c41c41c41c41c41c41c41c4,0xe3be3b000e3b000000000e3b,0xe3be3b1c4e3b1c41c41c4e3b,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v28 : W := ⟨0x12e100104,0xffffff000000000fff000000,0x2d12d12d12d12d12d12d12d1,0xd2ed2e000000000d2e000000,0xd2ed2e2d12d12d1d2e2d12d1,0x40000000,0x0,0x40000000⟩
+set_option maxRecDepth 100000 in
+def v29 : W := ⟨0x22e200208,0xffffff000000000000fff000,0x4e84e84e84e84e84e84e84e8,0xb17b17000000000000b17000,0xb17b174e84e84e84e8b174e8,0x40000,0x0,0x40000⟩
+set_option maxRecDepth 100000 in
+def v30 : W := ⟨0x82e800820,0xfffffffff000fff000000000,0x8c28c28c28c28c28c28c28c2,0x73d73d73d00073d000000000,0x73d73d73d8c273d8c28c28c2,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v31 : W := ⟨0x186180186,0xfff000fff000fff000fff,0x355355355355355355355355,0xcaa000caa000caa000caa,0x355caa355caa355caa355caa,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v32 : W := ⟨0x28a28028a,0xfff000000fff000000ffffff,0x56c56c56c56c56c56c56c56c,0xa93000000a93000000a93a93,0xa9356c56ca9356c56ca93a93,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v33 : W := ⟨0x8a28808a2,0xfffffffff000000fff,0x9c69c69c69c69c69c69c69c6,0x639639639000000639,0x9c69c66396396399c69c6639,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v34 : W := ⟨0x30c30030c,0xffffff000000000ffffff000,0x639639639639639639639639,0x9c69c60000000009c69c6000,0x9c69c66396396399c69c6639,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v35 : W := ⟨0x924900924,0xffffff000ffffff000000,0xa93a93a93a93a93a93a93a93,0x56c56c00056c56c000000,0xa9356c56ca9356c56ca93a93,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v36 : W := ⟨0xa28a00a28,0xfff000fff000fff000fff000,0xcaacaacaacaacaacaacaacaa,0x355000355000355000355000,0x355caa355caa355caa355caa,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def B4 : List St := [⟨0xbae,0x20861860861860,[v9,w0,w2,w3,w5,w6,w7,w8]⟩,⟨0xbae,0x21860861860860,[v9,w1,w2,w3,w5,w6,w7,w8]⟩,⟨0xbae,0x20860860860860,[v9,w0,w1,w2,w3,w5,w6,w7,w8]⟩,⟨0xb8002e,0x20861860861860,[v10,w0,w1,w3,w5,w6,w7,w8]⟩,⟨0xb8002e,0x21821861861820,[v10,w2,w1,w3,w5,w6,w7,w8]⟩,⟨0xb8002e,0x20821860861820,[v10,w0,w2,w1,w3,w5,w6,w7,w8]⟩,⟨0x2e00002e,0x20861860861860,[v11,w0,w1,w2,w5,w6,w7,w8]⟩,⟨0x2e00002e,0x21861821821860,[v11,w3,w1,w2,w5,w6,w7,w8]⟩,⟨0x2e00002e,0x20861820821860,[v11,w0,w3,w1,w2,w5,w6,w7,w8]⟩,⟨0x820800ae,0x20861860861860,[v12,w0,w1,w2,w3,w6,w7,w8]⟩,⟨0x10410012e,0x21861861861860,[v13,w1,w2,w3,w5,w7,w8]⟩,⟨0x10410012e,0x20861860861860,[v13,w0,w1,w2,w3,w5,w7,w8]⟩,⟨0x10410012e,0x21860821861860,[v13,w6,w1,w2,w3,w5,w7,w8]⟩,⟨0x10410012e,0x20860820861860,[v13,w0,w6,w1,w2,w3,w5,w7,w8]⟩,⟨0x20820022e,0x20861860861860,[v14,w0,w1,w2,w3,w5,w6,w8]⟩,⟨0x82080082e,0x21861861861860,[v15,w1,w2,w3,w5,w6,w7]⟩,⟨0x82080082e,0x20861860861860,[v15,w0,w1,w2,w3,w5,w6,w7]⟩,⟨0x82080082e,0x21861861860820,[v15,w8,w1,w2,w3,w5,w6,w7]⟩,⟨0x82080082e,0x20861860860820,[v15,w0,w8,w1,w2,w3,w5,w6,w7]⟩,⟨0xb80b80,0x21860861860860,[v16,w1,w0,w3,w5,w6,w7,w8]⟩,⟨0xb80b80,0x21821861861820,[v16,w2,w0,w3,w5,w6,w7,w8]⟩,⟨0xb80b80,0x21820861860820,[v16,w1,w2,w0,w3,w5,w6,w7,w8]⟩,⟨0x2e000b80,0x21860861860860,[v17,w1,w0,w2,w5,w6,w7,w8]⟩,⟨0x2e000b80,0x21861821821860,[v17,w3,w0,w2,w5,w6,w7,w8]⟩,⟨0x2e000b80,0x21860821820860,[v17,w1,w3,w0,w2,w5,w6,w7,w8]⟩,⟨0x82080b82,0x21861861861860,[v18,w0,w2,w3,w6,w7,w8]⟩,⟨0x82080b82,0x21860861860860,[v18,w1,w0,w2,w3,w6,w7,w8]⟩,⟨0x82080b82,0x20821861861860,[v18,w5,w0,w2,w3,w6,w7,w8]⟩,⟨0x82080b82,0x20820861860860,[v18,w1,w5,w0,w2,w3,w6,w7,w8]⟩,⟨0x104100b84,0x21860861860860,[v19,w1,w0,w2,w3,w5,w7,w8]⟩,⟨0x208200b88,0x21861861861860,[v20,w0,w2,w3,w5,w6,w8]⟩,⟨0x208200b88,0x21860861860860,[v20,w1,w0,w2,w3,w5,w6,w8]⟩,⟨0x208200b88,0x21861860821860,[v20,w7,w0,w2,w3,w5,w6,w8]⟩,⟨0x208200b88,0x21860860820860,[v20,w1,w7,w0,w2,w3,w5,w6,w8]⟩,⟨0x820800ba0,0x21860861860860,[v21,w1,w0,w2,w3,w5,w6,w7]⟩,⟨0x2eb80000,0x21821861861820,[v22,w2,w0,w1,w5,w6,w7,w8]⟩,⟨0x2eb80000,0x21861821821860,[v22,w3,w0,w1,w5,w6,w7,w8]⟩,⟨0x2eb80000,0x21821821821820,[v22,w2,w3,w0,w1,w5,w6,w7,w8]⟩,⟨0x82b80082,0x21821861861820,[v23,w2,w0,w1,w3,w6,w7,w8]⟩,⟨0x104b80104,0x21861861861860,[v24,w0,w1,w3,w5,w7,w8]⟩,⟨0x104b80104,0x21821861861820,[v24,w2,w0,w1,w3,w5,w7,w8]⟩,⟨0x104b80104,0x21860821861860,[v24,w6,w0,w1,w3,w5,w7,w8]⟩,⟨0x104b80104,0x21820821861820,[v24,w2,w6,w0,w1,w3,w5,w7,w8]⟩,⟨0x208b80208,0x21861861861860,[v25,w0,w1,w3,w5,w6,w8]⟩,⟨0x208b80208,0x21821861861820,[v25,w2,w0,w1,w3,w5,w6,w8]⟩,⟨0x208b80208,0x21861860821860,[v25,w7,w0,w1,w3,w5,w6,w8]⟩,⟨0x208b80208,0x21821860821820,[v25,w2,w7,w0,w1,w3,w5,w6,w8]⟩,⟨0x820b80820,0x21821861861820,[v26,w2,w0,w1,w3,w5,w6,w7]⟩,⟨0xae080082,0x21861861861860,[v27,w0,w1,w2,w6,w7,w8]⟩,⟨0xae080082,0x21861821821860,[v27,w3,w0,w1,w2,w6,w7,w8]⟩,⟨0xae080082,0x20821861861860,[v27,w5,w0,w1,w2,w6,w7,w8]⟩,⟨0xae080082,0x20821821821860,[v27,w3,w5,w0,w1,w2,w6,w7,w8]⟩,⟨0x12e100104,0x21861821821860,[v28,w3,w0,w1,w2,w5,w7,w8]⟩,⟨0x22e200208,0x21861821821860,[v29,w3,w0,w1,w2,w5,w6,w8]⟩,⟨0x82e800820,0x21861861861860,[v30,w0,w1,w2,w5,w6,w7]⟩,⟨0x82e800820,0x21861821821860,[v30,w3,w0,w1,w2,w5,w6,w7]⟩,⟨0x82e800820,0x21861861860820,[v30,w8,w0,w1,w2,w5,w6,w7]⟩,⟨0x82e800820,0x21861821820820,[v30,w3,w8,w0,w1,w2,w5,w6,w7]⟩,⟨0x186180186,0x20821861861860,[v31,w5,w0,w1,w2,w3,w7,w8]⟩,⟨0x186180186,0x21860821861860,[v31,w6,w0,w1,w2,w3,w7,w8]⟩,⟨0x186180186,0x20820821861860,[v31,w5,w6,w0,w1,w2,w3,w7,w8]⟩,⟨0x28a28028a,0x20821861861860,[v32,w5,w0,w1,w2,w3,w6,w8]⟩,⟨0x28a28028a,0x21861860821860,[v32,w7,w0,w1,w2,w3,w6,w8]⟩,⟨0x28a28028a,0x20821860821860,[v32,w5,w7,w0,w1,w2,w3,w6,w8]⟩,⟨0x8a28808a2,0x20821861861860,[v33,w5,w0,w1,w2,w3,w6,w7]⟩,⟨0x8a28808a2,0x21861861860820,[v33,w8,w0,w1,w2,w3,w6,w7]⟩,⟨0x8a28808a2,0x20821861860820,[v33,w5,w8,w0,w1,w2,w3,w6,w7]⟩,⟨0x30c30030c,0x21860821861860,[v34,w6,w0,w1,w2,w3,w5,w8]⟩,⟨0x30c30030c,0x21861860821860,[v34,w7,w0,w1,w2,w3,w5,w8]⟩,⟨0x30c30030c,0x21860820821860,[v34,w6,w7,w0,w1,w2,w3,w5,w8]⟩,⟨0x924900924,0x21860821861860,[v35,w6,w0,w1,w2,w3,w5,w7]⟩,⟨0x924900924,0x21861861860820,[v35,w8,w0,w1,w2,w3,w5,w7]⟩,⟨0x924900924,0x21860821860820,[v35,w6,w8,w0,w1,w2,w3,w5,w7]⟩,⟨0xa28a00a28,0x21861860821860,[v36,w7,w0,w1,w2,w3,w5,w6]⟩,⟨0xa28a00a28,0x21861861860820,[v36,w8,w0,w1,w2,w3,w5,w6]⟩,⟨0xa28a00a28,0x21861860820820,[v36,w7,w8,w0,w1,w2,w3,w5,w6]⟩]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem eqB4 : ([s4] : List St).flatMap (kidsLB 50175937454 79228162514264337593543950335 9150170671482912 9) = B4 := rfl
 set_option maxRecDepth 100000 in
 def fB4 (s : St) := !noptF 50175937454 210241802 49965695652 79228162514264337593543950335 9150170671482912 9 1 s.ls s.pz s.ws
 set_option maxRecDepth 100000 in
-def U4 := ([s4] : List St).flatMap (kidsLU 50175937454 79228162514264337593543950335 9150170671482912 9)
+def v37 : W := ⟨0xbaeb80b80,0xffffffffffffffffff000000,0xffcffcffcffcffcffcffcffc,0x3003003003003003000000,0x3003003003003003ffcffc,0x0,0x1000001000000,0x1000001000000⟩
+set_option maxRecDepth 100000 in
+def v38 : W := ⟨0xbaeb8002e,0xffffffffffff000000ffffff,0xff3ff3ff3ff3ff3ff3ff3ff3,0xc00c00c00c00000000c00c,0xc00c00c00cff3ff300c00c,0x0,0x1000001000,0x1000001000⟩
+set_option maxRecDepth 100000 in
+def v39 : W := ⟨0xbae000bae,0xffffff000000ffffffffffff,0xfcffcffcffcffcffcffcffcf,0x30030000000030030030030,0x30030fcffcf030030030030,0x0,0x40000000040,0x40000000040⟩
+set_option maxRecDepth 100000 in
+def v40 : W := ⟨0xb80b80bae,0xffffffffffffffffff,0xf3ff3ff3ff3ff3ff3ff3ff3f,0xc00c00c00c00c00c0,0xf3ff3f0c00c00c00c00c00c0,0x0,0x40040000,0x40040000⟩
+set_option maxRecDepth 100000 in
+def v41 : W := ⟨0xb2cb00b2c,0xfffffffff000fffffffff000,0xebbebbebbebbebbebbebbebb,0x144144144000144144144000,0x144144144ebb144144144ebb,0x0,0x1040000000000,0x1040000000000⟩
+set_option maxRecDepth 100000 in
+def v42 : W := ⟨0xaaaa80aaa,0xfff000fffffffff000ffffff,0xdeedeedeedeedeedeedeedee,0x211000211211211000211211,0x211dee211211211dee211211,0x0,0x1040000000,0x1040000000⟩
+set_option maxRecDepth 100000 in
+def v43 : W := ⟨0x9a69809a6,0xfffffffffffffff000fff,0xbd7bd7bd7bd7bd7bd7bd7bd7,0x428428428428428000428,0xbd7428428428428428bd7428,0x0,0x1040000,0x1040000⟩
+set_option maxRecDepth 100000 in
+def v44 : W := ⟨0x38e38038e,0xffffff000fff000fffffffff,0x77d77d77d77d77d77d77d77d,0x882882000882000882882882,0x88288277d88277d882882882,0x0,0x1040,0x1040⟩
+set_option maxRecDepth 100000 in
+def U4 : List St := [⟨0xbaeb80b80,0x20861860861860,[v37,w1,w2,w3,w5,w6,w7,w8]⟩,⟨0xbaeb8002e,0x21860861860860,[v38,w0,w2,w3,w5,w6,w7,w8]⟩,⟨0xbae000bae,0x21821861861820,[v39,w0,w1,w3,w5,w6,w7,w8]⟩,⟨0xb80b80bae,0x21861821821860,[v40,w0,w1,w2,w5,w6,w7,w8]⟩,⟨0xb2cb00b2c,0x20821861861860,[v41,w0,w1,w2,w3,w6,w7,w8]⟩,⟨0xaaaa80aaa,0x21860821861860,[v42,w0,w1,w2,w3,w5,w7,w8]⟩,⟨0x9a69809a6,0x21861860821860,[v43,w0,w1,w2,w3,w5,w6,w8]⟩,⟨0x38e38038e,0x21861861860820,[v44,w0,w1,w2,w3,w5,w6,w7]⟩]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem eqU4 : ([s4] : List St).flatMap (kidsLU 50175937454 79228162514264337593543950335 9150170671482912 9) = U4 := rfl
 set_option maxRecDepth 100000 in
 def fU4 (s : St) := !noptF 50175937454 210241802 49965695652 79228162514264337593543950335 9150170671482912 9 0 s.ls s.pz s.ws
 set_option maxRecDepth 100000 in
@@ -5977,7 +6290,7 @@ theorem hU4 : U4.all fU4 = true := by
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem h4 : job.reject s4 = true := by
-  have e := expand_refute 50175937454 210241802 49965695652 79228162514264337593543950335 9150170671482912 7 1 [s4] (by decide +kernel) hB4 hU4
+  have e := expand_refute 50175937454 210241802 49965695652 79228162514264337593543950335 9150170671482912 7 1 [s4] (by decide +kernel) (eqB4.symm ▸ hB4) (eqU4.symm ▸ hU4)
   simpa only [Job.reject, job, Nat.reduceAdd, List.all_cons, List.all_nil, Bool.and_true] using e
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6470,11 +6783,55 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem recover : job.roots = [s0,s1,s2,s3,s4] := by rfl
 set_option maxRecDepth 100000 in
-def B1 := ([s1] : List St).flatMap (kidsLB 65447120700 43556142965880123323311949751266331066367 585610922974906400 9)
+def v10 : W := ⟨0x3c03c,0x3ffffffffffe00000007fff,0x27004e009c0138027004e009c0138027,0x3fec7fd8ffb000000007fd8,0x27004e009ffec7fd8ffb0009c013ffd8,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v11 : W := ⟨0x10410413c,0xfffe00000000000fffe0003fffffff,0x847108e211c4238847108e211c4238847,0xef7000000000000ef700003bdc77b8,0x847ef70211c4238847ef70211fbdc77b8,0x40000000000000,0x0,0x40000000000000⟩
+set_option maxRecDepth 100000 in
+def v12 : W := ⟨0x82082083c,0x1fffffff80000001fffc0007fff,0x4407880f101e203c407880f101e203c407,0xefe1dfc00000000efe00003bf8,0x4407880eefe1dfc4407880eefe2203bbf8,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v13 : W := ⟨0x3cf00,0x3ffffffffffffffffff8000,0x38007000e001c0038007000e001c0038,0x3fe3ffc7ff8fff1ffe38000,0x38007000e3fe3ffc7ff8fff1ffe38038,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v14 : W := ⟨0x208208f08,0x7fff0000000000000000001fffffffffff,0x10b8217042e085c10b8217042e085c10b8,0x6f470000000000000000001bd1f7a3ef47,0x6f47217042e085c10b82171bd1f7a3ef47,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v15 : W := ⟨0xf3c000,0x1ffffffffffffffe00000000000,0x1e003c007800f001e003c007800f001e0,0x1f87ff0ffe1ffc3e00000000000,0x1e003c1f87ff0ffe1ffc3e07800f001e0,0x1000000000,0x0,0x1000000000⟩
+set_option maxRecDepth 100000 in
+def v16 : W := ⟨0x3c03c000,0x7ffffffe0003ffffffffffe00000000000,0x6200c40188031006200c4018803100620,0x79dff3be0003ceff9dff3be00000000000,0x79dff3be1883ceff9dff3be18803100620,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v17 : W := ⟨0x10413c104,0xfffe0003ffffffffffe0003fff8000,0x86110c22184430886110c221844308861,0xef3c0003bcf779eef3c0003bcf0000,0x861ef3c2187bcf779eef3c2187bcf0861,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v18 : W := ⟨0x20823c208,0x7fff00000003ffffffffffe00000007fff,0x10a8215042a085410a8215042a085410a8,0x6f57000000037abef57deae00000006f57,0x6f57215042a37abef57deae42a08546f57,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v19 : W := ⟨0x82083c820,0x1ffffffffffffffffffc0000000,0x4424884910922124424884910922124424,0xef6ddedbbdb77b6ef6c0000000,0x44248848ef6ddedbbdb77b6ef6e2124424,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v20 : W := ⟨0x104f04104,0xfffffffc0000000fffe0003fff8000,0x9c1138227044e089c1138227044e089c1,0xec7dd8f80000000ec7c0003b1f0000,0x9c1ec7dd8f84e089c1ec7c2707b1f09c1,0x40000000,0x0,0x40000000⟩
+set_option maxRecDepth 100000 in
+def v21 : W := ⟨0x208f08208,0x7fff0001fffc0000000000000000007fff,0x11e823d047a08f411e823d047a08f411e8,0x6e170001b85c0000000000000000006e17,0x6e1723d1b85c8f411e823d047a08f46e17,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v22 : W := ⟨0x83c820820,0x7ffffffffffffff80000001fffc0000000,0x46048c09181230246048c0918123024604,0x39fb73f6e7edcfd80000000e7ec0000000,0x39fb73f6e7edcfdc6048c08e7ee3024604,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v23 : W := ⟨0x30c30c30c,0x7ffffffe00000000000fffe0003fffffff,0x18e931d263a4c7498e931d263a4c7498e9,0x6716ce2c00000000000ce2c000338b6716,0x6716ce2c63a4c7498e9ce2c63a738b6716,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v24 : W := ⟨0x924924924,0xfffffffffff8000fffffffffff8000,0x4c45988b3116622cc45988b3116622cc45,0x6774cee99dd00006774cee99dd0000,0x4c456774cee99dd4c456774cee99dd4c45,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v25 : W := ⟨0xa28a28a28,0x7fff0001fffffff80000001fffc0007fff,0x54aca95952b2a5654aca95952b2a5654ac,0x2b530000ad4d5a980000000ad4c0002b53,0x2b53a958ad4d5a9d4aca958ad4ea562b53,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def B1 : List St := [⟨0x3c03c,0x862860860820820,[v10,w2,w1,w3,w4,w6,w7,w9]⟩,⟨0x10410413c,0x862861860820820,[v11,w1,w2,w3,w4,w7,w9]⟩,⟨0x10410413c,0x822861820820820,[v11,w6,w1,w2,w3,w4,w7,w9]⟩,⟨0x82082083c,0x862861860820820,[v12,w1,w2,w3,w4,w6,w7]⟩,⟨0x3cf00,0x862860860820820,[v13,w2,w0,w3,w4,w6,w7,w9]⟩,⟨0x208208f08,0x862861860820820,[v14,w0,w2,w3,w4,w6,w9]⟩,⟨0x208208f08,0x862861860820820,[v14,w7,w0,w2,w3,w4,w6,w9]⟩,⟨0xf3c000,0x862860860820820,[v15,w2,w0,w1,w4,w6,w7,w9]⟩,⟨0x3c03c000,0x862860860820820,[v16,w2,w0,w1,w3,w6,w7,w9]⟩,⟨0x10413c104,0x862860860820820,[v17,w2,w0,w1,w3,w4,w7,w9]⟩,⟨0x20823c208,0x862861860820820,[v18,w7,w0,w1,w3,w4,w6,w9]⟩,⟨0x20823c208,0x862860860820820,[v18,w2,w7,w0,w1,w3,w4,w6,w9]⟩,⟨0x82083c820,0x862860860820820,[v19,w2,w0,w1,w3,w4,w6,w7]⟩,⟨0x104f04104,0x862861860820820,[v20,w0,w1,w2,w4,w7,w9]⟩,⟨0x104f04104,0x822861820820820,[v20,w6,w0,w1,w2,w4,w7,w9]⟩,⟨0x208f08208,0x862861860820820,[v21,w0,w1,w2,w4,w6,w9]⟩,⟨0x208f08208,0x862861860820820,[v21,w7,w0,w1,w2,w4,w6,w9]⟩,⟨0x83c820820,0x862861860820820,[v22,w0,w1,w2,w3,w6,w7]⟩,⟨0x30c30c30c,0x822861820820820,[v23,w6,w0,w1,w2,w3,w4,w9]⟩,⟨0x30c30c30c,0x862861860820820,[v23,w7,w0,w1,w2,w3,w4,w9]⟩,⟨0x30c30c30c,0x822861820820820,[v23,w6,w7,w0,w1,w2,w3,w4,w9]⟩,⟨0x924924924,0x822861820820820,[v24,w6,w0,w1,w2,w3,w4,w7]⟩,⟨0xa28a28a28,0x862861860820820,[v25,w7,w0,w1,w2,w3,w4,w6]⟩]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem eqB1 : ([s1] : List St).flatMap (kidsLB 65447120700 43556142965880123323311949751266331066367 585610922974906400 9) = B1 := rfl
 set_option maxRecDepth 100000 in
 def fB1 (s : St) := !noptF 65447120700 209930504 65237190196 43556142965880123323311949751266331066367 585610922974906400 9 1 s.ls s.pz s.ws
 set_option maxRecDepth 100000 in
-def U1 := ([s1] : List St).flatMap (kidsLU 65447120700 43556142965880123323311949751266331066367 585610922974906400 9)
+def v26 : W := ⟨0xf3cf00f3c,0x7ffffffffffc00000000001fffffffffff,0x7fdfffbfff7ffefffdfffbfff7ffefffdf,0x20004000800000000000000800100020,0x2000400083fefffdfffbe00800100020,0x0,0x1000000000,0x1000000000⟩
+set_option maxRecDepth 100000 in
+def v27 : W := ⟨0xe38e38e38,0x7fff0001fffffffffff0001fffc0007fff,0x77beef7ddefbbdf77beef7ddefbbdf77be,0x841000021044208841000021040000841,0x841ef7c21044208841ef7c2107bdf0841,0x0,0x40000040000000,0x40000040000000⟩
+set_option maxRecDepth 100000 in
+def v28 : W := ⟨0xd34d34d34,0xffffffffffffffffffffffffff8000,0x6f57deafbd5f7abef57deafbd5f7abef57,0x215042a085410a8215042a08540000,0x6f57215042a085410a8215042a08546f57,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def U1 : List St := [⟨0xf3cf00f3c,0x862860860820820,[v26,w0,w1,w3,w4,w6,w7,w9]⟩,⟨0xe38e38e38,0x822861820820820,[v27,w0,w1,w2,w3,w4,w7,w9]⟩,⟨0xd34d34d34,0x862861860820820,[v28,w0,w1,w2,w3,w4,w6,w9]⟩,⟨0xd34d34d34,0x862861860820820,[v28,w7,w0,w1,w2,w3,w4,w6,w9]⟩]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem eqU1 : ([s1] : List St).flatMap (kidsLU 65447120700 43556142965880123323311949751266331066367 585610922974906400 9) = U1 := rfl
 set_option maxRecDepth 100000 in
 def fU1 (s : St) := !noptF 65447120700 209930504 65237190196 43556142965880123323311949751266331066367 585610922974906400 9 0 s.ls s.pz s.ws
 set_option maxRecDepth 100000 in
@@ -6599,7 +6956,7 @@ theorem hU1 : U1.all fU1 = true := by
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem h1 : job.reject s1 = true := by
-  have e := expand_refute 65447120700 209930504 65237190196 43556142965880123323311949751266331066367 585610922974906400 7 1 [s1] (by decide +kernel) hB1 hU1
+  have e := expand_refute 65447120700 209930504 65237190196 43556142965880123323311949751266331066367 585610922974906400 7 1 [s1] (by decide +kernel) (eqB1.symm ▸ hB1) (eqU1.symm ▸ hU1)
   simpa only [Job.reject, job, Nat.reduceAdd, List.all_cons, List.all_nil, Bool.and_true] using e
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -7113,11 +7470,49 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem recover : job.roots = [s0] := by rfl
 set_option maxRecDepth 100000 in
-def B0 := ([s0] : List St).flatMap (kidsLB 67628691390 105312291668557186697918027683670432318895095400549111254310977535 9824920946709367261104160 11)
+def v11 : W := ⟨0x10410413e,0x3ffff000000000000000000ffffc000000003fffffffffffff,0x1021c40871021c40871021c40871021c40871021c40871021c4087,0x3bf78000000000000000000efde0000000003bf78efde3bf78,0x1021fbf781021c40871021c4087efde040871021fbf78efde3bf78,0x1000000000000000000,0x0,0x1000000000000000000⟩
+set_option maxRecDepth 100000 in
+def v12 : W := ⟨0x82082083e,0xffffc0000ffffc0000000000000ffffc0000fffffffff,0x8401e10078401e10078401e10078401e10078401e10078401e1007,0x7bfe000007bfe000000000000007bfe000007bfe1eff8,0x8401e10077bfe210077bfe210078401e10077bfe210077bfe1eff8,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v13 : W := ⟨0x82082f82,0x3ffff00000000000003fffffffffffff00003ffff,0x90e02438090e02438090e02438090e02438090e02438090e02438,0x3dbc700000000000003dbc7f6f1fdbc700003dbc7,0x90e02438090e3dbc7090e02438090e3dbc7f6f1fdbc7090e3dbc7,0x1000000000000000,0x0,0x1000000000000000⟩
+set_option maxRecDepth 100000 in
+def v14 : W := ⟨0x208208f88,0xffffc0000000000000000000000000000000fffffffffffffc0000,0x205e08178205e08178205e08178205e08178205e08178205e08178,0xdfa1c0000000000000000000000000000000dfa1f7e87dfa1c0000,0xdfa1c8178205e08178205e08178205e08178dfa1f7e87dfa1c8178,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v15 : W := ⟨0x20823e208,0xffffc0000000000000ffffffffffffffffff000000000ffffc0000,0x205408150205408150205408150205408150205408150205408150,0xdfabc0000000000000dfabf7eafdfabf7eaf000000000dfabc0000,0xdfabc8150205408150dfabf7eafdfabf7eaf205408150dfabc8150,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v16 : W := ⟨0x104f84104,0x3fffffffffffff000000000ffffc000000003ffff000000000,0x10e04438110e04438110e04438110e04438110e04438110e044381,0x3bc7eef1fbbc7e000000000ef1f8000000003bc7e000000000,0x10e07bc7eef1fbbc7e10e044381ef1f8438110e07bc7e10e044381,0x40000000000000,0x0,0x40000000000000⟩
+set_option maxRecDepth 100000 in
+def v17 : W := ⟨0x208f88208,0xffffc0000fffffffff000000000000000000000000000ffffc0000,0x20f4083d020f4083d020f4083d020f4083d020f4083d020f4083d0,0xdf0bc0000df0bf7c2f000000000000000000000000000df0bc0000,0xdf0bc83d0df0bf7c2f20f4083d020f4083d020f4083d0df0bc83d0,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v18 : W := ⟨0xbe082082,0xfffffffff00003ffff00000000000003ffff00000000000003ffff,0xf0203c080f0203c080f0203c080f0203c080f0203c080f0203c08,0xf0fdfc3f700003c3f700000000000003c3f700000000000003c3f7,0xf0fdfc3f70f023c3f70f0203c080f023c3f70f0203c080f023c3f7,0x40000000000000000000,0x0,0x40000000000000000000⟩
+set_option maxRecDepth 100000 in
+def v19 : W := ⟨0x83e820820,0xfffffffffffffc0000ffffc0000000000000ffffc0000000000000,0x870121c04870121c04870121c04870121c04870121c04870121c04,0x78fede3fb78fec000078fec000000000000078fec0000000000000,0x78fede3fb78fee1c0478fee1c04870121c0478fee1c04870121c04,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v20 : W := ⟨0x28a28a28a,0xffffc000000003ffff00000000000003ffff000000000fffffffff,0x29560a55829560a55829560a55829560a55829560a55829560a558,0xd6a9c0000000035aa7000000000000035aa7000000000d6a9f5aa7,0xd6a9ca558295635aa729560a558295635aa729560a558d6a9f5aa7,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v21 : W := ⟨0x8a28a28a2,0xfffffffffffffc000000003ffffffffc000000003ffff,0x8d032340c8d032340c8d032340c8d032340c8d032340c8d032340c,0x72fcdcbf372fcc000000001cbf372fcc000000001cbf3,0x8d032340c72fcdcbf372fce340c8d031cbf372fce340c8d031cbf3,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v22 : W := ⟨0x30c30c30c,0xfffffffff000000000000000000ffffc000000003ffffffffc0000,0x30744c1d130744c1d130744c1d130744c1d130744c1d130744c1d1,0xcf8bb3e2e000000000000000000cf8b80000000033e2ecf8b80000,0xcf8bb3e2e30744c1d130744c1d1cf8b8c1d1307473e2ecf8b8c1d1,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v23 : W := ⟨0x924924924,0x3ffffffffc0000ffffc0000ffffc0000fffffffff000000000,0x942165085942165085942165085942165085942165085942165085,0x1af7a6bde800006bde800006bde800006bde9af7a000000000,0x94215af7a6bdea50856bdea50856bdea50856bde9af7a942165085,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def v24 : W := ⟨0xa28a28a28,0xffffc0000ffffc0000ffffc0000000000000ffffc0000ffffc0000,0xa45529154a45529154a45529154a45529154a45529154a45529154,0x5baac00005baac00005baac00000000000005baac00005baac0000,0x5baae91545baae91545baae9154a455291545baae91545baae9154,0x0,0x0,0x0⟩
+set_option maxRecDepth 100000 in
+def B0 : List St := [⟨0x10410413e,0x861861862820820820820,[v11,w1,w2,w3,w4,w6,w8,w10]⟩,⟨0x82082083e,0x861861862820820820820,[v12,w1,w2,w3,w4,w6,w7,w8]⟩,⟨0x82082083e,0x861821862820820820820,[v12,w10,w1,w2,w3,w4,w6,w7,w8]⟩,⟨0x82082f82,0x861861862820820820820,[v13,w0,w2,w3,w4,w7,w8,w10]⟩,⟨0x208208f88,0x861861862820820820820,[v14,w0,w2,w3,w4,w6,w7,w10]⟩,⟨0x208208f88,0x861861861820820820820,[v14,w8,w0,w2,w3,w4,w6,w7,w10]⟩,⟨0x20823e208,0x861861861820820820820,[v15,w8,w0,w1,w3,w4,w6,w7,w10]⟩,⟨0x104f84104,0x861861862820820820820,[v16,w0,w1,w2,w4,w6,w8,w10]⟩,⟨0x208f88208,0x861861862820820820820,[v17,w0,w1,w2,w4,w6,w7,w10]⟩,⟨0x208f88208,0x861861861820820820820,[v17,w8,w0,w1,w2,w4,w6,w7,w10]⟩,⟨0xbe082082,0x861861862820820820820,[v18,w0,w1,w2,w3,w7,w8,w10]⟩,⟨0x83e820820,0x861861862820820820820,[v19,w0,w1,w2,w3,w6,w7,w8]⟩,⟨0x83e820820,0x861821862820820820820,[v19,w10,w0,w1,w2,w3,w6,w7,w8]⟩,⟨0x28a28a28a,0x861861861820820820820,[v20,w8,w0,w1,w2,w3,w4,w7,w10]⟩,⟨0x8a28a28a2,0x861821862820820820820,[v21,w10,w0,w1,w2,w3,w4,w7,w8]⟩,⟨0x30c30c30c,0x861861861820820820820,[v22,w8,w0,w1,w2,w3,w4,w6,w10]⟩,⟨0x924924924,0x861821862820820820820,[v23,w10,w0,w1,w2,w3,w4,w6,w8]⟩,⟨0xa28a28a28,0x861861861820820820820,[v24,w8,w0,w1,w2,w3,w4,w6,w7]⟩,⟨0xa28a28a28,0x861821862820820820820,[v24,w10,w0,w1,w2,w3,w4,w6,w7]⟩,⟨0xa28a28a28,0x861821861820820820820,[v24,w8,w10,w0,w1,w2,w3,w4,w6,w7]⟩]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem eqB0 : ([s0] : List St).flatMap (kidsLB 67628691390 105312291668557186697918027683670432318895095400549111254310977535 9824920946709367261104160 11) = B0 := rfl
 set_option maxRecDepth 100000 in
 def fB0 (s : St) := !noptF 67628691390 210462986 67418228404 105312291668557186697918027683670432318895095400549111254310977535 9824920946709367261104160 11 1 s.ls s.pz s.ws
 set_option maxRecDepth 100000 in
-def U0 := ([s0] : List St).flatMap (kidsLU 67628691390 105312291668557186697918027683670432318895095400549111254310977535 9824920946709367261104160 11)
+def v25 : W := ⟨0xdb6db6db6,0x3ffffffffffffffffffffffffffffffffffffffff00003ffff,0xdfabf7eafdfabf7eafdfabf7eafdfabf7eafdfabf7eafdfabf7eaf,0x8150205408150205408150205408150205408150000008150,0xdfabc8150205408150205408150205408150205408150dfabc8150,0x0,0x1000000000000,0x1000000000000⟩
+set_option maxRecDepth 100000 in
+def v26 : W := ⟨0x79e79e79e,0xfffffffff00003ffff00003fffffffffffff00003fffffffffffff,0x7bfedeffb7bfedeffb7bfedeffb7bfedeffb7bfedeffb7bfedeffb,0x840121004000021004000021004840121004000021004840121004,0x8401210047bfee10047bfee10048401210047bfee1004840121004,0x0,0x40000000000000000,0x40000000000000000⟩
+set_option maxRecDepth 100000 in
+def U0 : List St := [⟨0xdb6db6db6,0x861861861820820820820,[v25,w0,w1,w2,w3,w4,w6,w7,w10]⟩,⟨0xdb6db6db6,0x861861860820820820820,[v25,w8,w0,w1,w2,w3,w4,w6,w7,w10]⟩,⟨0x79e79e79e,0x861821862820820820820,[v26,w0,w1,w2,w3,w4,w6,w7,w8]⟩]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem eqU0 : ([s0] : List St).flatMap (kidsLU 67628691390 105312291668557186697918027683670432318895095400549111254310977535 9824920946709367261104160 11) = U0 := rfl
 set_option maxRecDepth 100000 in
 def fU0 (s : St) := !noptF 67628691390 210462986 67418228404 105312291668557186697918027683670432318895095400549111254310977535 9824920946709367261104160 11 0 s.ls s.pz s.ws
 set_option maxRecDepth 100000 in
@@ -7219,7 +7614,7 @@ theorem hU0 : U0.all fU0 = true := by
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem h0 : job.reject s0 = true := by
-  have e := expand_refute 67628691390 210462986 67418228404 105312291668557186697918027683670432318895095400549111254310977535 9824920946709367261104160 9 1 [s0] (by decide +kernel) hB0 hU0
+  have e := expand_refute 67628691390 210462986 67418228404 105312291668557186697918027683670432318895095400549111254310977535 9824920946709367261104160 9 1 [s0] (by decide +kernel) (eqB0.symm ▸ hB0) (eqU0.symm ▸ hU0)
   simpa only [Job.reject, job, Nat.reduceAdd, List.all_cons, List.all_nil, Bool.and_true] using e
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
