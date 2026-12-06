@@ -1,7 +1,7 @@
 import Mathlib.Data.Fintype.Perm
 namespace PEqualNP.Outside.L_lib_28148_aux
 -- SPDX-License-Identifier: Apache-2.0
--- bose317. L-lib-28148. Original bounded prefix checker for two infinite walks.
+-- bose317. L-lib-28148. Original bounded path checker for two infinite walks.
 -- Keep one walk fixed when it repeats a vertex, and search for a collision.
 abbrev Graph := List (List Nat)
 def check (G : Graph) : Nat → Nat → Nat → List Nat → List Nat → Bool
